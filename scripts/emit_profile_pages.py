@@ -701,6 +701,7 @@ def main():
     write_directory_places(profiles)
     assert_attorney_favicons(OUT / "attorneys")
     scan_attorney_pages(OUT / "attorneys")
+    assert_claim_in_sitemap()
     parts = sorted(OUT.joinpath("sitemap").glob("*.xml"))
     if parts and not (OUT / "sitemap.xml").exists():
         body = ["<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
@@ -715,6 +716,18 @@ def main():
 
 # GitHub Pages publishes at most 1 GB. Fail early with headroom so a template change cannot push it over.
 SITE_LIMIT_BYTES = int(os.environ.get("LG_SITE_LIMIT_BYTES", "970000000"))
+
+
+def assert_claim_in_sitemap():
+    """The Next sitemap generator must keep /claim/ so a later static pass cannot drop it."""
+    folder = OUT / "sitemap"
+    if not folder.is_dir():
+        raise SystemExit("out/sitemap is missing, so /claim/ cannot be confirmed")
+    needle = f"{SITE}/claim/"
+    for part in folder.glob("*.xml"):
+        if needle in part.read_text(encoding="utf-8", errors="replace"):
+            return
+    raise SystemExit(f"sitemap is missing {needle}")
 
 
 def check_site_size():

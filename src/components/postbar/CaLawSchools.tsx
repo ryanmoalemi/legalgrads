@@ -9,7 +9,7 @@ type School = {
 
 const SCHOOLS: School[] = [
   { name: 'California Western School of Law', href: 'https://www.cwsl.edu', linkLabel: 'School site', when: 'TBA', who: 'Not published', fee: null },
-  { name: 'Chapman University Fowler School of Law', href: 'https://www.chapman.edu/law', linkLabel: 'School site', when: 'TBA', who: 'Not published', fee: null },
+  { name: 'Chapman University Fowler School of Law', href: 'https://www.chapman.edu/law/', linkLabel: 'School site', when: 'TBA', who: 'Not published', fee: null },
   {
     name: 'Loyola Law School',
     href: 'https://www.lls.edu/alumni/alumnievents/2026-2027alumnievents/swearing-inceremonydecember2026/',
@@ -19,7 +19,7 @@ const SCHOOLS: School[] = [
     fee: 'After Dec. 1. A same-day oath is the $0 Rule 2.12 first-year license fee on the 2026 schedule.',
   },
   { name: 'Pepperdine Caruso School of Law', href: 'https://law.pepperdine.edu', linkLabel: 'School site', when: 'TBA', who: 'Not published', fee: null },
-  { name: 'Santa Clara University School of Law', href: 'https://www.scu.edu/law', linkLabel: 'School site', when: 'TBA', who: 'Not published', fee: null },
+  { name: 'Santa Clara University School of Law', href: 'https://law.scu.edu/', linkLabel: 'School site', when: 'TBA', who: 'Not published', fee: null },
   { name: 'Southwestern Law School', href: 'https://www.swlaw.edu', linkLabel: 'School site', when: 'TBA', who: 'Not published', fee: null },
   { name: 'Stanford Law School', href: 'https://www.law.stanford.edu', linkLabel: 'School site', when: 'TBA', who: 'Not published', fee: null },
   {
@@ -41,7 +41,7 @@ const SCHOOLS: School[] = [
     who: 'The guide says the ceremony is for UCLA Law graduates who pass the July exam. No 2026 guest rule is published.',
     fee: null,
   },
-  { name: 'University of San Diego School of Law', href: 'https://www.sandiego.edu/usdlaw', linkLabel: 'School site', when: 'TBA', who: 'Not published', fee: null },
+  { name: 'University of San Diego School of Law', href: 'https://www.sandiego.edu/law/', linkLabel: 'School site', when: 'TBA', who: 'Not published', fee: null },
   { name: 'University of San Francisco School of Law', href: 'https://www.usfca.edu/law', linkLabel: 'School site', when: 'TBA', who: 'Not published', fee: null },
   {
     name: 'USC Gould School of Law',
