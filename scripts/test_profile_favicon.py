@@ -40,6 +40,7 @@ SAMPLE = {
 class FaviconTests(unittest.TestCase):
     def test_profile_and_redirect_include_site_favicon_tags(self):
         profile = page_html(SAMPLE)
+        self.assertIn('<img src="/logos/legalgrads_mark.svg" width="40" height="40" alt="">', profile)
         redirect = redirect_html("/attorneys/ca/california/nadine-barbara-kramer-354279/")
         for html_text, label in ((profile, "/attorneys/ca/california/nadine-barbara-kramer-354279/"), (redirect, "redirect")):
             assert_favicon(html_text, label)

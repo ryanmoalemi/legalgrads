@@ -48,10 +48,10 @@ export function PricingView() {
   );
 }
 
-export function AboutView() {
+export function AboutView({ profileStates }: { profileStates: number }) {
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
-      <PageIntro kicker="About" title={BRAND} body={`${BRAND} is a directory for newly licensed U.S. attorneys in all 50 states and DC. The company is not a law firm and does not give legal advice.`} />
+      <PageIntro kicker="About" title={BRAND} body={`${BRAND} is a directory of newly licensed U.S. attorneys. Public profiles currently cover ${profileStates} states, the same states as the homepage search. The post-bar licensing tracker covers all 50 states and D.C. The company is not a law firm and does not give legal advice.`} />
       <h2 className="mt-8 font-display text-2xl font-extrabold">Two kinds of profiles</h2>
       <section className="mt-4 rounded-3xl bg-white p-5">
         <h3 className="font-display text-xl font-extrabold">Unclaimed public profiles</h3>

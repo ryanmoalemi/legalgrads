@@ -6,7 +6,7 @@ import { NATIONAL_STATES } from '@/lib/nationalPostBar';
 import { TRACKER_PATH } from '@/lib/postBar';
 import { cityGroups } from '@/lib/profiles';
 export const metadata: Metadata = { title: 'Site map', description: 'Every main section of LegalGrads in one place.', alternates: { canonical: '/sitemap/' } };
-const MAIN = [['/', 'Home'], ['/find-lawyer/', 'Find an attorney'], ['/specialties/', 'Practice areas'], ['/how-it-works/', 'How it works'], ['/about/', 'About'], ['/faq/', 'FAQ'], ['/contact/', 'Contact'], ['/for-attorneys/', 'For attorneys'], ['/join/', 'Join free'], ['/pricing/', 'Pricing'], ['/resources/post-bar-licensing-tracker/', 'Post-bar licensing tracker']];
+const MAIN = [['/', 'Home'], ['/find-lawyer/', 'Find an attorney'], ['/specialties/', 'Practice areas'], ['/how-it-works/', 'How it works'], ['/about/', 'About'], ['/faq/', 'FAQ'], ['/contact/', 'Contact'], ['/for-attorneys/', 'For attorneys'], ['/join/', 'Join free'], ['/claim/', 'Claim your profile'], ['/pricing/', 'Pricing'], ['/resources/post-bar-licensing-tracker/', 'Post-bar licensing tracker']];
 export default function Page() {
   const states = [...new Set(cityGroups().map((g) => g.state))].sort();
   const postBar: [string, string][] = [['/resources/post-bar-licensing-tracker/california/', 'California']];

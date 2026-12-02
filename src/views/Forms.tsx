@@ -58,6 +58,7 @@ function MailtoForm({
   extra,
   defaultDetails = '',
   profilePath = '',
+  showIntro = true,
 }: {
   title: string;
   body: string;
@@ -66,6 +67,7 @@ function MailtoForm({
   extra?: ReactNode;
   defaultDetails?: string;
   profilePath?: string;
+  showIntro?: boolean;
 }) {
   const formRef = useRef<HTMLFormElement>(null);
   const [mailto, setMailto] = useState('');
@@ -122,8 +124,8 @@ function MailtoForm({
   }
 
   return (
-    <div className="mx-auto max-w-xl px-4 py-10">
-      <PageIntro title={title} body={body} />
+    <div className={showIntro ? 'mx-auto max-w-xl px-4 py-10' : 'mx-auto max-w-xl px-4 pb-10 pt-6'}>
+      {showIntro ? <PageIntro title={title} body={body} /> : null}
       {profilePath ? <p data-testid="removal-profile" className="mt-4 text-sm">Listing: {SITE_URL}{profilePath}</p> : null}
       <form ref={formRef} className="mt-6 grid gap-3" onSubmit={onSubmit}>
         <label className="text-sm font-medium">Name
@@ -192,9 +194,10 @@ export function DeletionView() {
   return (
     <MailtoForm
       title="Data deletion"
+      showIntro={false}
       body={listing
         ? `This request is for ${listing}. Email ${CONTACT_EMAIL} and ask us to take that listing down. We do not delete anything until that email is sent.`
-        : `Email ${CONTACT_EMAIL} and ask us to delete the address or application you name. We do not delete anything until that email is sent.`}
+        : `Email ${CONTACT_EMAIL} and ask us to delete the address, application, or public listing you name. We do not delete anything until that email is sent.`}
       subject="Legalgrads deletion request"
       detailsLabel="What should we delete?"
       profilePath={profilePath}

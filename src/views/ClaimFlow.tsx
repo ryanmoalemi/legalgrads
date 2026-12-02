@@ -157,16 +157,15 @@ export function ClaimView() {
   const initials = listing ? listing.name.split(' ').filter(Boolean).map((w) => w[0]).join('').slice(0, 2).toUpperCase() : '';
   const lookupMode = !profilePath && !reportMode;
 
+  useEffect(() => {
+    const heading = document.getElementById('claim-heading');
+    const sub = document.getElementById('claim-sub');
+    if (heading) heading.textContent = reportMode ? 'Report a wrong claim' : lookupMode ? 'Find your profile to claim it.' : 'Make this profile yours.';
+    if (sub) sub.textContent = reportMode ? 'Tell us if this profile was claimed by the wrong person.' : lookupMode ? 'Your standard listing is free. Always.' : 'Show business owners what you offer and how to contact you.';
+  }, [reportMode, lookupMode]);
+
   return (
-    <div className="lg-claim">
-      <section className="lg-band">
-        <div className="lg-container lg-claim__band">
-          <h1>{reportMode ? 'Report a wrong claim' : lookupMode ? 'Find your profile to claim it.' : 'Make this profile yours.'}</h1>
-          <p className="lg-sub">{reportMode ? 'Tell us if this profile was claimed by the wrong person.' : lookupMode ? 'Your standard listing is free. Always.' : 'Show business owners what you offer and how to contact you.'}</p>
-          <span className="lg-accent" aria-hidden="true" />
-        </div>
-      </section>
-      <div className="lg-claim__body">
+    <div className="lg-claim__body">
         {lookupMode ? <ClaimLookup /> : null}
         {!lookupMode && !reportMode ? (
           <ol className="lg-claim__steps" aria-label="Steps">
@@ -250,7 +249,6 @@ export function ClaimView() {
         {error ? <p role="alert" data-testid="claim-error" className="lg-notice lg-notice--error">{error}</p> : null}
         {status && !error ? <p role="status" data-testid="claim-status" className="lg-notice">{status}</p> : null}
         {listing && !reportMode ? <p className="lg-claim__next">Next: add your details and review your profile.</p> : null}
-      </div>
     </div>
   );
 }
