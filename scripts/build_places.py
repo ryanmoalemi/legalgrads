@@ -18,6 +18,12 @@ belongs to and how that place is labeled:
 Output only lists records whose group or label differs from the source, keyed "state|barNumber":
   [hub slug, place name, office region ("" when it is the licensing state), kind]
 kind: L in state, O outside the licensing state, U unknown location.
+
+Cross-state consolidation: an out-of-state office city with fewer than MIN_OFFICE_CITY records for
+one licensing state does not get its own page. Those records share one hub per licensing state and
+office state, /attorneys/{state}/offices-in-{office-state}/ (for example /attorneys/mn/offices-in-maryland/).
+The record keeps its own office city label; only the directory group changes, and the old city
+hub URL redirects to the shared hub (scripts/emit_profile_pages.py hub_redirects).
 """
 import collections
 import json
@@ -27,7 +33,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from places import city_unknown, display_city, fix_mc, present_profile, slugify_place, zip_region  # noqa: E402
+from places import REGION_NAMES, city_unknown, display_city, fix_mc, present_profile, slugify_place, zip_region  # noqa: E402
 from suppression import is_suppressed  # noqa: E402
 
 ROOT = HERE.parent
@@ -151,9 +157,12 @@ def build(rows):
         elsewhere = max([n for (r2, other), n in name_count.items() if other == name and r2 != region] or [0])
         if here <= 2 and elsewhere >= 5 and (z not in REAL_ZIPS or (dominant and dominant.lower() != name.lower())):
             return True
-        if not dominant or dominant.lower() == name.lower() or here >= 5:
+        if not dominant or dominant.lower() == name.lower():
             return False
-        return any(n >= 5 and 0 < lev(name.lower(), other.lower()) <= 2 for n, other in names_by_region[region])
+        # A spelling used 5 or more times counts as a real place unless the near name is
+        # at least 20 times bigger (Los Angles with 5 records next to Los Angeles with thousands).
+        return any(0 < lev(name.lower(), other.lower()) <= 2 and (n >= 20 * here if here >= 5 else n >= 5)
+                   for n, other in names_by_region[region])
 
     def from_zip(z):
         names = zip_names.get(z)
@@ -213,9 +222,51 @@ def build(rows):
     return index, stats
 
 
+MIN_OFFICE_CITY = 5
+REGION_HUB_PREFIX = "offices-in-"
+
+
+def final_place(p, index):
+    """[hub, name, region, kind] for a record, from the index or the record's own fields."""
+    hit = index.get(f"{p['state']}|{p['barNumber']}")
+    if hit:
+        return hit
+    if p["city"] == "international-offices":
+        return [p["city"], "", "", "I"]
+    if unknown_place(p):
+        return [p["city"], "Office location not listed", "", "U"]
+    region = office_region(p)
+    if region == p["stateCode"]:
+        return [p["city"], place_name(p), "", "L"]
+    return [p["city"], place_name(p), region, "O"]
+
+
+def consolidate(rows, index, stats):
+    """Fold small out-of-state office city groups into one hub per licensing state and office state."""
+    def place(p):
+        return final_place(p, index)
+
+    placed = [(p, place(p)) for p in rows]
+    sizes = collections.Counter((p["state"], hit[0]) for p, hit in placed if hit[3] == "O")
+    small = {key for key, n in sizes.items() if n < MIN_OFFICE_CITY}
+    stats["cross-state city groups"] = len(sizes)
+    stats["cross-state city groups consolidated"] = len(small)
+    for p, hit in placed:
+        if hit[3] != "O" or (p["state"], hit[0]) not in small:
+            continue
+        region_name = REGION_NAMES.get(hit[2])
+        if not region_name:
+            stats["cross-state records kept, unknown region"] += 1
+            continue
+        index[f"{p['state']}|{p['barNumber']}"] = [REGION_HUB_PREFIX + slugify_place(region_name), hit[1], hit[2], "O"]
+        stats["cross-state records consolidated"] += 1
+    return index
+
+
 def main():
     rows = load()
     index, stats = build(rows)
+    index = consolidate(rows, index, stats)
     OUT.write_text(json.dumps(index, separators=(",", ":"), sort_keys=True) + "\n", encoding="utf-8")
     print("place index", len(index), "records;", ", ".join(f"{k} {v}" for k, v in sorted(stats.items())))
 

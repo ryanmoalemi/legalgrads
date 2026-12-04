@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import { EmbedBox } from '@/components/postbar/EmbedBox';
 import { HubTable, type HubRow } from '@/components/postbar/HubTable';
@@ -130,6 +131,14 @@ export default function Page() {
             ))}
           </ul>
         </div>
+      </section>
+
+      <section className="mt-10 rounded-3xl bg-white p-6 shadow-pill ring-1 ring-navy/5 sm:p-8" aria-labelledby="guides-h">
+        <h2 id="guides-h" className="font-display text-xl font-extrabold text-navy">Guides for new lawyers</h2>
+        <ul className="mt-3 space-y-2">
+          <li><Link className="font-semibold text-purple" href="/resources/bar-exam-cost-by-state/">Bar exam cost by state, with a Total Cost to Get Licensed calculator</Link></li>
+          <li><Link className="font-semibold text-purple" href="/resources/new-lawyer-iolta-malpractice-insurance/">IOLTA accounts and malpractice insurance for new solo attorneys</Link></li>
+        </ul>
       </section>
 
       <EmbedBox pageUrl={`https://legalgrads.com${TRACKER_PATH}`} title={title} />

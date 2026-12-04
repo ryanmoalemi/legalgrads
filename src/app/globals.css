@@ -338,3 +338,21 @@ body[data-cookie-open] [aria-invalid='true'] {
 .lg-hub__namesearch { display: grid; gap: 8px; max-width: 560px; }
 .lg-hub__rows { grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); }
 .lg-dir__recover { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* /resources/ guides rendered from Markdown (scripts/build_resources.py). */
+.lg-guide__body { color: #161A3D; line-height: 1.75; }
+.lg-guide__body h2 { margin-top: 2.5rem; font-family: var(--font-jakarta), sans-serif; font-size: 1.5rem; font-weight: 800; color: #10133F; scroll-margin-top: 5rem; }
+.lg-guide__body h3 { margin-top: 1.75rem; font-family: var(--font-jakarta), sans-serif; font-size: 1.2rem; font-weight: 800; color: #10133F; scroll-margin-top: 5rem; }
+.lg-guide__body p, .lg-guide__body ul, .lg-guide__body ol, .lg-guide__body blockquote { margin-top: 1rem; }
+.lg-guide__body ul { list-style: disc; padding-left: 1.5rem; }
+.lg-guide__body ol { list-style: decimal; padding-left: 1.5rem; }
+.lg-guide__body li + li { margin-top: 0.35rem; }
+.lg-guide__body a { color: #7100C8; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.lg-guide__body blockquote { border-left: 4px solid #7100C8; background: #F1E7FF; border-radius: 0 1rem 1rem 0; padding: 0.75rem 1rem; }
+.lg-guide__body blockquote p:first-child { margin-top: 0; }
+.lg-guide__body hr { margin: 2rem 0; border-color: #DDD6E7; }
+.lg-guide__table { margin-top: 1rem; overflow-x: auto; border: 1px solid #DDD6E7; border-radius: 1rem; }
+.lg-guide__table table { width: 100%; min-width: 36rem; border-collapse: collapse; font-size: 0.875rem; line-height: 1.5; }
+.lg-guide__table th { background: #FFF8F0; text-align: left; font-weight: 700; color: #10133F; }
+.lg-guide__table th, .lg-guide__table td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #DDD6E7; vertical-align: top; }
+.lg-guide__table tr:last-child td { border-bottom: 0; }

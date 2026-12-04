@@ -5,12 +5,16 @@ Usage: python3 scripts/import_unclaimed.py [path/to/ca-admits-2024.csv]
 Writes src/data/unclaimed-ca.json. Keyed (deduped) on bar_number, so re-running
 upserts: existing attorneys keep the same slug/URL, new rows are added, nothing duplicates.
 Only Active licenses with admit dates in 2024 or later are kept; non-Active entries are dropped. Languages, photos and ratings are never imported.
+California bar numbers already published from unclaimed-added.json are skipped so
+no attorney gets two pages. The directory JSON is rebuilt for every state, not
+just California.
 """
 import csv, json, re, sys, unicodedata
 from datetime import datetime
 from pathlib import Path
 
 from suppression import is_suppressed, load_suppressed
+from import_directory_profiles import directory_row
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = Path(sys.argv[1] if len(sys.argv) > 1 else '/workspace/legalgrads/data/ca-admits-2024.csv')
@@ -29,6 +33,10 @@ def titlecase(s):
     return ' '.join(w.capitalize() if w.isupper() or w.islower() else w for w in s.split())
 
 SUPPRESSED = load_suppressed()
+ADDED = ROOT / 'src/data/unclaimed-added.json'
+added_profiles = json.loads(ADDED.read_text()) if ADDED.exists() else []
+published_elsewhere = {p['barNumber'] for p in added_profiles if p.get('stateCode') == 'CA'}
+skipped_published = set()
 existing = {p['barNumber']: p for p in json.loads(OUT.read_text()) if not is_suppressed(p, SUPPRESSED)} if OUT.exists() else {}
 rows = {}
 inactive = set()  # bars seen non-Active (or otherwise excluded) in the current CSV
@@ -42,6 +50,9 @@ for r in csv.DictReader(SRC.open(newline='', encoding='utf-8')):
     try:
         d = datetime.strptime(clean(r.get('admit_date')), '%m/%d/%Y')
     except ValueError:
+        continue
+    if bar in published_elsewhere and bar not in existing:
+        skipped_published.add(bar)
         continue
     if not bar.isdigit() or not name or d.year < 2024 or clean(r.get('status')) != 'Active':
         rows.pop(bar, None)
@@ -74,6 +85,12 @@ for bar, p in existing.items():
         rows.setdefault(bar, p)
 out = sorted(rows.values(), key=lambda p: int(p['barNumber']))
 DIR = ROOT / 'public/data/unclaimed-directory.json'
-DIR.write_text(json.dumps([{'id': p['barNumber'], 'n': p['name'], 'c': p['cityName'], 'z': p.get('officeZip', ''), 'a': p.get('admissionDate', ''), 'u': f"/attorneys/{p['state']}/{p['city']}/{p['slug']}/"} for p in out], separators=(',', ':')) + '\n')
+text = json.dumps(out, ensure_ascii=False)
+if '\u2014' in text or '\u2013' in text:
+    raise SystemExit('Dash left in a California profile')
+directory = [directory_row(p) for p in out if not is_suppressed(p, SUPPRESSED)]
+directory.extend(directory_row(p) for p in added_profiles if not is_suppressed(p, SUPPRESSED))
+directory.sort(key=lambda row: (row['s'], row['id']))
+DIR.write_text(json.dumps(directory, separators=(',', ':'), ensure_ascii=False) + '\n', encoding='utf-8')
 OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False) + '\n')
-print(f'{len(out)} unclaimed profiles ({len(out) - len(existing)} new) -> {OUT.relative_to(ROOT)}')
+print(f'{len(out)} unclaimed profiles ({len(out) - len(existing)} new, {len(skipped_published)} already published elsewhere) -> {OUT.relative_to(ROOT)}')

@@ -271,6 +271,15 @@ def preserved(profile):
     return profile.get("stateCode") == "CA" or bool(profile.get("claimed") or profile.get("ownerEdited"))
 
 
+def withdrawn_louisiana(row):
+    """Louisiana rows keyed by a Louisiana Attorney Disciplinary Board record ID, not an official
+    bar roll number, are never published (data-import/GROK-HANDOFF-2026-11-03.txt)."""
+    if str(row.get("stateCode") or "").upper() != "LA":
+        return False
+    text = " ".join(str(row.get(field) or "") for field in ("sourceAuthority", "registryRecordUrl", "sourceUrl", "barNumberSource"))
+    return bool(re.search(r"ladb|disciplinary board|attorneyid", text, re.I)) or row.get("barNumberSource") != "bar_roll"
+
+
 def load_ndjson(path):
     rows = []
     seen = set()
@@ -281,6 +290,8 @@ def load_ndjson(path):
                 continue
             row = json.loads(line)
             if row.get("directoryInclude") not in (1, None):
+                continue
+            if withdrawn_louisiana(row):
                 continue
             bar = row.get("barNumber")
             if not isinstance(bar, str) or not bar:

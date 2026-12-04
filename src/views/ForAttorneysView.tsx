@@ -60,6 +60,10 @@ export function ForAttorneysView() {
         <SharePanel name="Your name" />
       </div>
       <ProfileBadge />
+      <section className="mt-10 rounded-3xl bg-white p-5" aria-labelledby="attorney-guides">
+        <h2 id="attorney-guides" className="font-display text-2xl font-extrabold">Starting your own practice?</h2>
+        <p className="mt-2 text-sm text-ink">Free guides built from official sources: <a className="font-semibold text-purple" href="/resources/new-lawyer-iolta-malpractice-insurance/">IOLTA accounts and malpractice insurance for new lawyers</a>, <a className="font-semibold text-purple" href="/resources/bar-exam-cost-by-state/">bar exam cost by state</a>, and the <a className="font-semibold text-purple" href="/resources/post-bar-licensing-tracker/">post-bar licensing tracker</a>.</p>
+      </section>
       <section className="mt-10" aria-labelledby="attorney-faq">
         <h2 id="attorney-faq" className="font-display text-2xl font-extrabold">Attorney questions</h2>
         <div className="mt-4 space-y-4">

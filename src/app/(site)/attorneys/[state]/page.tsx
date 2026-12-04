@@ -49,6 +49,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   const unlisted = gs.filter((g) => g.kind === 'U');
   const abroad = gs.filter((g) => g.kind === 'I');
   const elsewhere = gs.filter((g) => g.kind === 'O').sort(byLabel);
+  const shared = gs.filter((g) => g.kind === 'R').sort(byLabel);
   const local = gs.filter((g) => g.kind === 'L').sort(byLabel);
   const letters = new Map<string, CityGroup[]>();
   for (const g of local) {
@@ -89,11 +90,17 @@ export default async function Page({ params }: { params: Promise<Params> }) {
             )) : <ul className="lg-hub__tiles">{local.map((g) => <Tile key={g.city} g={g} />)}</ul>}
           </section>
         ) : null}
-        {elsewhere.length ? (
+        {elsewhere.length || shared.length ? (
           <section className="lg-hub__group" aria-labelledby="elsewhere-h" data-filter-section="">
-            <h2 id="elsewhere-h">Offices outside {stateName} ({count(elsewhere)})</h2>
-            <p className="lg-hub__note">Licensed in {stateName}, with an office address in another state according to the record&apos;s state or ZIP code.</p>
-            <ul className="lg-hub__tiles">{elsewhere.map((g) => <Tile key={g.city} g={g} />)}</ul>
+            <h2 id="elsewhere-h">Offices outside {stateName} ({count([...elsewhere, ...shared])})</h2>
+            <p className="lg-hub__note">Licensed in {stateName}, with an office address in another state according to the record&apos;s state or ZIP code. Office cities with fewer than five {stateName} attorneys are combined into one page per state.</p>
+            {elsewhere.length ? <ul className="lg-hub__tiles">{elsewhere.map((g) => <Tile key={g.city} g={g} />)}</ul> : null}
+            {shared.length ? (
+              <>
+                <h3 className="lg-dir__empty-title">Other office states</h3>
+                <ul className="lg-hub__tiles" data-testid="shared-office-states">{shared.map((g) => <Tile key={g.city} g={g} />)}</ul>
+              </>
+            ) : null}
           </section>
         ) : null}
         {abroad.length ? (

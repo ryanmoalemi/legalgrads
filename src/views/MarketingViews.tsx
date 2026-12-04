@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { SPECIALTIES } from '@/lib/catalog';
+import { SPECIALTY_COPY } from '@/lib/specialtyContent';
 import { LEGAL_LINKS } from '@/lib/legal';
 import { BRAND, CONTACT_EMAIL } from '@/lib/site';
 import { PageIntro } from '@/components/ui';
@@ -109,6 +110,7 @@ export function SpecialtiesView() {
           </li>
         ))}
       </ul>
+      <p className="mt-8 text-ink">Running a small business? Read our guide to <Link className="font-semibold text-purple" href="/resources/small-business-legal-work-outside-court/">small business legal work outside court</Link>: contracts, LLCs, leases, demand letters, and trademarks, with official filing fees.</p>
     </div>
   );
 }
@@ -116,12 +118,58 @@ export function SpecialtiesView() {
 export function SpecialtyDetail({ slug }: { slug: string }) {
   const spec = SPECIALTIES.find((item) => item.slug === slug);
   if (!spec) return <div className="px-4 py-10">Unknown practice area.</div>;
+  const copy = SPECIALTY_COPY[spec.slug];
+  const url = `https://legalgrads.com/specialties/${spec.slug}/`;
+  const ld = copy ? {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebPage', '@id': url, url, name: copy.seoTitle, description: copy.metaDescription },
+      { '@type': 'FAQPage', mainEntity: copy.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+      { '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://legalgrads.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Practice areas', item: 'https://legalgrads.com/specialties/' },
+        { '@type': 'ListItem', position: 3, name: spec.name, item: url },
+      ] },
+    ],
+  } : null;
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10">
-      <img src={spec.icon} alt="" width={72} height={72} />
-      <PageIntro title={spec.name} body={spec.description} />
-      <p className="mt-4 text-ink">Examples: {spec.examples}. Claimed profiles can list this area after email-code verification and a manual bar review. Unclaimed roster pages are grouped by city and do not list a practice area.</p>
+    <div className="mx-auto max-w-3xl px-4 py-10" data-testid="specialty-detail">
+      {ld ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} /> : null}
+      <nav className="text-sm text-ink" aria-label="Breadcrumb"><Link href="/">Home</Link> › <Link href="/specialties/">Practice areas</Link> › {spec.name}</nav>
+      <img className="mt-4" src={spec.icon} alt="" width={72} height={72} />
+      <PageIntro title={copy?.h1 ?? spec.name} body={copy?.intro ?? spec.description} />
+      <p className="mt-4 text-ink">Examples: {spec.examples}.</p>
       <p className="mt-4"><Link className="font-semibold text-purple" href={`/find-lawyer/?specialty=${spec.slug}`}>See the directory</Link></p>
+      {copy?.sections.map((section) => (
+        <section key={section.heading} className="mt-8">
+          <h2 className="font-display text-2xl font-extrabold text-navy">{section.heading}</h2>
+          {section.paragraphs?.map((text) => <p key={text.slice(0, 40)} className="mt-3 leading-7 text-copy">{text}</p>)}
+          {section.bullets ? <ul className="mt-3 list-disc space-y-1 pl-6 leading-7 text-copy">{section.bullets.map((b) => <li key={b}>{b}</li>)}</ul> : null}
+        </section>
+      ))}
+      {copy ? (
+        <section className="mt-10" aria-labelledby="faq-h">
+          <h2 id="faq-h" className="font-display text-2xl font-extrabold text-navy">Common questions</h2>
+          <dl className="mt-3 space-y-4">
+            {copy.faq.map((f) => (
+              <div key={f.q}><dt className="font-display font-bold text-navy">{f.q}</dt><dd className="mt-1 leading-7 text-copy">{f.a}</dd></div>
+            ))}
+          </dl>
+        </section>
+      ) : null}
+      {copy?.related.length ? (
+        <section className="mt-10 rounded-2xl bg-cream p-5 ring-1 ring-navy/10" aria-labelledby="related-h">
+          <h2 id="related-h" className="font-display text-lg font-extrabold text-navy">Related</h2>
+          <ul className="mt-2 space-y-1">
+            {copy.related.map((r) => (
+              <li key={r.href}>{r.href.startsWith('http')
+                ? <a className="font-semibold text-purple" href={r.href} target="_blank" rel="noopener">{r.label}</a>
+                : <Link className="font-semibold text-purple" href={r.href}>{r.label}</Link>}</li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+      <p className="mt-8 text-sm text-ink">General information, not legal advice. LegalGrads is not a law firm.</p>
     </div>
   );
 }
