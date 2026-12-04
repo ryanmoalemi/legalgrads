@@ -66,8 +66,8 @@ test('state hub city filter hides empty sections and letters, and clears', async
   const box = await tile.boundingBox();
   const input = await filter.boundingBox();
   expect(box && input && box.y - input.y).toBeLessThan(400);
-  // A misspelling published on records still finds the canonical city.
-  await filter.fill('Los Angles');
+  // The published typo "Los Angles" now lives under the canonical city name.
+  await filter.fill('Los Angeles');
   await expect(tile).toBeVisible();
   await page.getByTestId('city-filter-clear').click();
   await expect(filter).toHaveValue('');

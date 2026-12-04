@@ -14,6 +14,7 @@ from datetime import datetime
 from pathlib import Path
 
 from suppression import is_suppressed, load_suppressed
+from places import correct_city_name, correct_city_slug, slugify_place
 from import_directory_profiles import directory_row
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -58,7 +59,7 @@ for r in csv.DictReader(SRC.open(newline='', encoding='utf-8')):
         rows.pop(bar, None)
         inactive.add(bar)
         continue
-    city = titlecase(clean(r.get('city')))
+    city = correct_city_name(titlecase(clean(r.get('city'))))
     school = clean(r.get('law_school')).split(';')[0].strip()
     try:
         verified = datetime.fromisoformat(clean(r.get('fetched_at'))).strftime('%b %-d, %Y')
@@ -69,7 +70,7 @@ for r in csv.DictReader(SRC.open(newline='', encoding='utf-8')):
     rows[bar] = {
         'slug': prev['slug'] if prev else f"{slugify(name)}-{bar}",
         'state': 'ca', 'stateCode': 'CA', 'stateName': 'California',
-        'city': prev['city'] if prev else (slugify(city) or 'california'),
+        'city': correct_city_slug(prev['city'] if prev else (slugify_place(city) or slugify(city) or 'california')),
         'cityName': city or 'California',
         'name': name, 'barNumber': bar,
         'admitted': d.strftime('%b %Y'), 'admissionDate': d.strftime('%Y-%m-%d'), 'admittedYear': str(d.year),
