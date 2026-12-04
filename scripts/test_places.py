@@ -76,3 +76,11 @@ typo, typo_redirect = present_profile({
 assert typo["city"] == "los-angeles" and typo["cityName"] == "Los Angeles"
 assert typo_redirect[0] == "/attorneys/ca/los-angles/rachael-doty-354384/"
 assert typo_redirect[1] == "/attorneys/ca/los-angeles/rachael-doty-354384/"
+
+typo2, typo2_redirect = present_profile({
+    "state": "ca", "stateCode": "CA", "city": "san-bernrdno", "cityName": "San Bernrdno",
+    "slug": "musa-auswin-bangura-355079", "name": "Musa Auswin Bangura", "barNumber": "355079",
+})
+assert typo2["city"] == "san-bernardino" and typo2["cityName"] == "San Bernardino"
+assert typo2_redirect[0] == "/attorneys/ca/san-bernrdno/musa-auswin-bangura-355079/"
+assert typo2_redirect[1] == "/attorneys/ca/san-bernardino/musa-auswin-bangura-355079/"

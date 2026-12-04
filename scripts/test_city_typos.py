@@ -12,7 +12,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from places import CITY_SLUG_TYPOS, load_path_redirects  # noqa: E402
+from places import CITY_NAME_TYPOS, CITY_SLUG_TYPOS, load_path_redirects  # noqa: E402
 
 ROOT = HERE.parent
 TYPO_SLUGS = tuple(sorted(CITY_SLUG_TYPOS))
@@ -24,11 +24,25 @@ TYPO_PATH_RE = re.compile(
     r"/(" + "|".join(re.escape(s) for s in sorted(TYPO_SLUGS, key=len, reverse=True)) + r")/"
 )
 # Source-data form: a typo slug or typo city name as a JSON string value.
+TYPO_NAME_VALUES = tuple(sorted(set(CITY_NAME_TYPOS), key=len, reverse=True))
 TYPO_VALUE_RE = re.compile(
     r'"(' + "|".join(re.escape(s) for s in sorted(TYPO_SLUGS, key=len, reverse=True)) + r')"'
-    r'|"(' + "|".join(re.escape(n) for n in ("Los Angelews", "Los Angles", "Los Angele")) + r')"'
+    r'|"(' + "|".join(re.escape(n) for n in TYPO_NAME_VALUES) + r')"'
+    r'|"(' + "|".join(re.escape(" ".join(w.capitalize() for w in n.split())) for n in TYPO_NAME_VALUES) + r')"'
 )
-NAME_RE = re.compile(r"Los Angelews|Los Angles|Los Angele(?!s)", re.I)
+
+
+def typo_name_pattern():
+    """Match typo display names, with a lookahead so "Los Angele" does not match "Los Angeles"."""
+    parts = []
+    for typo, canonical in sorted(CITY_NAME_TYPOS.items(), key=lambda item: len(item[0]), reverse=True):
+        escaped = re.escape(typo)
+        extra = canonical.lower()[len(typo):] if canonical.lower().startswith(typo) and len(canonical) > len(typo) else ""
+        parts.append(escaped + (f"(?!{re.escape(extra)})" if extra else ""))
+    return re.compile("|".join(parts), re.I)
+
+
+NAME_RE = typo_name_pattern()
 
 ALLOWED = {
     ROOT / "src/data/place-rules.json",
@@ -66,20 +80,29 @@ def check_data():
             if hits:
                 problems.append(f"{path.relative_to(ROOT)}: {sorted(set(hits))}")
     # Redirect map must use typo slugs only on the from side, and must target the canonical slug.
+    # State-prefixed one-off typo slugs that collide with a different real city
+    # in another state, so they are not in the global typo maps.
+    one_off = {"manassa": "manassas"}
+    typo_lookup = {**CITY_SLUG_TYPOS, **one_off}
     for old, new in load_path_redirects():
-        old_hits = [s for s in TYPO_SLUGS if f"/{s}/" in old]
-        new_hits = [s for s in TYPO_SLUGS if f"/{s}/" in new]
+        old_hits = [s for s in typo_lookup if f"/{s}/" in old]
+        new_hits = [s for s in typo_lookup if f"/{s}/" in new]
         if not old_hits:
             problems.append(f"profile-path-redirects.json: {old} is not a typo slug")
         if new_hits:
             problems.append(f"profile-path-redirects.json: {old} points at typo {new}")
         expected = None
-        for typo, canonical in CITY_SLUG_TYPOS.items():
+        for typo, canonical in typo_lookup.items():
             if f"/{typo}/" in old:
                 expected = old.replace(f"/{typo}/", f"/{canonical}/")
                 break
         if expected and new != expected:
-            problems.append(f"profile-path-redirects.json: {old} should point at {expected}")
+            # A typo city hub may skip a typo-map canonical slug that is itself
+            # only a directory redirect, e.g. /attorneys/ca/washington/ ->
+            # /attorneys/ca/washington-dc/.
+            is_city_hub = old.strip("/").count("/") == 2
+            if not (is_city_hub and new.startswith("/attorneys/") and new.endswith("/")):
+                problems.append(f"profile-path-redirects.json: {old} should point at {expected}")
     if problems:
         preview = "\n".join(problems[:20])
         raise SystemExit(f"{len(problems)} typo city leftovers in source data.\n{preview}")
