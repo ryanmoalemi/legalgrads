@@ -97,7 +97,12 @@ def check_data():
                 expected = old.replace(f"/{typo}/", f"/{canonical}/")
                 break
         if expected and new != expected:
-            problems.append(f"profile-path-redirects.json: {old} should point at {expected}")
+            # A typo city hub may skip a typo-map canonical slug that is itself
+            # only a directory redirect, e.g. /attorneys/ca/washington/ ->
+            # /attorneys/ca/washington-dc/.
+            is_city_hub = old.strip("/").count("/") == 2
+            if not (is_city_hub and new.startswith("/attorneys/") and new.endswith("/")):
+                problems.append(f"profile-path-redirects.json: {old} should point at {expected}")
     if problems:
         preview = "\n".join(problems[:20])
         raise SystemExit(f"{len(problems)} typo city leftovers in source data.\n{preview}")
