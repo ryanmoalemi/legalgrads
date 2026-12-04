@@ -31,5 +31,15 @@
     [820, 831, "WY"], [832, 838, "ID"], [840, 847, "UT"], [850, 865, "AZ"], [870, 884, "NM"],
     [885, 885, "TX"], [889, 898, "NV"], [900, 961, "CA"], [962, 966, "AP"], [967, 968, "HI"],
     [970, 979, "OR"], [980, 994, "WA"], [995, 999, "AK"]
-  ]
+  ],
+  "cityNameTypos": {
+    "los angles": "Los Angeles",
+    "los angelews": "Los Angeles",
+    "los angele": "Los Angeles"
+  },
+  "citySlugTypos": {
+    "los-angles": "los-angeles",
+    "los-angelews": "los-angeles",
+    "los-angele": "los-angeles"
+  }
 }

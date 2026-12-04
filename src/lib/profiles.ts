@@ -7,7 +7,7 @@ import unclaimedAdded from '@/data/unclaimed-added.json';
 import { isSuppressedRecord } from '@/lib/suppression';
 import zipCentroids from '../../public/data/zip-centroids.json';
 import { miles, type LatLng } from '@/lib/geo';
-import { expandCityName, expandSchool, slugifyPlace, zipRegion } from '@/lib/places';
+import { correctCityName, correctCitySlug, expandCityName, expandSchool, slugifyPlace, zipRegion } from '@/lib/places';
 import { US_STATES } from '@/lib/states';
 import placeIndex from '@/data/place-index.json';
 
@@ -100,7 +100,7 @@ export const SLUG_REDIRECTS: { from: string; to: string }[] = [];
 function presentProfile(p: AttorneyProfile): AttorneyProfile {
   if (p.demo) return p;
   if (p.claimed) return { ...p, lawSchool: expandSchool(p.lawSchool) };
-  const cityName = expandCityName(p.cityName);
+  const cityName = expandCityName(correctCityName(p.cityName));
   const region = zipRegion(p.officeZip);
   const out = Boolean(region && region !== p.stateCode);
   const next: AttorneyProfile = {
@@ -110,10 +110,10 @@ function presentProfile(p: AttorneyProfile): AttorneyProfile {
     ...(out ? { officeState: p.officeState || region || undefined, locationLabel: p.locationLabel || `${cityName}, ${region}` } : {}),
   };
   const suffix = p.city.match(/-([a-z]{2})$/);
-  const newCityBase = slugifyPlace(cityName);
+  const newCityBase = correctCitySlug(slugifyPlace(cityName));
   const keep = suffix && STATE_SUFFIXES.has(suffix[1]) && !newCityBase.endsWith(`-${suffix[1]}`) ? `-${suffix[1]}` : '';
   const newCity = `${newCityBase}${keep}`;
-  if (cityName !== p.cityName && !FROZEN_CITIES.has(p.city) && newCity && newCity !== p.city) {
+  if (!FROZEN_CITIES.has(p.city) && newCity && newCity !== p.city && (cityName !== p.cityName || correctCitySlug(p.city) !== p.city)) {
     SLUG_REDIRECTS.push(
       { from: `/attorneys/${p.state}/${p.city}/${p.slug}/`, to: `/attorneys/${p.state}/${newCity}/${p.slug}/` },
       { from: `/attorneys/${p.state}/${p.city}/`, to: `/attorneys/${p.state}/${newCity}/` },

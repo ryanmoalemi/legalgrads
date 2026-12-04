@@ -20,6 +20,7 @@ jobs:
       - run: python3 scripts/test_profile_favicon.py
       - run: python3 scripts/test_profile_place.py
       - run: python3 scripts/test_places.py
+      - run: python3 scripts/test_city_typos.py
       - run: python3 scripts/test_withdrawn_sources.py
       - run: python3 scripts/test_profile_uniqueness.py
       - run: pip install markdown pyyaml
@@ -27,4 +28,5 @@ jobs:
       - run: npm run build
       - run: python3 scripts/test_suppression_published.py --output out
       - run: python3 scripts/test_withdrawn_sources.py --output out
+      - run: python3 scripts/test_city_typos.py --output out
       - run: npx playwright test

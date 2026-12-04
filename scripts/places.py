@@ -5,9 +5,13 @@ import re
 import unicodedata
 from pathlib import Path
 
-RULES = json.loads((Path(__file__).resolve().parent.parent / "src/data/place-rules.json").read_text(encoding="utf-8"))
+ROOT = Path(__file__).resolve().parent.parent
+RULES = json.loads((ROOT / "src/data/place-rules.json").read_text(encoding="utf-8"))
 TOKEN = RULES["token"]
 ZIP3 = RULES["zip3"]
+CITY_NAME_TYPOS = {key.lower(): value for key, value in (RULES.get("cityNameTypos") or {}).items()}
+CITY_SLUG_TYPOS = dict(RULES.get("citySlugTypos") or {})
+PATH_REDIRECTS_FILE = ROOT / "src/data/profile-path-redirects.json"
 STATE_SUFFIXES = {
     "al", "ak", "az", "ar", "ca", "co", "ct", "de", "dc", "fl", "ga", "hi", "id", "il", "in", "ia",
     "ks", "ky", "la", "me", "md", "ma", "mi", "mn", "ms", "mo", "mt", "ne", "nv", "nh", "nj", "nm",
@@ -19,6 +23,37 @@ STATE_SUFFIXES = {
 def slugify_place(value):
     text = unicodedata.normalize("NFKD", value).encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]+", "-", text).strip("-")
+
+
+
+def correct_city_name(name):
+    """Map typo office cities such as "Los Angles" to the canonical name."""
+    key = re.sub(r"\s+", " ", str(name or "").strip()).lower()
+    return CITY_NAME_TYPOS.get(key, name)
+
+
+def correct_city_slug(slug):
+    """Map typo URL slugs such as los-angles to los-angeles."""
+    return CITY_SLUG_TYPOS.get(slug or "", slug or "")
+
+
+def load_path_redirects():
+    """Permanent stubs for typo profile and city URLs that were already published."""
+    if not PATH_REDIRECTS_FILE.exists():
+        return []
+    rows = json.loads(PATH_REDIRECTS_FILE.read_text(encoding="utf-8"))
+    out = []
+    for row in rows:
+        if not (isinstance(row, list) and len(row) == 2):
+            raise SystemExit(f"{PATH_REDIRECTS_FILE} entries must be [from, to] path pairs")
+        old, new = row
+        if not (isinstance(old, str) and isinstance(new, str) and old.startswith("/attorneys/") and new.startswith("/attorneys/")):
+            raise SystemExit(f"bad redirect pair {row}")
+        if old == new:
+            raise SystemExit(f"redirect points at itself: {old}")
+        out.append((old, new))
+    return out
+
 
 
 def fix_mc(token):
@@ -75,7 +110,7 @@ def present_profile(profile):
         return profile, None
     original_city = profile.get("city") or ""
     original_name = profile.get("cityName") or ""
-    city_name = expand_city_name(original_name)
+    city_name = expand_city_name(correct_city_name(original_name))
     profile["cityName"] = city_name
     profile["lawSchool"] = expand_school(profile.get("lawSchool") or "")
     region = zip_region(profile.get("officeZip") or "")
@@ -84,10 +119,11 @@ def present_profile(profile):
         profile["locationLabel"] = profile.get("locationLabel") or f"{city_name}, {region}"
     frozen = original_city in ("office-unlisted", "location-not-listed", "international-offices")
     new_city = slugify_place(city_name) if city_name else original_city
+    new_city = correct_city_slug(new_city) or new_city
     suffix = re.search(r"-([a-z]{2})$", original_city)
     if suffix and suffix.group(1) in STATE_SUFFIXES and not new_city.endswith("-" + suffix.group(1)):
         new_city = new_city + "-" + suffix.group(1)
-    if not frozen and city_name != original_name and new_city and new_city != original_city:
+    if not frozen and new_city and new_city != original_city and (city_name != original_name or original_city in CITY_SLUG_TYPOS):
         old = f"/attorneys/{profile['state']}/{original_city}/{profile['slug']}/"
         profile["city"] = new_city
         new = f"/attorneys/{profile['state']}/{new_city}/{profile['slug']}/"

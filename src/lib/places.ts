@@ -4,6 +4,18 @@ const STATE_NAMES: Record<string, string> = Object.fromEntries(US_STATES.map((s)
 
 const TOKEN = rules.token as Record<string, string>;
 const ZIP3 = rules.zip3 as [number, number, string][];
+const CITY_NAME_TYPOS = (rules as { cityNameTypos?: Record<string, string> }).cityNameTypos || {};
+const CITY_SLUG_TYPOS = (rules as { citySlugTypos?: Record<string, string> }).citySlugTypos || {};
+
+export function correctCityName(name: string): string {
+  const key = name.replace(/\s+/g, ' ').trim().toLowerCase();
+  return CITY_NAME_TYPOS[key] || name;
+}
+
+export function correctCitySlug(slug: string): string {
+  return CITY_SLUG_TYPOS[slug] || slug;
+}
+
 
 export function slugifyPlace(value: string): string {
   return value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

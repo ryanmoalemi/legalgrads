@@ -13,7 +13,7 @@ import re
 from pathlib import Path
 from urllib.parse import quote
 
-from places import REGION_NAMES, display_city, place_of, place_unknown, present_profile, region_hub
+from places import REGION_NAMES, display_city, load_path_redirects, place_of, place_unknown, present_profile, region_hub
 city_unknown = place_unknown  # every page check below uses the normalized directory place
 from profile_chrome import FOOTER_MARKER, HEADER_MARKER, footer_html, header_html, icon
 from suppression import is_suppressed
@@ -711,6 +711,8 @@ def main():
     for old, new in {**redirects, **hubs}.items():
         write_redirect(old, new)
     for old, new in hub_redirects(profiles).items():
+        write_redirect(old, new)
+    for old, new in load_path_redirects():
         write_redirect(old, new)
     write_directory_places(profiles)
     assert_attorney_favicons(OUT / "attorneys")
