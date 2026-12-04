@@ -4,7 +4,9 @@
 Keyed on (stateCode, barNumber) as text. Status is always taken from the
 source CSV row exactly. Only active registrations (Currently registered, Due to
 reregister) become new profiles; inactive rows are reported as skipped.
-Claimed or owner-edited profiles and all existing URLs are left untouched.
+An existing unclaimed profile whose source row is no longer active (for
+example Delinquent or Resigned) is withdrawn from the site and reported as
+hiddenInactive. Claimed or owner-edited profiles are left untouched.
 Re-running after apply finds zero changes.
 Usage: ny_roster_sync.py CSV [--apply] [--verified "Nov 4, 2026"]
 """
@@ -29,6 +31,11 @@ def title(v):
     return " ".join(w.capitalize() for w in v.split())
 
 
+def no_dash(v):
+    """Source text such as "McGill University \u2014 Faculty of Law" becomes "McGill University, Faculty of Law"."""
+    return re.sub(r"\s*[\u2013\u2014]\s*", ", ", v).strip(", ")
+
+
 def build(r, verified):
     bar = r["registration_number"]
     name = " ".join(title(x) for x in (r["first_name"], r["middle_name"], r["last_name"], r["suffix"]) if x)
@@ -40,7 +47,7 @@ def build(r, verified):
         p.update(city="location-not-listed", cityName="Office city not listed")
     p.update(name=name, barNumber=bar, admitted=r["year_admitted"], admittedYear=r["year_admitted"],
              status=r["status"], discipline="Check NY Courts attorney search",
-             lawSchool=r["law_school"] or "Not listed", lastVerified=verified,
+             lawSchool=no_dash(r["law_school"]) or "Not listed", lastVerified=verified,
              recordLinkType="individual_official_data_record",
              sourceAuthority="New York State Unified Court System", sourceUrl=API + bar,
              officialLookupUrl="https://iapps.courts.state.ny.us/attorneyservices/search")
@@ -68,8 +75,9 @@ def main():
     if len(idx) != len(added):
         raise SystemExit("Duplicate existing keys")
     urls = {f"/attorneys/{p['state']}/{p['city']}/{p['slug']}/" for p in added}
-    stats = {"new": 0, "updated": 0, "unchanged": 0, "skippedInactive": 0, "preserved": 0, "skippedSuppressed": 0, "removed": removed}
-    new_urls, fresh = [], []
+    stats = {"new": 0, "updated": 0, "unchanged": 0, "skippedInactive": 0, "preserved": 0, "skippedSuppressed": 0, "removed": removed,
+             "hiddenInactive": 0}
+    new_urls, fresh, hidden = [], [], []
     for r in csv.DictReader(open(src, encoding="utf-8")):
         key = ("NY", r["registration_number"])
         i = idx.get(key)
@@ -98,6 +106,9 @@ def main():
         cur = added[i]
         if cur.get("claimed") or cur.get("ownerEdited"):
             stats["preserved"] += 1
+        elif r["status"] not in ACTIVE:
+            stats["hiddenInactive"] += 1
+            hidden.append({"url": f"/attorneys/ny/{cur['city']}/{cur['slug']}/", "status": r["status"]})
         elif cur["status"] != r["status"]:
             stats["updated"] += 1
             if apply:
@@ -106,7 +117,10 @@ def main():
                     cur["lastVerified"] = verified
         else:
             stats["unchanged"] += 1
-    if apply and (fresh or stats["updated"] or removed):
+    hidden_urls = {h["url"] for h in hidden}
+    if apply and hidden_urls:
+        added = [p for p in added if f"/attorneys/{p['state']}/{p['city']}/{p['slug']}/" not in hidden_urls]
+    if apply and (fresh or stats["updated"] or removed or hidden_urls):
         for p in fresh:
             pos = next((j for j, q in enumerate(added) if q["stateCode"] == "NY" and q["barNumber"] > p["barNumber"]), None)
             if pos is None:
@@ -114,14 +128,14 @@ def main():
                 pos = (max(ny_positions) + 1) if ny_positions else len(added)
             added.insert(pos, p)
         ADDED.write_text(json.dumps(added, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-        if fresh or removed:
+        if fresh or removed or hidden_urls:
             d = json.loads(DIRECTORY.read_text(encoding="utf-8"))
-            d = [row for row in d if not is_suppressed(row, suppressed)]
+            d = [row for row in d if not is_suppressed(row, suppressed) and row.get("u") not in hidden_urls]
             d.extend({"id": p["barNumber"], "n": p["name"], "c": p["cityName"], "z": p.get("officeZip") or "",
                       "a": p["admittedYear"], "u": f"/attorneys/ny/{p['city']}/{p['slug']}/", "s": "NY"} for p in fresh)
             d.sort(key=lambda r: (r["s"], r["id"]))
             DIRECTORY.write_text(json.dumps(d, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8")
-    print(json.dumps({**stats, "newUrls": new_urls}, indent=1))
+    print(json.dumps({**stats, "hiddenUrls": hidden, "newUrls": new_urls}, indent=1))
 
 
 if __name__ == "__main__":

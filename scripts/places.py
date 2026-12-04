@@ -115,6 +115,16 @@ STATE_NAMES = {
     "WV": "West Virginia", "WI": "Wisconsin", "WY": "Wyoming",
 }
 
+# Office regions that can appear on a record, for the shared out-of-state hub label.
+REGION_NAMES = {**STATE_NAMES, "PR": "Puerto Rico", "VI": "U.S. Virgin Islands", "GU": "Guam",
+                "AA": "Armed Forces Americas", "AE": "Armed Forces Europe", "AP": "Armed Forces Pacific"}
+REGION_HUB_PREFIX = "offices-in-"
+
+
+def region_hub(hub):
+    """True for a shared /attorneys/{state}/offices-in-{region}/ hub (see scripts/build_places.py)."""
+    return hub.startswith(REGION_HUB_PREFIX)
+
 
 def display_city(name):
     """"Columbus, Ohio" -> "Columbus" so labels never read "Columbus, Ohio, OH"."""

@@ -20,6 +20,10 @@ jobs:
       - run: python3 scripts/test_profile_favicon.py
       - run: python3 scripts/test_profile_place.py
       - run: python3 scripts/test_places.py
+      - run: python3 scripts/test_withdrawn_sources.py
+      - run: pip install markdown pyyaml
+      - run: python3 scripts/build_resources.py --check
       - run: npm run build
       - run: python3 scripts/test_suppression_published.py --output out
+      - run: python3 scripts/test_withdrawn_sources.py --output out
       - run: npx playwright test

@@ -149,9 +149,17 @@ export function placeOf(p: AttorneyProfile): Place {
   return { hub: p.city, name: displayCity(p.cityName), region, kind: region ? 'O' : 'L' };
 }
 
+/** Group kinds: the record kinds plus R, a shared hub for small out-of-state office cities
+ * (/attorneys/{state}/offices-in-{office-state}/, see scripts/build_places.py). */
+export type GroupKind = PlaceKind | 'R';
+export const REGION_HUB_PREFIX = 'offices-in-';
+/** Shared hubs and city groups below this size are noindex, follow. */
+export const MIN_INDEXED_GROUP = 5;
+const REGION_EXTRA: Record<string, string> = { PR: 'Puerto Rico', VI: 'U.S. Virgin Islands', GU: 'Guam', AA: 'Armed Forces Americas', AE: 'Armed Forces Europe', AP: 'Armed Forces Pacific' };
+export const regionName = (code: string) => US_STATES.find((s) => s.code === code)?.name ?? REGION_EXTRA[code] ?? code;
 export type CityGroup = {
   state: string; stateName: string; stateCode: string; city: string; cityName: string; profiles: AttorneyProfile[];
-  kind: PlaceKind; region: string;
+  kind: GroupKind; region: string;
   /** Other spellings published on the records in this group, so the city filter finds them. */
   aliases: string[];
   nearby?: { href: string; label: string }[];
@@ -164,13 +172,18 @@ export function cityGroups(): CityGroup[] {
   for (const p of REAL_PROFILES) {
     const place = placeOf(p);
     const k = `${p.state}/${place.hub}`;
-    if (!m.has(k)) m.set(k, { state: p.state, stateName: p.stateName, stateCode: p.stateCode, city: place.hub, cityName: place.name, kind: place.kind, region: place.region, aliases: [], profiles: [] });
+    const shared = place.kind === 'O' && place.hub.startsWith(REGION_HUB_PREFIX);
+    if (!m.has(k)) m.set(k, { state: p.state, stateName: p.stateName, stateCode: p.stateCode, city: place.hub, cityName: shared ? `Offices in ${regionName(place.region)}` : place.name, kind: shared ? 'R' : place.kind, region: place.region, aliases: [], profiles: [] });
     const g = m.get(k)!;
     g.profiles.push(p);
     const raw = displayCity(p.cityName);
-    if (place.kind !== 'U' && place.kind !== 'I' && raw && raw.toLowerCase() !== place.name.toLowerCase() && !g.aliases.includes(raw)) g.aliases.push(raw);
+    if (shared && place.name && !g.aliases.includes(place.name)) g.aliases.push(place.name);
+    if (!shared && place.kind !== 'U' && place.kind !== 'I' && raw && raw.toLowerCase() !== place.name.toLowerCase() && !g.aliases.includes(raw)) g.aliases.push(raw);
   }
-  for (const g of m.values()) g.profiles.sort((a, b) => a.name.localeCompare(b.name));
+  for (const g of m.values()) {
+    g.profiles.sort((a, b) => a.name.localeCompare(b.name));
+    if (g.kind === 'R') g.profiles.sort((a, b) => placeOf(a).name.localeCompare(placeOf(b).name));
+  }
   const groups = [...m.values()].sort((a, b) => b.profiles.length - a.profiles.length || a.cityName.localeCompare(b.cityName));
   const zips = zipCentroids as unknown as Record<string, LatLng>;
   const anchor = (g: CityGroup): LatLng | null => {
@@ -203,6 +216,11 @@ export function cityGroups(): CityGroup[] {
   return cityGroupCache;
 }
 export const cityPath = (state: string, city: string) => `/attorneys/${state}/${city}/`;
+
+/** Groups with no local search intent stay crawlable but out of the index and the sitemap:
+ * every "office location not listed" group, and shared out-of-state hubs with fewer than 5 profiles. */
+export const groupIndexable = (g: Pick<CityGroup, 'kind' | 'profiles'>) =>
+  g.kind !== 'U' && !(g.kind === 'R' && g.profiles.length < MIN_INDEXED_GROUP);
 
 export const calbarUrl = (n: string) => `https://apps.calbar.ca.gov/attorney/Licensee/Detail/${n}`;
 

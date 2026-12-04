@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { type AttorneyProfile, type CityGroup, cityGroups, cityListLabel, cityUnknown, cityPath, hasLegacyProfiles, profilePath } from '@/lib/profiles';
+import { type AttorneyProfile, type CityGroup, cityGroups, cityListLabel, cityPath, groupIndexable, hasLegacyProfiles, placeOf, profilePath, regionName } from '@/lib/profiles';
 
 /** City pages show this many compact rows; the rest are on /page/{n}/ so every profile stays linked. */
 export const CITY_PAGE_SIZE = 100;
@@ -19,6 +19,7 @@ export function cityHeading(g: CityGroup): string {
   if (g.kind === 'U') return `${g.stateName} attorneys with no office city listed`;
   if (g.kind === 'I') return `${g.stateName} attorneys with offices outside the U.S.`;
   if (g.kind === 'O') return `${cityListLabel(g)} offices of ${g.stateName} attorneys`;
+  if (g.kind === 'R') return `${g.stateName} attorneys with offices in ${regionName(g.region)}`;
   return `${g.cityName}, ${g.stateCode} attorneys admitted 2024 or later`;
 }
 
@@ -33,6 +34,9 @@ export function cityIntro(g: CityGroup): string {
   }
   if (g.kind === 'I') {
     return `${lead} in ${g.stateName} in 2024 or later. The licensing record does not confirm a U.S. office city. Each profile shows the license status from ${authority} records. LegalGrads doesn't rank or recommend attorneys.`;
+  }
+  if (g.kind === 'R') {
+    return `${lead} in ${g.stateName} in 2024 or later and ${list} an office in ${regionName(g.region)}. Office cities with fewer than five of these attorneys are combined on this page, and each row shows the office city from the licensing record. Each profile shows license details from ${legacy ? 'public State Bar' : authority} records. LegalGrads doesn't rank or recommend attorneys.`;
   }
   if (g.kind === 'O') {
     return `${lead} in ${g.stateName} in 2024 or later and ${list} an office in ${cityListLabel(g)}. Each profile shows license details from ${legacy ? 'public State Bar' : authority} records. LegalGrads doesn't rank or recommend attorneys.`;
@@ -55,13 +59,18 @@ export function cityMetadata(g: CityGroup, page: number): Metadata {
   const title = `${cityHeading(g)}${suffix} | LegalGrads`;
   const description = g.kind === 'U' || g.kind === 'I'
     ? `Browse ${n} attorney${n === 1 ? '' : 's'} licensed in ${g.stateName} and admitted in 2024 or later whose record lists no office city. Contact attorneys directly; no referral fees.`
+    : g.kind === 'R'
+    ? `Browse ${n} attorney${n === 1 ? '' : 's'} admitted in ${g.stateName} in 2024 or later with an office in ${regionName(g.region)}, grouped by office city. Contact attorneys directly; no referral fees.`
     : g.kind === 'O'
     ? `Browse ${n} attorney${n === 1 ? '' : 's'} admitted in ${g.stateName} in 2024 or later with an office in ${place}. Contact attorneys directly; no referral fees.`
     : legacy
     ? `Browse ${n} newly licensed ${g.cityName}, ${g.stateCode} attorney${n === 1 ? '' : 's'} with license details from ${g.stateName} State Bar records. Contact attorneys directly; no referral fees.`
     : `Browse ${n} attorney${n === 1 ? '' : 's'} admitted in ${g.stateName} in 2024 or later. License details come from public licensing records. Contact attorneys directly; no referral fees.`;
   const href = cityPageHref(g, page);
-  return { title: { absolute: title }, description, alternates: { canonical: href }, openGraph: { title, description, url: href } };
+  return {
+    title: { absolute: title }, description, alternates: { canonical: href }, openGraph: { title, description, url: href },
+    ...(groupIndexable(g) ? {} : { robots: { index: false, follow: true } }),
+  };
 }
 
 function pagerPages(page: number, total: number): number[] {
@@ -93,6 +102,10 @@ function admitted(p: AttorneyProfile): string {
 }
 
 function rowPlace(g: CityGroup, p: AttorneyProfile): string {
+  if (g.kind === 'R') {
+    const place = placeOf(p);
+    return place.name ? `${place.name}, ${place.region}` : '';
+  }
   if (g.kind !== 'I') return '';
   const label = (p.locationLabel || '').trim();
   return label && !/unconfirmed|not listed/i.test(label) ? label : 'Office city not confirmed';
@@ -143,7 +156,7 @@ export function CityDirectory({ g, page }: { g: CityGroup; page: number }) {
         <section className="lg-hub__group" aria-labelledby="profiles-h">
           <h2 id="profiles-h">Attorney profiles</h2>
           <Pager g={g} page={page} where="top" />
-          <p className="lg-hub__note" data-testid="city-count">{g.profiles.length === 1 ? '1 profile' : `${g.profiles.length.toLocaleString('en-US')} profiles`}{total > 1 ? `. Showing ${(start + 1).toLocaleString('en-US')} to ${(start + rows.length).toLocaleString('en-US')}, page ${page} of ${total}` : ''}. Sorted A to Z by first name, not ranked.</p>
+          <p className="lg-hub__note" data-testid="city-count">{g.profiles.length === 1 ? '1 profile' : `${g.profiles.length.toLocaleString('en-US')} profiles`}{total > 1 ? `. Showing ${(start + 1).toLocaleString('en-US')} to ${(start + rows.length).toLocaleString('en-US')}, page ${page} of ${total}` : ''}. {g.kind === 'R' ? 'Sorted by office city, then A to Z by first name, not ranked.' : 'Sorted A to Z by first name, not ranked.'}</p>
           <ul className="lg-hub__rows" data-testid="city-rows">
             {rows.map((p) => {
               const where = rowPlace(g, p);

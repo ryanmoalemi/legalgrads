@@ -13,7 +13,7 @@ import re
 from pathlib import Path
 from urllib.parse import quote
 
-from places import display_city, place_of, place_unknown, present_profile
+from places import REGION_NAMES, display_city, place_of, place_unknown, present_profile, region_hub
 city_unknown = place_unknown  # every page check below uses the normalized directory place
 from profile_chrome import FOOTER_MARKER, HEADER_MARKER, footer_html, header_html, icon
 from suppression import is_suppressed
@@ -146,9 +146,17 @@ def where_line(p):
 
 def crumb_label(p):
     place = place_of(p)
+    if place["kind"] == "O" and region_hub(place["hub"]):
+        return f"Offices in {REGION_NAMES.get(place['region'], place['region'])}"
     if place["kind"] == "O":
         return f"{place['name']}, {place['region']}"
     return place["name"]
+
+
+def tracker_path(p):
+    """The attorney's own state page in the post-bar licensing tracker (same slugs as nationalPostBar.ts)."""
+    slug = re.sub(r"[^a-z0-9]+", "-", p["stateName"].lower()).strip("-")
+    return f"/resources/post-bar-licensing-tracker/{slug}/"
 
 
 def hub_path(p):
@@ -442,7 +450,12 @@ def page_html(p):
     city_href = hub_path(p)
     state_href = f"/attorneys/{p['state']}/"
     bar_value = license_parts(p)[-1]
-    more_label = f"More attorneys licensed in {esc(p['stateName'])}" if city_unknown(p) else f"More attorneys in {esc(crumb)}"
+    if city_unknown(p):
+        more_label = f"More attorneys licensed in {esc(p['stateName'])}"
+    elif region_hub(place_of(p)["hub"]):
+        more_label = f"More {esc(p['stateName'])} attorneys with offices in {esc(REGION_NAMES.get(place_of(p)['region'], ''))}"
+    else:
+        more_label = f"More attorneys in {esc(crumb)}"
     claim_items = (
         ("person", "Add your photo and background"),
         ("layers", "Describe your services and fees"),
@@ -473,6 +486,7 @@ def page_html(p):
         f'<div class="about-col">{about_html(p, fn)}</div></div>'
         f"{steps_html()}{EXAMPLE_SLOT}"
         f'<p class="browse">Looking for legal help? <a href="/find-lawyer/">Browse attorneys</a> <span aria-hidden="true">·</span> <a href="{city_href}">{more_label}</a></p>'
+        f'<p class="browse">New to practice in {esc(p["stateName"])}? <a href="{tracker_path(p)}">{esc(p["stateName"])} post-bar licensing tracker</a>: first license fees, oath, and new-lawyer CLE.</p>'
         f"{disc}"
         f'<p class="small fixes">Something wrong? <a href="{correction_href(path)}">Suggest a correction</a></p>'
         f"</main></div>{footer_html()}"
@@ -707,7 +721,9 @@ def main():
         body = ["<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
                 "<sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">"]
         for part in parts:
-            body.append(f"<sitemap><loc>{SITE}/sitemap/{part.name}</loc></sitemap>")
+            days = re.findall(r"<lastmod>(\d{4}-\d{2}-\d{2})", part.read_text(encoding="utf-8"))
+            mod = f"<lastmod>{max(days)}</lastmod>" if days else ""
+            body.append(f"<sitemap><loc>{SITE}/sitemap/{part.name}</loc>{mod}</sitemap>")
         body.append("</sitemapindex>")
         (OUT / "sitemap.xml").write_text("\n".join(body) + "\n", encoding="utf-8")
     print(f"profiles {len(profiles)} bytes {total} avg {total / len(profiles):.0f}")

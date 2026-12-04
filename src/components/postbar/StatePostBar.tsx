@@ -140,7 +140,11 @@ export function StatePostBar({ s }: { s: NationalState }) {
         </section>
       )}
 
-      <section className="mt-12 rounded-3xl bg-cream p-6 sm:p-8">
+      <nav className="mt-12 text-sm text-ink" aria-label="Related guides">
+        Related guides: <a className="font-semibold text-purple" href="/resources/bar-exam-cost-by-state/">bar exam cost by state</a> and <a className="font-semibold text-purple" href="/resources/new-lawyer-iolta-malpractice-insurance/">IOLTA accounts and malpractice insurance for new lawyers</a>.
+      </nav>
+
+      <section className="mt-6 rounded-3xl bg-cream p-6 sm:p-8">
         <h2 className="font-display text-xl font-extrabold text-navy">Official sources</h2>
         <p className="mt-2 text-sm text-ink">Checked {prettyDate(s.lastVerified)}. If a figure is not on the linked page, this tracker says {NOT_PUBLISHED}.</p>
         <ul className="mt-4 grid gap-2 sm:grid-cols-2">

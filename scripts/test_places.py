@@ -7,7 +7,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from build_places import build, load  # noqa: E402
+from build_places import MIN_OFFICE_CITY, REGION_HUB_PREFIX, build, consolidate, final_place, load  # noqa: E402
 from places import display_city  # noqa: E402
 
 rows = load()
@@ -45,4 +45,22 @@ for p in rows:
     if hit and hit[3] == "U":
         unknown[p["state"]].add(hit[0])
 assert all(len(v) == 1 for v in unknown.values()), unknown
-print(f"place rules ok ({len(index)} placed records)")
+
+# Cross-state consolidation: every remaining out-of-state city hub has at least MIN_OFFICE_CITY
+# records for its licensing state; smaller ones share /attorneys/{state}/offices-in-{region}/.
+stats = collections.Counter()
+final = consolidate(rows, dict(index), stats)
+assert stats["cross-state city groups consolidated"] > 0
+sizes = collections.Counter()
+for p in rows:
+    hit = final_place(p, final)
+    if hit[3] == "O" and not hit[0].startswith(REGION_HUB_PREFIX):
+        sizes[(p["state"], hit[0])] += 1
+    if hit[0].startswith(REGION_HUB_PREFIX):
+        assert hit[3] == "O" and hit[2] and hit[1], hit  # keeps its own city label and office state
+        assert hit[2] != p["stateCode"], hit
+small = [k for k, n in sizes.items() if n < MIN_OFFICE_CITY]
+assert not small, small[:5]
+# The record keeps its profile URL fields: consolidation never edits source rows.
+assert all(p["city"] == by_key[f"{p['state']}|{p['barNumber']}"]["city"] for p in rows)
+print(f"place rules ok ({len(index)} placed records; {stats['cross-state city groups consolidated']} of {stats['cross-state city groups']} cross-state city groups consolidated)")

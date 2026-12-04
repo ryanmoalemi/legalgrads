@@ -193,6 +193,7 @@ export function AttorneyProfilePage({ p }: { p: AttorneyProfile }) {
             </section>
             <div id="example-slot" data-example="1" />
             <p className="browse">Looking for legal help? <Link href="/find-lawyer/">Browse attorneys</Link></p>
+            <p className="browse">New to practice in {p.stateName}? <Link href={`/resources/post-bar-licensing-tracker/${p.stateName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')}/`}>{p.stateName} post-bar licensing tracker</Link>: first license fees, oath, and new-lawyer CLE.</p>
             {legacy(p) ? <LegacyDisclaimer /> : <NeutralDisclaimer />}
             <p className="small fixes">Something wrong? <a href={correctionHref(path)}>Suggest a correction</a></p>
           </>

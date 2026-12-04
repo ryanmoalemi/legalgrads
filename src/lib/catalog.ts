@@ -7,6 +7,9 @@ export interface SpecialtyDef {
   examples: string;
 }
 
+/** Last date the practice-area pages were rewritten (sitemap lastmod). */
+export const SPECIALTIES_UPDATED = '2026-12-03';
+
 export const SPECIALTIES: SpecialtyDef[] = [
   {
     id: 'contracts',
