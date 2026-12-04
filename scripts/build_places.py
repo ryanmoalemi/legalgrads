@@ -157,9 +157,12 @@ def build(rows):
         elsewhere = max([n for (r2, other), n in name_count.items() if other == name and r2 != region] or [0])
         if here <= 2 and elsewhere >= 5 and (z not in REAL_ZIPS or (dominant and dominant.lower() != name.lower())):
             return True
-        if not dominant or dominant.lower() == name.lower() or here >= 5:
+        if not dominant or dominant.lower() == name.lower():
             return False
-        return any(n >= 5 and 0 < lev(name.lower(), other.lower()) <= 2 for n, other in names_by_region[region])
+        # A spelling used 5 or more times counts as a real place unless the near name is
+        # at least 20 times bigger (Los Angles with 5 records next to Los Angeles with thousands).
+        return any(0 < lev(name.lower(), other.lower()) <= 2 and (n >= 20 * here if here >= 5 else n >= 5)
+                   for n, other in names_by_region[region])
 
     def from_zip(z):
         names = zip_names.get(z)

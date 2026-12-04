@@ -57,3 +57,20 @@ test('profiles link to their own state tracker page and hidden NY profiles are g
   expect(profile).toContain('href="/resources/post-bar-licensing-tracker/california/"');
   expect((await request.get('/attorneys/ny/new-york/salwa-muhammad-sayed-adly-5892427/')).status()).toBe(404);
 });
+
+test('Dec 2026 California admits are published once, with the same page rules as older profiles', async ({ request }) => {
+  const xml = await sitemapParts(request);
+  for (const path of ['/attorneys/ca/sherman-oaks/john-hovik-nahabedian-370578/', '/attorneys/ca/los-angeles/ziyi-li-370149/', '/attorneys/ca/kelseyville/joseph-karl-zimmerman-369339/']) {
+    expect(xml).toContain(`<loc>https://legalgrads.com${path}</loc>`);
+    const res = await request.get(path);
+    expect(res.status(), path).toBe(200);
+    const html = await res.text();
+    expect(html).toContain('href="/resources/post-bar-licensing-tracker/california/"');
+    expect(html).not.toMatch(/[\u2014\u2013]/);
+  }
+  // Bar 369339 was already published in November, so the new feed did not add a second page.
+  expect(xml.match(/joseph-karl-zimmerman-369339/g)?.length).toBe(1);
+  // A new admit with no office city reads Licensed in California and stays out of the city sitemap.
+  const noCity = await (await request.get('/attorneys/ca/california/wei-ye-369364/')).text();
+  expect(noCity).toContain('Licensed in California');
+});

@@ -21,6 +21,7 @@ jobs:
       - run: python3 scripts/test_profile_place.py
       - run: python3 scripts/test_places.py
       - run: python3 scripts/test_withdrawn_sources.py
+      - run: python3 scripts/test_profile_uniqueness.py
       - run: pip install markdown pyyaml
       - run: python3 scripts/build_resources.py --check
       - run: npm run build
