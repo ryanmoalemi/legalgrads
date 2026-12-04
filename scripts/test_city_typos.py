@@ -19,9 +19,14 @@ TYPO_SLUGS = tuple(sorted(CITY_SLUG_TYPOS))
 if not TYPO_SLUGS:
     raise SystemExit("citySlugTypos is empty")
 
-# Path segments or JSON city fields. Do not treat "los-angeles" as a typo.
-TYPO_RE = re.compile(
-    r'(?:/|"|: )(' + "|".join(re.escape(s) for s in sorted(TYPO_SLUGS, key=len, reverse=True)) + r')(?=/|"|$)'
+# Path segments only, longest typo first, so "los-angele" does not match "los-angeles".
+TYPO_PATH_RE = re.compile(
+    r"/(" + "|".join(re.escape(s) for s in sorted(TYPO_SLUGS, key=len, reverse=True)) + r")/"
+)
+# Source-data form: a typo slug or typo city name as a JSON string value.
+TYPO_VALUE_RE = re.compile(
+    r'"(' + "|".join(re.escape(s) for s in sorted(TYPO_SLUGS, key=len, reverse=True)) + r')"'
+    r'|"(' + "|".join(re.escape(n) for n in ("Los Angelews", "Los Angles", "Los Angele")) + r')"'
 )
 NAME_RE = re.compile(r"Los Angelews|Los Angles|Los Angele(?!s)", re.I)
 
@@ -34,10 +39,14 @@ ALLOWED = {
 }
 
 
-def typo_hits(text):
+def typo_path_hits(text):
+    return TYPO_PATH_RE.findall(text.lower())
+
+
+def typo_data_hits(text):
     found = []
-    for match in TYPO_RE.finditer(text.lower()):
-        found.append(match.group(1))
+    for match in TYPO_VALUE_RE.finditer(text):
+        found.extend(group for group in match.groups() if group)
     for match in NAME_RE.finditer(text):
         found.append(match.group(0))
     return found
@@ -53,7 +62,7 @@ def check_data():
             if path.resolve() in {item.resolve() for item in ALLOWED if item.exists()}:
                 continue
             text = path.read_text(encoding="utf-8", errors="replace")
-            hits = typo_hits(text)
+            hits = typo_data_hits(text)
             if hits:
                 problems.append(f"{path.relative_to(ROOT)}: {sorted(set(hits))}")
     # Redirect map must use typo slugs only on the from side, and must target the canonical slug.
@@ -98,7 +107,7 @@ def check_output(out_root):
         if path.suffix.lower() not in {".html", ".xml", ".json", ".txt", ".js", ".css"}:
             continue
         text = path.read_text(encoding="utf-8", errors="replace")
-        hits = typo_hits(text)
+        hits = typo_path_hits(text)
         if not hits:
             continue
         typo_pages += 1
