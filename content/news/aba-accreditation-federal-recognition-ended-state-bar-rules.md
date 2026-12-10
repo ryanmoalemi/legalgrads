@@ -5,7 +5,7 @@ description: "The Education Department ended federal recognition of the ABA law 
 slug: aba-accreditation-federal-recognition-ended-state-bar-rules
 date: "2026-12-10"
 updated: "2026-12-10"
-updated_note: "December 10, 2026. Added Arkansas, Mississippi, New Hampshire and New Jersey from their rules. Florida, Louisiana and Tennessee now link to court copies. The staff-report dates are the release's August 2026 recommendation and the letter's July 30, 2026 publication date."
+updated_note: "Dec. 10: reorganized table, added federal aid details."
 author: "Ryan Moalemi"
 category: "Bar admission"
 tags: ["ABA accreditation", "bar exam eligibility", "Department of Education", "state bar rules"]
@@ -28,15 +28,41 @@ faq:
     a: "Under 34 CFR 602.37, the Council has 10 business days after it receives the decision to give written notice of an appeal, and 30 days after it receives the decision to file the appeal. The appeal goes to the Secretary of Education and stays the decision until it is decided. State supreme courts set bar rules and can act on their own timeline."
 ---
 
-# The Education Department ended federal recognition of ABA law school accreditation. Here is where state bar rules stand.
+# The Education Department ended federal recognition of ABA law school accreditation
 
 On December 9, 2026, the U.S. Department of Education ended federal recognition of the ABA's law school accreditor, the Council of the Section of Legal Education and Admissions to the Bar. The Council says it will appeal, and federal rules say an appeal puts the decision on hold. We found no state that has changed who can sit for the bar because of it. The open question is what happens in states whose bar rules depend on the ABA, or on the Department of Education itself.
 
 We read the bar admission rule in 22 states. Of those, 17 still require a degree from an ABA approved school. Florida and Ohio now tie eligibility to an accreditor recognized by the Department of Education, which is the recognition the ABA Council just lost. Tennessee, Texas and Alabama now decide for themselves which schools qualify.
 
+<div class="lg-news-status">
+<p>Status as of December 10, 2026</p>
+<ul>
+<li><strong>ABA Council appeal:</strong> The Council says it will appeal. We have not found a filed notice of intent yet. Under <a href="https://www.ecfr.gov/current/title-34/subtitle-B/chapter-VI/part-602/subpart-C/section-602.37" rel="noopener" target="_blank">34 CFR 602.37</a>, the notice is due within 10 business days after the Council receives the decision.</li>
+<li><strong>Florida Supreme Court statement on the December 9 decision:</strong> None found yet.</li>
+<li><strong>Ohio Supreme Court statement on the December 9 decision:</strong> None found yet.</li>
+</ul>
+</div>
+
 ## Bar exam eligibility by state: rules that reference ABA accreditation
 
-Each rule below links to the official text we read on December 9 and 10, 2026. "Keys on" is what the rule actually checks. We list a state statement only if the court or bar board has said something public about the December 9 decision.
+The table covers the 22 states whose bar rules name the ABA, including the five whose courts rewrote those rules in 2026. The other 28 states and D.C. are not on [NCBE's list](https://reports.ncbex.org/charts/chart-3/) of states where only ABA graduates can sit for the bar, so they are not listed here. Each rule below links to the official text we read on December 9 and 10, 2026. "Keys on" is what the rule actually checks. We list a state statement only if the court or bar board has said something public about the December 9 decision.
+
+### (a) Florida and Ohio: rules that key on Department of Education recognition
+
+| State | Rule (official text) | What the rule says | Keys on | State statement since Dec. 9 |
+|---|---|---|---|---|
+| [Florida](/resources/post-bar-licensing-tracker/florida/) | [Rule 4-13.2, Rules of the Supreme Court Relating to Admissions to the Bar](https://flcourts-media.flcourts.gov/content/download/2483731/opinion/Opinion_SC2025-2064.pdf) | "a programmatic accrediting agency recognized by the United States Department of Education to accredit programs in legal education that lead to the first professional degree in law" | Department of Education recognition | No statement found yet |
+| [Ohio](/resources/post-bar-licensing-tracker/ohio/) | [Gov. Bar R. I, Definitions and Section 1(C)](https://www.supremecourt.ohio.gov/docs/LegalResources/Rules/govbar/govbar.pdf) | "Accrediting Agency means an accrediting agency recognized by the United States Department of Education" | Department of Education recognition | No statement found yet |
+
+### (b) Tennessee, Texas and Alabama: courts that decide for themselves which schools qualify
+
+| State | Rule (official text) | What the rule says | Keys on | State statement since Dec. 9 |
+|---|---|---|---|---|
+| [Tennessee](/resources/post-bar-licensing-tracker/tennessee/) | [Tenn. Sup. Ct. R. 7, Sections 2.01 and 2.02(a), and Order ADM2026-01527](https://old.tncourts.gov/sites/default/files/ProposedRulesPdf/Order%20Approved%20Accreditors.pdf) | "an entity approved by the Tennessee Supreme Court to accredit or approve law schools" | Court-approved accreditor | No statement found yet |
+| [Texas](/resources/post-bar-licensing-tracker/texas/) | [Rules Governing Admission to the Bar of Texas, Rule 1(a)(4)](https://ble.texas.gov/txrulebook) | "Approved law school means a law school approved by the Supreme Court" | Texas Supreme Court approval | No statement found yet |
+| [Alabama](/resources/post-bar-licensing-tracker/alabama/) | [Rules Governing Admission, Rule IV.B, as amended effective January 1, 2027](https://judicial.alabama.gov/docs/rules/OrderOnRulesIIIAndIV.pdf) | "a law school located outside the State of Alabama, but within the United States or one of its territories, whose graduates are eligible to take the bar examination of the state, territory, or District of Columbia in which the law school is located" | Named schools and home-state eligibility | No statement found yet |
+
+### (c) The 17 states whose rules require ABA approval
 
 | State | Rule (official text) | What the rule says | Keys on | State statement since Dec. 9 |
 |---|---|---|---|---|
@@ -57,13 +83,18 @@ Each rule below links to the official text we read on December 9 and 10, 2026. "
 | [South Carolina](/resources/post-bar-licensing-tracker/south-carolina/) | [SCACR Rule 402(b)(1) and 402(c)(3)](https://www.sccourts.org/courtreg/displayRule.cfm?ruleID=402.0&subRuleID=&ruleType=APP) | "approved by the Council of the Section of Legal Education and Admissions to the Bar of the American Bar Association at the time the degree was conferred" | ABA approval | No statement found yet |
 | [South Dakota](/resources/post-bar-licensing-tracker/south-dakota/) | [SDCL 16-16-6](https://sdlegislature.gov/Statutes/16-16-6) | "graduated from a law school accredited by the American Bar Association with a J.D. or LL.B. degree" | ABA approval | No statement found yet |
 | [Wyoming](/resources/post-bar-licensing-tracker/wyoming/) | [Rules and Procedures Governing Admission, Rule 202](https://www.wyocourts.gov/app/uploads/2025/01/Rules-and-Procedures-Governing-Admission-to-the-Practice-of-Law-eff-8.12.26.pdf) | "a juris doctor degree from a law school accredited by the American Bar Association" | ABA approval | No statement found yet |
-| [Florida](/resources/post-bar-licensing-tracker/florida/) | [Rule 4-13.2, Rules of the Supreme Court Relating to Admissions to the Bar](https://flcourts-media.flcourts.gov/content/download/2483731/opinion/Opinion_SC2025-2064.pdf) | "a programmatic accrediting agency recognized by the United States Department of Education to accredit programs in legal education that lead to the first professional degree in law" | Department of Education recognition | No statement found yet |
-| [Ohio](/resources/post-bar-licensing-tracker/ohio/) | [Gov. Bar R. I, Definitions and Section 1(C)](https://www.supremecourt.ohio.gov/docs/LegalResources/Rules/govbar/govbar.pdf) | "Accrediting Agency means an accrediting agency recognized by the United States Department of Education" | Department of Education recognition | No statement found yet |
-| [Tennessee](/resources/post-bar-licensing-tracker/tennessee/) | [Tenn. Sup. Ct. R. 7, Sections 2.01 and 2.02(a), and Order ADM2026-01527](https://old.tncourts.gov/sites/default/files/ProposedRulesPdf/Order%20Approved%20Accreditors.pdf) | "an entity approved by the Tennessee Supreme Court to accredit or approve law schools" | Court-approved accreditor | No statement found yet |
-| [Texas](/resources/post-bar-licensing-tracker/texas/) | [Rules Governing Admission to the Bar of Texas, Rule 1(a)(4)](https://ble.texas.gov/txrulebook) | "Approved law school means a law school approved by the Supreme Court" | Texas Supreme Court approval | No statement found yet |
-| [Alabama](/resources/post-bar-licensing-tracker/alabama/) | [Rules Governing Admission, Rule IV.B, as amended effective January 1, 2027](https://judicial.alabama.gov/docs/rules/OrderOnRulesIIIAndIV.pdf) | "a law school located outside the State of Alabama, but within the United States or one of its territories, whose graduates are eligible to take the bar examination of the state, territory, or District of Columbia in which the law school is located" | Named schools and home-state eligibility | No statement found yet |
+
 
 [Download the table as a CSV](/data/aba-bar-rules-by-state-2026-12.csv). Free to use and republish (CC0). Data through December 10, 2026.
+
+<div class="lg-news-box">
+<p><strong>What about California, New York and the other states?</strong></p>
+<p>California and New York are not on NCBE's ABA-only list. Their rules let some graduates of schools without ABA approval qualify for the bar by other routes:</p>
+<ul>
+<li><strong>California:</strong> <a href="https://www.calbar.ca.gov/legal-professionals/rules/rules-state-bar/title-4-admissions-and-educational-standards/division-1-admission-practice-law-california" rel="noopener" target="_blank">State Bar Rule 4.26</a> accepts a J.D. or LL.B. from a law school "approved by the American Bar Association or accredited by the Committee," meaning a California accredited law school. It also accepts at least four years of law study "in a law school registered with the Committee; in a law office; in a judge's chambers; or by some combination of these methods."</li>
+<li><strong>New York:</strong> the Court of Appeals rules allow applicants to qualify through <a href="https://nycourts.gov/ctapps/520rules10.htm" rel="noopener" target="_blank">law office study under section 520.4</a>, which combines the first year at an approved law school with supervised study in a New York law office, and through <a href="https://nycourts.gov/ctapps/520rules10.htm" rel="noopener" target="_blank">foreign legal education under section 520.6</a>.</li>
+</ul>
+</div>
 
 Notes on specific rows:
 
@@ -111,6 +142,10 @@ The decision is about the Council's federal status, not about any one school's A
 
 The department says no, not right away. Schools that use the Council as their accreditor for federal student aid have up to 18 months to switch to another recognized accreditor, and students keep aid during that window, [according to the department](https://www.ed.gov/about/news/press-release/us-department-of-education-terminates-council-of-section-of-legal-education-and-admissions-bar-of-american-bar-association-federally-recognized).
 
+How many schools is that? At the September 24, 2026 meeting of the federal advisory committee on accreditation, NACIQI, department official Jeff Andrade said a denial of recognition would mean "the loss of Title IV eligibility for the five freestanding schools that are currently only have the ABA as their registered accreditor," according to the [official transcript](https://sites.ed.gov/naciqi/files/2026/10/NACIQI-September-24-2026_Day-2-Final-.pdf). The transcript passage does not name the five. [Business Insider](https://www.businessinsider.com/trump-administration-strips-american-bar-associations-oversight-power-2026-12) reported the same count. A later [ABA Journal report](https://www.abajournal.com/news/article/three-independent-law-schools-gain-accreditation-guaranteeing-students-ability-to-offer-student-loans) on December 7 said that after three independent law schools received accreditation from the New England Commission of Higher Education on November 20, only two independents, Ave Maria School of Law and Appalachian School of Law, remained accredited only by the ABA. We could not confirm either count from a department document.
+
+The department says "Institutions with ABA Council-accredited law schools that also hold institutional accreditation from another recognized accrediting agency are not affected." ([Education Department](https://www.ed.gov/about/news/press-release/us-department-of-education-terminates-council-of-section-of-legal-education-and-admissions-bar-of-american-bar-association-federally-recognized)).
+
 On veterans benefits, the release says the decision "will not prevent any current or prospective eligible veterans from using their GI Bill benefits." A VA spokesperson made a similar point to [Inside Higher Ed](https://www.insidehighered.com/news/government/student-aid-policy/2026/12/09/aba-accreditation-council-loses-federal-recognition).
 
 ## What happens next, and when?
@@ -131,7 +166,7 @@ On veterans benefits, the release says the decision "will not prevent any curren
 
 Primary sources: the [Education Department release](https://www.ed.gov/about/news/press-release/us-department-of-education-terminates-council-of-section-of-legal-education-and-admissions-bar-of-american-bar-association-federally-recognized). The [decision letter](https://reason.com/wp-content/uploads/2026/12/Council-of-the-Section-of-Legal-Education-and-Admissions-to-the-Bar-of-the-American-Bar-Association-SDO-Decision-Letter_2026-12-9.pdf), which we read in the copy posted by Reason. The release points to the department's [public documents portal](https://surveys.ope.ed.gov/erecognition/#/public-documents), and that portal lists the December 9 letter, but it did not give us a direct file. The [ABA president's statement](https://www.abajournal.com/syndicated/article/statement-of-aba-president-barbara-j-howard-re-dept-of-education-revoking-aba-councils-accreditation-authority). [34 CFR 602.37](https://www.ecfr.gov/current/title-34/subtitle-B/chapter-VI/part-602/subpart-C/section-602.37) on eCFR. The [NACIQI meeting notice](https://public-inspection.federalregister.gov/2026-17135.pdf). The [October 30, 2026 final rule](https://www.federalregister.gov/documents/2026/10/30/2026-22174/accreditation-innovation-and-modernization-the-secretarys-recognition-of-accrediting-agencies). Every state rule linked in the table. New Jersey's row is the court's August 1, 2016 adopting order, not a live rules-viewer page.
 
-Reported, not confirmed by us: the AP report on Carla Pratt's statement and Inside Higher Ed's report on Kent's testimony and the VA comment. Each is credited where it appears.
+Reported, not confirmed by us: the AP report on Carla Pratt's statement, Inside Higher Ed's report on Kent's testimony and the VA comment, and the ABA Journal report on the two independent law schools still accredited only by the ABA. Each is credited where it appears.
 
 Method: we started from NCBE's chart of states where only ABA graduates can sit for the bar, then added states that changed their rules in 2026. For each state we opened the official rule, quoted the words that set the education requirement, and linked them. If we could not open the rule text, we left the state out instead of relying on a summary.
 

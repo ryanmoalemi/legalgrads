@@ -1,6 +1,6 @@
 {
   "site": "legalgrads.com",
-  "title": "The Education Department ended federal recognition of ABA law school accreditation. Here is where state bar rules stand.",
+  "title": "The Education Department ended federal recognition of ABA law school accreditation",
   "url_path": "/news/aba-accreditation-federal-recognition-ended-state-bar-rules/",
   "files": [
     "content/news/aba-accreditation-federal-recognition-ended-state-bar-rules.md",
@@ -35,7 +35,7 @@
         "name": "Information gain",
         "score": 9,
         "max": 10,
-        "reason": "22-state table quoting the education rule, with a CC0 CSV. Covers all 17 NCBE ABA-only states plus the five 2026 rewrites. Shows Florida and Ohio now key on Department of Education recognition."
+        "reason": "22-state table quoting the education rule, grouped and with a CC0 CSV. Adds the NACIQI transcript line that five freestanding schools rely only on the ABA Council for Title IV, the later ABA Journal count of two, and verified California and New York non-ABA routes."
       },
       {
         "name": "Effort and replication cost",
@@ -59,7 +59,7 @@
         "name": "Main content and layout",
         "score": 8,
         "max": 10,
-        "reason": "Answer in the first two lines, table directly under the lead, FAQs next, fine print at the bottom. H1 and SEO title match in substance."
+        "reason": "Answer in the first two lines, then a dated status strip (appeal, Florida, Ohio). The table is split into three labeled groups with Florida and Ohio first and tinted. FAQs next, fine print at the bottom. The H1 is now 11 words and still leads with the news; the SEO title is unchanged."
       },
       {
         "name": "Transparency",
@@ -116,6 +116,8 @@
     "NCBE's chart has a New Hampshire supplemental remark about one Massachusetts school. That sentence is not in the Rule 42 text we read.",
     "Carla Pratt's stay quote is as reported by the AP. Kent's December 10 hearing is as reported by Inside Higher Ed. The Council's own statement was not on its site.",
     "'No statement found yet' is a December 10 news search plus the rule pages opened. It is not a check of every court's news page.",
-    "The Education Department release was read from the Internet Archive copy captured December 10, 2026, because ed.gov returned a bot check on a direct fetch. The quotes match that archived official page."
+    "The Education Department release was read from the Internet Archive copy captured December 10, 2026, because ed.gov returned a bot check on a direct fetch. The quotes match that archived official page.",
+    "The 'five freestanding schools' figure is from the NACIQI Day 2 transcript (Sept. 24, 2026) as returned by search; the transcript PDF itself did not download for us (ed.gov bot check). The five schools are not named there. The ABA Journal (Dec. 7) reports only two independents remain accredited only by the ABA.",
+    "Status strip: no filed ABA notice of intent to appeal found as of Dec. 10, 2026, and no Florida or Ohio Supreme Court statement found. Absence of a found statement is not proof none exists."
   ]
 }

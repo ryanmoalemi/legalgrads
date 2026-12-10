@@ -374,3 +374,15 @@ body[data-cookie-open] [aria-invalid='true'] {
 [data-testid="news-story"] .lg-guide__table td:nth-child(4),
 [data-testid="news-story"] .lg-guide__table th:nth-child(5),
 [data-testid="news-story"] .lg-guide__table td:nth-child(5) { min-width: 7rem; }
+/* News table group (a), Florida and Ohio, is the one whose rules key on Department of
+   Education recognition. Tint its rows and label. */
+[data-testid="news-story"] .lg-guide__body h3:first-of-type + .lg-guide__table td { background: #FFF1C9; }
+[data-testid="news-story"] .lg-guide__body h3:first-of-type + .lg-guide__table td:first-child { background: #FFE9AE; }
+[data-testid="news-story"] .lg-guide__body h3:first-of-type { border-left: 4px solid #E0A100; padding-left: 0.6rem; }
+/* Status strip near the top of a news story. */
+.lg-news-status { margin-top: 1.25rem; border: 1px solid #DDD6E7; border-radius: 1rem; background: #fff; padding: 0.9rem 1.1rem; }
+.lg-news-status p { margin: 0; font-weight: 700; color: #10133F; }
+.lg-news-status ul { margin: 0.5rem 0 0; padding-left: 1.2rem; list-style: disc; }
+.lg-news-status li + li { margin-top: 0.25rem; }
+.lg-news-box { margin-top: 1.5rem; border-left: 4px solid #7100C8; background: #F1E7FF; border-radius: 0 1rem 1rem 0; padding: 0.75rem 1rem; }
+.lg-news-box p:first-child { margin-top: 0; }
