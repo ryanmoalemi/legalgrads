@@ -308,7 +308,8 @@ test('policies name Legalgrads and do not charge a referral fee', async ({ page 
   expect(terms).toMatch(/no referral fee/i);
   expect(terms).toMatch(/no share of (your )?legal fees/i);
   expect(terms).toContain('ryan@legalgrads.com');
-  expect(terms).toMatch(/flat fee for extra visibility/i);
+  expect(terms).toMatch(/never charge for listings or placement/i);
+  expect(terms).not.toMatch(/flat fee for extra visibility|sponsored|premium/i);
   expect(terms).toMatch(/not a quality rating/i);
   expect(terms).toMatch(/not a benefit to clients/i);
   expect(terms).not.toMatch(/Early Attorney|Founding Member|first year|forever/i);
@@ -320,7 +321,8 @@ test('policies name Legalgrads and do not charge a referral fee', async ({ page 
   await expect(page.getByText('© 2026 LegalGrads. Informational resource only; not legal advice.')).toBeVisible();
   await page.goto('/pricing/');
   const pricing = await page.locator('main').innerText();
-  expect(pricing).toMatch(/flat fee for extra visibility/i);
+  expect(pricing).toMatch(/never charge for listings or placement/i);
+  expect(pricing).not.toMatch(/premium|sponsored|upgrade/i);
   expect(pricing).toMatch(/does not charge per lead/i);
 });
 

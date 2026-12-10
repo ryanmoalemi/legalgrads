@@ -10,6 +10,7 @@ import collections
 import json
 import os
 import re
+import urllib.request
 from pathlib import Path
 from urllib.parse import quote
 
@@ -482,7 +483,7 @@ def page_html(p):
         f'<a class="btn pink" href="{claim_href(path)}">Claim my free profile</a>'
         f'<p class="promise">Free for life. Your standard listing stays free.</p>'
         f'<p class="small"><a href="{promise_href(path)}">Our free listing promise</a></p>'
-        f'<p class="small muted">Optional paid promotion may be offered later.</p></div></aside>'
+        f'<p class="small muted">We never charge for listings or placement.</p></div></aside>'
         f'<div class="about-col">{about_html(p, fn)}</div></div>'
         f"{steps_html()}{EXAMPLE_SLOT}"
         f'<p class="browse">Looking for legal help? <a href="/find-lawyer/">Browse attorneys</a> <span aria-hidden="true">·</span> <a href="{city_href}">{more_label}</a></p>'
@@ -692,11 +693,16 @@ def main():
             encoding="utf-8",
         )
     profiles, redirects, hubs = load_profiles()
+    load_approved_claims()
+    baked = []
     total = 0
     sample = None
     for p in profiles:
         html_text = page_html(p)
         assert_claim_links(html_text, profile_path(p), p)
+        if profile_path(p) in CLAIMS:
+            html_text = apply_claim_to_html(html_text, p, CLAIMS[profile_path(p)])
+            baked.append(profile_path(p))
         dest = OUT / "attorneys" / p["state"] / p["city"] / p["slug"] / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
         data = html_text.encode("utf-8")
@@ -704,6 +710,10 @@ def main():
         total += len(data)
         if p.get("barNumber") == "354200" and p.get("stateCode") == "CA":
             sample = html_text
+    missing = sorted(set(CLAIMS) - set(baked))
+    if missing:
+        raise SystemExit("approved claims whose profile page was not generated: " + ", ".join(missing))
+    print(f"approved claims written into static pages: {len(baked)}")
     if sample is None or "Oct 27, 2026" not in sample or "License details" not in sample or "State Bar of California records" not in sample:
         raise SystemExit("Existing California page text did not match")
     if '<span class="k">Regulator</span>' in sample or SEARCH_LABEL in sample:
@@ -756,6 +766,261 @@ def check_site_size():
     print(f"site size {size} bytes ({size / 1e9:.3f} GB, limit {SITE_LIMIT_BYTES / 1e9:.2f} GB)")
     if size > SITE_LIMIT_BYTES:
         raise SystemExit(f"out/ is {size / 1e9:.3f} GB, over the {SITE_LIMIT_BYTES / 1e9:.2f} GB budget for GitHub Pages")
+
+
+
+# ---------------------------------------------------------------------------
+# Approved claims baked into the static HTML.
+#
+# Claim status used to be applied only in the browser by public/js/owner-edits.js, so the
+# saved page source always said "Profile not yet claimed" even for approved attorneys
+# (seen by curl, crawlers, link previews and AI fetchers, and whenever JavaScript or the
+# edge function failed). The build now reads the approved claims from Supabase through the
+# public read-only function public_claimed_profiles() (migration
+# 20261210060000_public_claimed_profiles.sql) and writes the claimed state into the page.
+# The browser script still runs and skips anything already present, so edits made between
+# builds still show right away. The Pages workflow also rebuilds on a schedule.
+# ---------------------------------------------------------------------------
+
+CLAIMS = {}
+
+SHIELD_SVG = '<svg class="lg-claimed__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 19 6v5c0 4.5-2.9 7.7-7 9.5C7.9 18.7 5 15.5 5 11V6Z"/><path d="m9 12 2 2 4-4"/></svg>'
+PRACTICE_NAMES = {
+    "contracts": "Contracts",
+    "start-a-business": "Start a Business",
+    "real-estate": "Real Estate",
+    "employment": "Employment",
+    "intellectual-property": "Intellectual Property",
+    "estate-planning": "Estate Planning",
+    "family-law": "Family Law",
+    "consumer-rights": "Consumer Rights",
+}
+
+
+def load_approved_claims():
+    """Approved, undisputed claims keyed by profile path. Fails the build if it cannot read them,
+    so a deploy can never quietly publish approved profiles as unclaimed."""
+    global CLAIMS
+    url = os.environ.get("NEXT_PUBLIC_SUPABASE_URL", "").strip().rstrip("/")
+    key = os.environ.get("NEXT_PUBLIC_SUPABASE_ANON_KEY", "").strip()
+    if not (url.startswith("https://") and key) or "sb_secret_" in key:
+        if os.environ.get("LG_REQUIRE_CLAIMS") == "1":
+            raise SystemExit("approved claims: NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPABASE_ANON_KEY missing, cannot write approved claims into the pages.")
+        print("approved claims: no Supabase config, skipped (claim status then comes only from the browser script)")
+        CLAIMS = {}
+        return CLAIMS
+    last = None
+    for attempt in range(4):
+        try:
+            req = urllib.request.Request(
+                url + "/rest/v1/rpc/public_claimed_profiles",
+                data=b"{}",
+                method="POST",
+                headers={"content-type": "application/json", "apikey": key, "authorization": "Bearer " + key},
+            )
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            if isinstance(data, str):
+                data = json.loads(data)
+            if not isinstance(data, list):
+                raise ValueError("unexpected response")
+            CLAIMS = {row["profilePath"]: row for row in data if row.get("profilePath")}
+            print(f"approved claims: {len(CLAIMS)}")
+            return CLAIMS
+        except Exception as exc:  # noqa: BLE001
+            last = exc
+    raise SystemExit(f"approved claims: could not read public_claimed_profiles: {last}")
+
+
+def _tidy(value):
+    return re.sub(r"\s+", " ", str(value or "")).strip()
+
+
+def claimed_badge_copy(p):
+    """Python copy of claimedBadgeCopy() in public/js/owner-edits.js, from the profile record."""
+    _href, verified_from, _check, who_label, _who, bar_label, bar_value = license_parts(p)
+    bar_value = _tidy(bar_value)
+    bar_label = _tidy(bar_label)
+    status = _tidy(p.get("status"))
+    state_name = _tidy(p.get("stateName"))
+    authority = _tidy(verified_from)
+    m = re.search(r"#\s*(\S+)", bar_value)
+    number = m.group(1) if m else ""
+    is_bar = bool(re.search(r"bar", bar_label, re.I) or re.search(r"bar\s*#", bar_value, re.I))
+    short_id = (("Bar #" if is_bar else "License #") + number) if number else ""
+    full_id = ((bar_value if is_bar else "License #" + number)) if number else ""
+    if authority == "State Bar of California":
+        short_record, official = "State Bar record", authority
+    elif authority and authority != state_name:
+        short_record, official = authority + " record", authority
+    elif state_name:
+        short_record, official = state_name + " state bar record", state_name + " state bar"
+    else:
+        short_record, official = "official state bar record", "state bar"
+    head = " · ".join(x for x in (short_id, status) if x)
+    match = "matched to " + short_record
+    matched = "matched to the official " + official + " record"
+    if full_id and status:
+        detail = f"The listing shows {full_id} with {status} status, {matched}."
+    elif full_id:
+        detail = f"The listing shows {full_id}, {matched}."
+    elif status:
+        detail = f"The listing shows {status} status, {matched}."
+    else:
+        detail = f"The listing is {matched}."
+    return {
+        "head": head,
+        "match": match,
+        "disclosure": "This attorney claimed and manages this profile on LegalGrads. " + detail,
+    }
+
+
+def claimed_badge_html(p):
+    copy = claimed_badge_copy(p)
+    if copy["head"] and copy["match"]:
+        sub = f'{esc(copy["head"])}<span class="lg-claimed__dot"> · </span><br class="lg-claimed__br"><span class="lg-claimed__match">{esc(copy["match"])}</span>'
+    else:
+        sub = esc(copy["head"] or copy["match"])
+    return (
+        f'<div class="lg-claimed-title">{{h1}}'
+        f'<span class="lg-claimed lg-claimed--pill" title="This attorney claimed and manages this profile on LegalGrads." data-testid="claimed-badge">{SHIELD_SVG}<span class="lg-claimed__label">Claimed by attorney</span></span></div>'
+        f'<div class="lg-claimed-meta"><p class="lg-claimed__sub" data-testid="claimed-subline">{sub}</p>'
+        f'<details class="lg-claimed__help"><summary>What does this mean?</summary><p data-testid="claimed-help">{esc(copy["disclosure"])}</p></details></div>'
+    )
+
+
+def _list(claim, key):
+    value = claim.get(key) or []
+    return [str(v) for v in value] if isinstance(value, list) else []
+
+
+def owner_edit_html(claim):
+    """Static 'From this attorney' card, same content and order as apply() in owner-edits.js."""
+    parts = ['<div class="card" id="owner-edit"><h2>From this attorney</h2>']
+    bio = _tidy_multiline(claim.get("bio"))
+    if bio:
+        parts.append(_paras(bio))
+    services = _list(claim, "serviceList")
+    if services:
+        parts.append("<h3>Services</h3><ul class=\"list\">" + "".join(f"<li>{esc(s)}</li>" for s in services) + "</ul>")
+    extra = _tidy_multiline(claim.get("services"))
+    if extra:
+        parts.append(_paras(("Also: " if services else "Services: ") + extra))
+    clients = _list(claim, "clientTypes")
+    if clients:
+        parts.append(f"<p>Works with: {esc(', '.join(clients))}</p>")
+    areas = _list(claim, "practiceAreas")
+    if areas:
+        parts.append(f"<p>Practice areas: {esc(', '.join(PRACTICE_NAMES.get(a, a) for a in areas))}</p>")
+    fixed = _list_obj(claim, "fixedFees") if "fixed" in _list(claim, "billing") else []
+    if fixed:
+        parts.append("<h3>Fixed fees</h3><ul class=\"list\" data-testid=\"owner-fixed-fees\">" + "".join(
+            f"<li>{esc(f.get('service', ''))}: {esc(f.get('price', ''))}</li>" for f in fixed) + "</ul>")
+    if len(parts) == 1:
+        return ""
+    return "".join(parts) + "</div>"
+
+
+def _tidy_multiline(value):
+    return str(value or "").strip()
+
+
+def _paras(text):
+    return f"<p>{esc(text)}</p>"
+
+
+def _list_obj(claim, key):
+    value = claim.get(key) or []
+    return [v for v in value if isinstance(v, dict)] if isinstance(value, list) else []
+
+
+def owner_contact_html(p, claim):
+    first = esc(p["name"].split(" ")[0])
+    digits = re.sub(r"\D", "", str(claim.get("phone") or ""))
+    link = str(claim.get("contactLink") or "")
+    has_link = bool(re.match(r"^https://\S+$", link))
+    inner = ""
+    if len(digits) >= 10:
+        inner += f'<a class="btn out" href="tel:{digits}" data-testid="owner-phone-link">{esc(claim.get("phone"))}</a>'
+    if has_link:
+        inner += f'<a class="btn out" href="{esc(link)}" rel="nofollow noopener" target="_blank" data-testid="owner-website-link">Visit website</a>'
+    card = f'<div class="card"><h2>Contact {first}</h2>{inner}</div>' if inner else ""
+    return f'<div id="owner-contact">{card}</div>'
+
+
+def apply_claim_to_html(html_text, p, claim):
+    """Write the approved-claim state into a profile page. Each step asserts it found its target."""
+    path = profile_path(p)
+
+    def sub_once(pattern, repl, label, flags=0):
+        nonlocal html_text
+        new, n = re.subn(pattern, repl, html_text, count=1, flags=flags)
+        if n != 1:
+            raise SystemExit(f"approved claim {path}: could not place {label}")
+        html_text = new
+
+    # Badge beside the name, and the old chip hidden.
+    badge = claimed_badge_html(p)
+    sub_once(r'(<div class="who">)(<h1>.*?</h1>)', lambda m: m.group(1) + badge.replace("{h1}", m.group(2)), "claimed badge", re.S)
+    sub_once(r'<span class="chip solid">Profile not yet claimed</span>', '<span class="chip solid" hidden>Profile not yet claimed</span>', "chip")
+    # Claim card, example and claim steps hidden (kept in the page, like the browser script does).
+    sub_once(r'<div class="card claim" id="claim">', '<div class="card claim" id="claim" hidden>', "claim card")
+    sub_once(r'<section class="steps" id="claim-benefits"', '<section class="steps" id="claim-benefits" hidden', "claim steps")
+    sub_once(r'<div id="example-slot"', '<div id="example-slot" hidden', "example slot")
+    # About line and the sidebar contact card.
+    sub_once(r'(<span id="about-claim">).*?(</span>)', lambda m: m.group(1) + "The attorney has claimed this profile on LegalGrads." + m.group(2), "about line", re.S)
+    contact = owner_contact_html(p, claim)
+    report = f'<p class="small" id="report-claim"><a href="/claim/?profile={quote(path, safe="")}&amp;report=1">This isn&#39;t me? Report a wrong claim</a></p>'
+    sub_once(r'(<aside aria-label="Claim this profile">)', lambda m: m.group(1) + contact, "contact card")
+    sub_once(r"</aside>", report + "</aside>", "report link")
+    owner = owner_edit_html(claim)
+    if owner:
+        sub_once(r'(<div class="about-col">)', lambda m: m.group(1) + owner, "from this attorney card")
+    facts = owner_facts_html(claim)
+    if facts:
+        sub_once(r'<ul class="facts"></ul>', lambda m: '<ul class="facts">' + facts + "</ul>", "facts")
+    photo = str(claim.get("photoDataUrl") or "")
+    if photo.startswith("data:image/"):
+        sub_once(r'<div class="avatar" aria-hidden="true">.*?</div>', lambda m: f'<img class="avatar" alt="Profile photo" src="{esc(photo)}">', "photo", re.S)
+    # Header claim action goes to the generic lookup, as for any claimed record.
+    sub_once(r'(<a class="lg-btn lg-btn--secondary" href=")[^"]*(")', lambda m: m.group(1) + "/claim/" + m.group(2), "header claim link")
+    return html_text
+
+
+FACT_BILLING = {"hourly": "Hourly", "fixed": "Fixed fee", "quoted": "Quoted per project"}
+FACT_MODES = {"phone": "Phone", "video": "Video", "in-person": "In person"}
+FACT_AVAIL = {"accepting": "Taking new clients", "limited": "Limited availability", "not": "Not taking new clients"}
+
+
+def owner_facts_html(claim):
+    """Fees, consultations and availability rows, as setFact() adds them in owner-edits.js."""
+    from datetime import datetime, timezone
+    from zoneinfo import ZoneInfo
+
+    rows = []
+    billing = [FACT_BILLING[v] for v in _list(claim, "billing") if v in FACT_BILLING]
+    if billing:
+        rows.append(("fees-state", "Fees", ", ".join(billing)))
+    modes = [FACT_MODES[v] for v in _list(claim, "consultModes") if v in FACT_MODES]
+    fee_kind = claim.get("consultFee")
+    fee = "Free" if fee_kind == "free" else (("Paid" + (f" ({claim['consultPrice']})" if claim.get("consultPrice") else "")) if fee_kind == "paid" else "")
+    if modes or fee:
+        rows.append(("fact-consult", "Consultations", " · ".join(x for x in (fee, ", ".join(modes)) if x)))
+    avail = FACT_AVAIL.get(claim.get("availability") or "")
+    if avail:
+        updated = ""
+        iso = claim.get("availabilityUpdatedAt") or ""
+        if iso:
+            try:
+                d = datetime.fromisoformat(iso.replace("Z", "+00:00")) if len(iso) > 10 else datetime.strptime(iso, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+                if d.tzinfo is None:
+                    d = d.replace(tzinfo=timezone.utc)
+                d = d.astimezone(ZoneInfo("America/Los_Angeles"))
+                updated = f" (updated {d.strftime('%b')} {d.day}, {d.year})"
+            except ValueError:
+                updated = ""
+        rows.append(("fact-availability", "Availability", avail + updated))
+    return "".join(f'<li id="{i}"><span>{esc(k)}</span><span>{esc(v)}</span></li>' for i, k, v in rows)
 
 
 if __name__ == "__main__":

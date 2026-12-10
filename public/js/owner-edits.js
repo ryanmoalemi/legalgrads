@@ -340,7 +340,23 @@
 
   function contactCard(claim, cfg, verified) {
     var aside = document.querySelector('.lgp aside');
-    if (!aside || document.getElementById('owner-contact')) return;
+    var existing = document.getElementById('owner-contact');
+    if (!aside) return;
+    if (existing) {
+      // The static build already wrote the phone and website. Only the request form can be missing,
+      // because whether requests can be delivered is decided by the server at load time.
+      if (verified && cfg && claim.inquiriesEnabled !== false && !document.getElementById('inquiry')) {
+        var h1e = document.querySelector('.lgp h1');
+        var first = h1e ? (h1e.textContent || '').split(' ')[0] : 'The attorney';
+        existing.insertBefore(inquiryForm(cfg, first, claim), claim.contactPref === 'inquiry' || !claim.contactPref ? existing.firstChild : null);
+        var stickyE = document.querySelector('.lgp .sticky a');
+        if (stickyE && document.getElementById('inquiry')) {
+          stickyE.textContent = actionLabel(claim);
+          stickyE.setAttribute('href', '#inquiry');
+        }
+      }
+      return;
+    }
     var h1 = document.querySelector('.lgp h1');
     var firstName = h1 ? (h1.textContent || '').split(' ')[0] : 'The attorney';
     var box = el('div', { id: 'owner-contact' });
@@ -387,7 +403,9 @@
       setClaimState('On this device', '');
     }
     var host = document.querySelector('.lgp .grid > div');
-    if (!host || document.getElementById('owner-edit')) return;
+    if (!host) return;
+    // The static build may already contain the approved 'From this attorney' card.
+    var baked = Boolean(document.getElementById('owner-edit'));
     var card = el('div', { class: 'card', id: 'owner-edit' });
     card.appendChild(el('h2', {}, 'From this attorney'));
     if (claim.bio) addText(card, claim.bio);
@@ -413,7 +431,7 @@
       card.appendChild(fees);
     }
     // Pending or empty claims have nothing approved to show, so no empty "From this attorney" card.
-    if (card.childNodes.length > 1) host.insertBefore(card, host.firstChild);
+    if (!baked && card.childNodes.length > 1) host.insertBefore(card, host.firstChild);
     var billing = (claim.billing || []).map(function (value) { return BILLING[value]; }).filter(Boolean);
     // Fees show only when the attorney supplied them.
     if (billing.length) setFact('fees-state', 'Fees', billing.join(', '));

@@ -172,7 +172,7 @@ export function AttorneyProfilePage({ p }: { p: AttorneyProfile }) {
                 <Link className="btn pink" href={claimHref(path)}>Claim my free profile</Link>
                 <p className="promise">Free for life. Your standard listing stays free.</p>
                 <p className="small"><Link href={promiseHref(path)}>Our free listing promise</Link></p>
-                <p className="small muted">Optional paid promotion may be offered later.</p>
+                <p className="small muted">We never charge for listings or placement.</p>
               </div>
             </aside>
             <div className="about-col">

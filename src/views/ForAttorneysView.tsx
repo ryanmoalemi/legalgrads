@@ -86,7 +86,7 @@ export function ForAttorneysView() {
         </div>
       </section>
       <p className="mt-8 text-sm text-ink">
-        Read the <Link className="font-semibold text-purple" href="/attorney-terms/">Attorney Terms</Link> before you apply. You are responsible for your own advertising. A future premium, if we offer one, will be a flat fee for visibility only.
+        Read the <Link className="font-semibold text-purple" href="/attorney-terms/">Attorney Terms</Link> before you apply. You are responsible for your own advertising. Your listing is free for life. We never charge for listings or placement.
       </p>
       <p id="joined-footnote" data-testid="joined-footnote" className="mt-6 text-xs text-ink">* {joinedLabel()} is only the year you join {BRAND}. It is not a rating and not a benefit to clients.</p>
     </div>

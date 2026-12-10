@@ -14,7 +14,6 @@ const updatedNov = '2026-11-11';
 const updatedConsent = '2026-11-12';
 
 export const INQUIRY_NOTICE = 'Send a brief description only. Do not include confidential details or documents. Sending a request does not by itself hire a lawyer. The lawyer must confirm availability, check for conflicts, and agree to represent you.';
-export const SPONSORED_LABEL = 'Paid placements will be clearly labeled as sponsored advertisements. Paying for placement will not mean that LegalGrads recommends a lawyer or rates that lawyer more highly, and it will not change how standard listings are ordered or described.';
 const contact = `Questions and privacy requests go to ${CONTACT_EMAIL}. Legalgrads has not published a street address or phone number.`;
 
 export const DOCS: Record<string, LegalDoc> = {
@@ -116,7 +115,7 @@ export const DOCS: Record<string, LegalDoc> = {
         paragraphs: [
           'Your standard listing is free for life. You never pay to claim it, keep it, or edit it. Legalgrads takes no referral fee and no share of your legal fees.',
           'Listings created through the attorney application show the year you joined Legalgrads. That mark is not a quality rating and not a benefit to clients.',
-          'Optional sponsored placements may be offered in the future. If they are, they will be a flat fee for extra visibility only. They will not be priced per lead and will not be a percentage of legal fees. ' + SPONSORED_LABEL,
+          'LegalGrads is free for attorneys and visitors. We never charge for listings or placement. There is no paid listing, paid placement, or paid promotion of any kind.',
         ],
         links: [{ href: '/free-listing-promise/', label: 'Our free listing promise' }],
       },
@@ -267,7 +266,7 @@ export const DOCS: Record<string, LegalDoc> = {
       { heading: 'Who runs the site', paragraphs: ['Legalgrads is built and run by Ryan Moalemi. Questions about any page go to ' + CONTACT_EMAIL + '.'] },
       { heading: 'Where attorney data comes from', paragraphs: ['Unclaimed attorney pages are built from public licensing records. We show the name, bar number, license status, and admission date or year when the regulator publishes them. A year with no day stays a year. An admission date is not a graduation date and not an exam date. Office city is shown when it was published, and left blank when it was not. Each page links to an individual official record when the regulator publishes one. When the regulator publishes only a shared roster, the page links to that roster and does not call it an individual profile. The discipline line points to the regulator and does not assert a clean history. Confirm the current status with the regulator. The lookup pages below are the ones linked from profiles we publish. States with no published roster are not listed.'], links: ROSTER_SOURCES.map((source) => ({ href: source.href, label: `${source.name}: ${source.authority}` })) },
       { heading: 'How listings are checked', paragraphs: ['A claimed listing goes live only after two checks. The attorney confirms an email code, and a person then reviews the state bar record. The email code alone does not publish the attorney’s own bio. If a record changes or an attorney asks us to fix or remove a page, we update it as soon as we can.'] },
-      { heading: 'What we do not do', paragraphs: ['Legalgrads is a browse-only directory. We do not match you with an attorney, we do not sell ranking in directory results, and we do not show ratings or reviews on unclaimed pages. Results are ordered by neutral rules such as location and name, never by payment. If optional sponsored placements are offered in the future, they will be labeled as sponsored and kept separate from directory results.', 'Legalgrads is not a law firm and is not a state-bar-certified lawyer referral service. Nothing on the site is legal advice.'] },
+      { heading: 'What we do not do', paragraphs: ['Legalgrads is a browse-only directory. We do not match you with an attorney, we do not sell ranking in directory results, and we do not show ratings or reviews on unclaimed pages. Results are ordered by neutral rules such as location and name, never by payment. We never charge for listings or placement.', 'Legalgrads is not a law firm and is not a state-bar-certified lawyer referral service. Nothing on the site is legal advice.'] },
       { heading: 'Advertising', paragraphs: ['If the site shows ads, they are labeled and kept separate from directory listings. Advertisers never affect which attorneys appear or in what order. See our Privacy and Cookies pages for how ad cookies work and how to opt out.'] },
       { heading: 'Corrections', paragraphs: ['Spot a mistake? Email ' + CONTACT_EMAIL + ' with the page link and what is wrong.'] },
     ],

@@ -41,8 +41,8 @@ export function PricingView() {
         <p className="mt-3 text-ink">A free directory listing after your state bar record is checked.</p>
       </div>
       <div className="mt-4 rounded-3xl bg-white p-6">
-        <h2 className="font-display text-2xl font-extrabold">Later, if we offer it</h2>
-        <p className="mt-3 text-ink">A premium option would be a flat fee for extra visibility only. It will not be priced per introduction and it will not be a share of legal fees.</p>
+        <h2 className="font-display text-2xl font-extrabold">Free for life</h2>
+        <p className="mt-3 text-ink">LegalGrads is free for attorneys and visitors. We never charge for listings or placement. There is no paid listing, paid placement, or paid promotion of any kind.</p>
       </div>
       <p className="mt-6 text-xs text-ink" data-testid="joined-footnote">The listing can show the year the attorney joined {BRAND}. That year is not a rating and not a benefit to clients.</p>
     </div>

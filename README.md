@@ -2,7 +2,7 @@
 
 Directory for newly licensed California attorneys. The public site is a static Next.js export. Attorney applications and the consumer waitlist are stored in Supabase when the project is configured. If it is not, the forms open an email to ryan@legalgrads.com with every field filled in, so a submission is never discarded in the browser.
 
-Legalgrads is not a law firm. Listings go live only after a manual California State Bar check. The listing is free and shows the year the attorney joined, which is not a rating and not a benefit to clients. Legalgrads takes no referral fee and no share of legal fees. A later premium, if offered, would be a flat fee for extra visibility only.
+Legalgrads is not a law firm. Listings go live only after a manual California State Bar check. The listing is free and shows the year the attorney joined, which is not a rating and not a benefit to clients. Legalgrads takes no referral fee and no share of legal fees. LegalGrads is free for attorneys and visitors. We never charge for listings or placement.
 
 Policies are marked “Draft — pending legal review” in the footer.
 

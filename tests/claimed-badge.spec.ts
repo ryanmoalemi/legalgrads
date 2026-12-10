@@ -3,6 +3,7 @@ import { claimedBadgeCopy } from '../src/lib/claimed-badge';
 import { boot, noOverflow } from './helpers';
 
 const ANTHONY = '/attorneys/ca/san-bernardino/anthony-glen-jones-ii-368290/';
+const NONA = '/attorneys/ca/los-angeles/nona-jacqueline-sarkisyan-354200/';
 const NEVADA = '/attorneys/nv/las-vegas/mercedes-mariah-martinez-15845/';
 const OHIO = '/attorneys/oh/st-louis-mo/christine-frames-cushman-0087535/';
 const DEMO_CLAIMED = '/attorneys/ca/san-diego/jordan-example-demo-claimed/';
@@ -150,10 +151,26 @@ test('static claimed profiles build the badge from the page record', async ({ pa
 
 test('an unclaimed static profile keeps the outline chip', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await boot(page, ANTHONY);
+  await boot(page, NONA);
   await expect(page.locator('.chip.solid')).toHaveText('Profile not yet claimed');
   await expect(page.locator('.lg-claimed')).toHaveCount(0);
-  await expect(page.locator('.who h1')).toHaveText('Anthony Glen Jones II');
+  await expect(page.locator('.who h1')).toHaveText('Nona Jacqueline Sarkisyan');
   await expect(page.locator('.lg-header a.lg-btn')).toHaveText('Claim your free profile');
-  await expect(page.locator('.barline')).toContainText('CA Bar #368290');
+  await expect(page.locator('.barline')).toContainText('CA Bar #354200');
+});
+
+test('approved claims are written into the saved static HTML, without JavaScript', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  for (const path of [ANTHONY, '/attorneys/ny/bronx/katerina-roslyn-balukas-6304505/']) {
+    await page.goto(path);
+    await expect(page.getByTestId('claimed-badge')).toBeVisible();
+    await expect(page.getByTestId('claimed-badge')).toHaveText('Claimed by attorney');
+    await expect(page.locator('.chip.solid')).toBeHidden();
+    await expect(page.locator('#claim')).toBeHidden();
+    await expect(page.locator('#example-slot')).toBeHidden();
+    await expect(page.locator('#owner-contact')).toContainText('Contact');
+    await expect(page.locator('#about-claim')).toHaveText('The attorney has claimed this profile on LegalGrads.');
+  }
+  await context.close();
 });

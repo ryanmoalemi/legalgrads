@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Rebuild every few hours so a claim approved in Supabase is written into the static
+  # profile HTML even when nobody pushes code. Browsers see approvals right away through
+  # public/js/owner-edits.js; this keeps the saved HTML (curl, crawlers, previews) in step.
+  schedule:
+    - cron: '23 */3 * * *'
 
 permissions:
   contents: read
@@ -47,6 +52,7 @@ jobs:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
           NEXT_PUBLIC_PHASE2: ${{ secrets.NEXT_PUBLIC_PHASE2 }}
+          LG_REQUIRE_CLAIMS: '1'
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
