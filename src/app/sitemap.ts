@@ -5,12 +5,13 @@ import { NATIONAL_STATES } from '@/lib/nationalPostBar';
 import { ALL_STATES, TRACKER_PATH } from '@/lib/postBar';
 import { REAL_PROFILES, cityGroups, cityPath, groupIndexable, profilePath } from '@/lib/profiles';
 import { GUIDES, RESOURCES_PATH } from '@/lib/resources';
+import { NEWS, NEWS_PATH } from '@/lib/news';
 import { isoDay } from '@/lib/dates';
 export const dynamic = 'force-static';
 const B = 'https://legalgrads.com';
 const STATIC = ['/', '/find-lawyer/', '/for-attorneys/', '/how-it-works/', '/pricing/', '/faq/', '/about/', '/specialties/', '/join/', '/claim/', '/contact/', '/cookie-settings/', '/privacy-request/', '/do-not-sell-or-share/', '/attorney-advertising/',
   '/privacy/', '/terms/', '/disclaimers/', '/directory-disclosure/', '/attorney-terms/', '/free-listing-promise/',
-  '/accessibility/', '/security/', '/cookies/', '/legal/', '/data-deletion/', '/report-abuse/', '/how-we-build-legalgrads/', '/sitemap/', '/resources/', '/resources/post-bar-licensing-tracker/', '/resources/post-bar-licensing-tracker/california/', '/resources/post-bar-licensing-tracker/california/retake/', '/resources/post-bar-licensing-tracker/new-york/'];
+  '/accessibility/', '/security/', '/cookies/', '/legal/', '/data-deletion/', '/report-abuse/', '/how-we-build-legalgrads/', '/sitemap/', '/news/', '/resources/', '/resources/post-bar-licensing-tracker/', '/resources/post-bar-licensing-tracker/california/', '/resources/post-bar-licensing-tracker/california/retake/', '/resources/post-bar-licensing-tracker/new-york/'];
 const CHUNK = 45000;
 const newest = (days: (string | undefined)[]) => days.filter(Boolean).sort().pop();
 const item = (path: string, day?: string): MetadataRoute.Sitemap[number] => ({ url: B + path, ...(day ? { lastModified: day } : {}) });
@@ -28,6 +29,7 @@ function allItems(): MetadataRoute.Sitemap {
   const guidesDay = newest(GUIDES.map((g) => isoDay(g.lastVerified)));
   const staticDay = (p: string) => {
     if (p === RESOURCES_PATH) return newest([guidesDay, lastmod[p]]);
+    if (p === NEWS_PATH) return newest([...NEWS.map((n) => n.updated), lastmod[p]]);
     if (p === TRACKER_PATH) return newest([trackerAll, lastmod[p]]);
     const tracker = p.startsWith(TRACKER_PATH) ? p.slice(TRACKER_PATH.length).split('/')[0] : '';
     if (tracker) return newest([trackerDay(tracker), lastmod[p]]);
@@ -37,6 +39,7 @@ function allItems(): MetadataRoute.Sitemap {
   return [
     ...STATIC.map((p) => item(p, staticDay(p))),
     ...GUIDES.map((g) => item(g.path, isoDay(g.lastVerified))),
+    ...NEWS.map((n) => item(n.path, n.updated)),
     ...SPECIALTIES.map((s) => item(`/specialties/${s.slug}/`, SPECIALTIES_UPDATED)),
     ...[...new Set(groups.map((g) => g.state))].map((s) => item(`/attorneys/${s}/`, newest(groups.filter((g) => g.state === s).map((g) => groupDay.get(g))))),
     ...indexed.map((g) => item(cityPath(g.state, g.city), groupDay.get(g))),

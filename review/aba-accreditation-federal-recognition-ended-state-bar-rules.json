@@ -1,0 +1,121 @@
+{
+  "site": "legalgrads.com",
+  "title": "The Education Department ended federal recognition of ABA law school accreditation. Here is where state bar rules stand.",
+  "url_path": "/news/aba-accreditation-federal-recognition-ended-state-bar-rules/",
+  "files": [
+    "content/news/aba-accreditation-federal-recognition-ended-state-bar-rules.md",
+    "src/data/news.json",
+    "public/images/news/aba-accreditation-federal-recognition-ended-state-bar-rules/hero.jpg",
+    "public/images/news/aba-accreditation-federal-recognition-ended-state-bar-rules/og.jpg",
+    "public/data/aba-bar-rules-by-state-2026-12.csv",
+    "scripts/build_news.py",
+    "src/lib/news.ts",
+    "src/app/(site)/news/page.tsx",
+    "src/app/(site)/news/[slug]/page.tsx",
+    "src/app/sitemap.ts",
+    "src/app/(site)/sitemap/page.tsx",
+    "src/data/site-nav.json",
+    "tests/news.spec.ts",
+    ".github/workflows/ci.yml",
+    "review/aba-accreditation-federal-recognition-ended-state-bar-rules.json"
+  ],
+  "scorecard": {
+    "overall": 8,
+    "max": 10,
+    "stars": 4.0,
+    "grade": "Ready",
+    "categories": [
+      {
+        "name": "Accuracy",
+        "score": 9,
+        "max": 10,
+        "reason": "Quotes rechecked against the archived Education Department release, the Kent letter, 34 CFR 602.37, the ABA statement, and each linked rule. Arkansas, Mississippi, New Hampshire and New Jersey are now in the table from official text. Florida, Louisiana and Tennessee link to court copies. New Jersey is the 2016 adopting order, and the Kent letter is still Reason's copy of a file the department lists but does not serve as a direct download. Both limits are stated on the page."
+      },
+      {
+        "name": "Information gain",
+        "score": 9,
+        "max": 10,
+        "reason": "22-state table quoting the education rule, with a CC0 CSV. Covers all 17 NCBE ABA-only states plus the five 2026 rewrites. Shows Florida and Ohio now key on Department of Education recognition."
+      },
+      {
+        "name": "Effort and replication cost",
+        "score": 8,
+        "max": 10,
+        "reason": "Official rule text opened for 22 states, plus the letter, the release, 602.37 and the Federal Register notices. New Jersey's live rules search still did not return the section."
+      },
+      {
+        "name": "Originality",
+        "score": 8,
+        "max": 10,
+        "reason": "Framed for the reader who has to sit for the bar, by state, instead of the national political story."
+      },
+      {
+        "name": "Experience and expertise",
+        "score": 6,
+        "max": 10,
+        "reason": "Real byline (Ryan Moalemi) with date, now linked to the existing /how-we-build-legalgrads/ page, which explains how the site is built. That page is not a personal bio, so the score stays 6."
+      },
+      {
+        "name": "Main content and layout",
+        "score": 8,
+        "max": 10,
+        "reason": "Answer in the first two lines, table directly under the lead, FAQs next, fine print at the bottom. H1 and SEO title match in substance."
+      },
+      {
+        "name": "Transparency",
+        "score": 9,
+        "max": 10,
+        "reason": "How this story was made note discloses AI research and drafting plus human review; sources and methods section; photo credited with license; corrections line."
+      },
+      {
+        "name": "Writing craft",
+        "score": 8,
+        "max": 10,
+        "reason": "Plain sentences, zero em or en dashes (build check enforces it), real subheads, outbound links open in a new tab."
+      },
+      {
+        "name": "Trust and safety",
+        "score": 9,
+        "max": 10,
+        "reason": "Neutral on the politics, quotes only from primary documents or clearly attributed reports, no legal advice claim, standard free-listing line, no ranking or paid placement language."
+      },
+      {
+        "name": "Human voice",
+        "score": 7,
+        "max": 10,
+        "reason": "Specific rule cites and a clear 'what we'd do' line for Florida and Ohio filers. Some passages are still list-heavy."
+      }
+    ],
+    "info_gain": "State-by-state rule text table (22 states, including all 17 NCBE ABA-only states, CSV, CC0); Florida and Ohio dependence on ED recognition; Oklahoma clause on accreditation withdrawn mid-enrollment; the effective-immediately vs stay conflict read from the letter and 34 CFR 602.37; July 30 staff-report date set next to the release's August recommendation.",
+    "ai_flags": [
+      "Lead originally said 'Nothing changes today'; rewritten to what we found.",
+      "'Federal recognition was never part of those rules' replaced with 'None of those 13 rules mentions federal recognition.'",
+      "'Council leaders made the same point to reporters' replaced with the named, attributed AP report.",
+      "Disclosure rewritten so it does not claim Ryan wrote the draft."
+    ]
+  },
+  "photos": [
+    {
+      "file": "public/images/news/aba-accreditation-federal-recognition-ended-state-bar-rules/hero.jpg",
+      "author": "G. Edward Johnson",
+      "license": "CC BY 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Department_of_Education_Lyndon_Baines_Johnson_building_entrance_Washington_DC_2025-02-04_12-12-38.jpg",
+      "note": "Own work on Wikimedia Commons, taken 2025-02-04. Resized to 2400x1350 (16:9) and cropped to 1200x630 for og.jpg. No other edits."
+    }
+  ],
+  "unique": [
+    "Quotes the bar admission education rule for 22 states, linked to official text, with a free CSV. That includes all 17 states NCBE lists as ABA-only.",
+    "Points out that Florida Rule 4-13.2 and Ohio Gov. Bar R. I now key on Department of Education recognition, the status the Council just lost.",
+    "Lays the letter's 'effective immediately' next to 34 CFR 602.37(a)'s automatic stay on appeal.",
+    "Puts the release's August 2026 staff recommendation next to the letter's July 30, 2026 staff-report publication date."
+  ],
+  "unverified": [
+    "Kent decision letter read from the copy hosted by Reason. The department's public documents portal lists 'SDO Decision Letter_2026-12-9.pdf' but did not return a direct file.",
+    "New Jersey Rule 1:24-1(d) quoted from the Supreme Court's August 1, 2016 adopting order. The live rules search did not return the section. No later amending order was found, and the rules page says it includes amendments effective on or before September 1, 2026.",
+    "Tennessee order ADM2026-01527 is the court's per curiam PDF. The file path on the court site is under ProposedRulesPdf.",
+    "NCBE's chart has a New Hampshire supplemental remark about one Massachusetts school. That sentence is not in the Rule 42 text we read.",
+    "Carla Pratt's stay quote is as reported by the AP. Kent's December 10 hearing is as reported by Inside Higher Ed. The Council's own statement was not on its site.",
+    "'No statement found yet' is a December 10 news search plus the rule pages opened. It is not a check of every court's news page.",
+    "The Education Department release was read from the Internet Archive copy captured December 10, 2026, because ed.gov returned a bot check on a direct fetch. The quotes match that archived official page."
+  ]
+}

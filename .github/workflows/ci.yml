@@ -25,6 +25,7 @@ jobs:
       - run: python3 scripts/test_profile_uniqueness.py
       - run: pip install markdown pyyaml
       - run: python3 scripts/build_resources.py --check
+      - run: python3 scripts/build_news.py --check
       - run: npm run build
       - run: python3 scripts/test_suppression_published.py --output out
       - run: python3 scripts/test_withdrawn_sources.py --output out
