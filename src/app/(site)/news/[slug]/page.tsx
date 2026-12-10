@@ -35,7 +35,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
         '@type': 'NewsArticle', '@id': `${url}#article`, headline: s.h1, description: s.description, url, mainEntityOfPage: url,
         datePublished: s.date, dateModified: s.updated, inLanguage: 'en-US',
         ...(s.hero ? { image: [`${SITE_URL}${s.hero}`, ...(s.ogImage && s.ogImage !== s.hero ? [`${SITE_URL}${s.ogImage}`] : [])] } : {}),
-        author: { '@type': 'Person', name: s.author },
+        author: { '@type': 'Organization', name: s.author, url: `${SITE_URL}/` },
         publisher: { '@type': 'Organization', name: 'LegalGrads', url: `${SITE_URL}/`, logo: { '@type': 'ImageObject', url: `${SITE_URL}/icons/icon-512.png` } },
         ...(s.tags.length ? { keywords: s.tags.join(', ') } : {}),
       },

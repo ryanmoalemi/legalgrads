@@ -6,7 +6,7 @@ slug: aba-accreditation-federal-recognition-ended-state-bar-rules
 date: "2026-12-10"
 updated: "2026-12-10"
 updated_note: "Dec. 10: reorganized table, added federal aid details."
-author: "Ryan Moalemi"
+author: "LegalGrads"
 category: "Bar admission"
 tags: ["ABA accreditation", "bar exam eligibility", "Department of Education", "state bar rules"]
 hero: "/images/news/aba-accreditation-federal-recognition-ended-state-bar-rules/hero.jpg"
@@ -172,7 +172,7 @@ Method: we started from NCBE's chart of states where only ABA graduates can sit 
 
 ## How this story was made
 
-This story was researched and drafted with AI tools, then reviewed and edited by Ryan Moalemi before publishing. The tools pulled the official documents and rule texts. Every quote and every table row was checked against the linked source. LegalGrads is a free directory of newly licensed attorneys. We never charge for listings or placement, and nothing here is legal advice. If you spot an error, [tell us](/contact/) and we will fix it and note the change here.
+This story was researched and drafted with AI tools, then reviewed and edited by the LegalGrads team before publishing. The tools pulled the official documents and rule texts. Every quote and every table row was checked against the linked source. LegalGrads is a free directory of newly licensed attorneys. We never charge for listings or placement, and nothing here is legal advice. If you spot an error, [tell us](/contact/) and we will fix it and note the change here.
 
 Corrections: none so far. Any correction will be listed here with its date.
 
