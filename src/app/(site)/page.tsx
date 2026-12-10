@@ -3,10 +3,10 @@ import { HomeView, type HomeState } from '@/views/HomeView';
 import { cityGroups, cityListLabel } from '@/lib/profiles';
 
 export const metadata: Metadata = {
-  title: { absolute: 'LegalGrads | Fresh out of law school. Ready to work for you.' },
-  description: 'LegalGrads lists newly licensed attorneys with State Bar license details, so small businesses and individuals can contact them directly. No referral fees.',
+  title: { absolute: 'LegalGrads | Licensed. Near you.' },
+  description: 'LegalGrads lists recently admitted attorneys with State Bar license details, so small businesses and individuals can contact them directly. No referral fees.',
   alternates: { canonical: '/' },
-  openGraph: { title: 'LegalGrads | Fresh out of law school. Ready to work for you.', siteName: 'LegalGrads', url: '/' },
+  openGraph: { title: 'LegalGrads | Licensed. Near you.', siteName: 'LegalGrads', url: '/' },
 };
 
 /** Licensing states that have profiles, with their largest in-state office cities for the hero search. */

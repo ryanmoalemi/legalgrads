@@ -252,6 +252,16 @@ export function displayCity(name: string): string {
   return text;
 }
 
+/** "a Salem" or "an Irvine": picks the article by sound for a place name. */
+export function withArticle(word: string): string {
+  const w = (word || '').trim();
+  if (!w) return 'a';
+  const yooStart = /^(eu|ew|uni|uti|uta|ukia|use|usa|one\b|once\b)/i.test(w);
+  const vowelStart = /^[aeiou]/i.test(w) && !yooStart;
+  const silentH = /^(honor|hour|heir)/i.test(w);
+  return `${vowelStart || silentH ? 'an' : 'a'} ${w}`;
+}
+
 /** Visible place. Unknown cities read "Licensed in State"; existing pages stay "City, ST". */
 export function placeLabel(p: AttorneyProfile): string {
   if (cityUnknown(p)) return `Licensed in ${p.stateName}`;
@@ -302,19 +312,19 @@ export const seoDescription = (p: AttorneyProfile) => {
   const school = p.lawSchool && p.lawSchool !== 'Not listed' ? ` (${p.lawSchool})` : '';
   const caInState = p.stateCode === 'CA' && p.recordLinkType === 'individual_official_profile' && (!p.officeState || p.officeState === 'CA');
   if ((!p.recordLinkType || caInState) && p.officeState && p.officeState !== p.stateCode) {
-    return `${p.name} is licensed in ${p.stateName} and was admitted in ${p.admitted}${school}. Office: ${placeLabel(p)}. License #${p.barNumber} from State Bar records.`;
+    return `${p.name} is licensed in ${p.stateName} and was admitted in ${p.admitted}${school}. City on record: ${placeLabel(p)}. License #${p.barNumber} from State Bar records.`;
   }
   if ((!p.recordLinkType || caInState) && cityUnknown(p)) {
     return `${p.name} is an attorney licensed in ${p.stateName}, admitted in ${p.admitted}${school}. License #${p.barNumber} from State Bar records.`;
   }
   if (!p.recordLinkType || caInState) {
-    return `${p.name} is a ${displayCity(p.cityName)}, ${p.stateCode} attorney admitted in ${p.admitted}${school}. License #${p.barNumber} from State Bar records.`;
+    return `${p.name} is ${withArticle(displayCity(p.cityName))}, ${p.stateCode} attorney admitted in ${p.admitted}${school}. License #${p.barNumber} from State Bar records.`;
   }
   const authority = p.sourceAuthority || `${p.stateName} licensing authority`;
   if (cityUnknown(p)) {
     return `${p.name} is licensed in ${p.stateName} and was admitted in ${p.admitted}${school}. No office city was published. License #${p.barNumber} from ${authority} records.`;
   }
-  return `${p.name} is licensed in ${p.stateName} and was admitted in ${p.admitted}${school}. Office: ${placeLabel(p)}. License #${p.barNumber} from ${authority} records.`;
+  return `${p.name} is licensed in ${p.stateName} and was admitted in ${p.admitted}${school}. City on record: ${placeLabel(p)}. License #${p.barNumber} from ${authority} records.`;
 };
 
 export function profileJsonLd(p: AttorneyProfile) {
@@ -323,7 +333,7 @@ export function profileJsonLd(p: AttorneyProfile) {
   const person: Record<string, unknown> = !p.recordLinkType
     ? {
       '@type': 'Person', '@id': `${url}#p`, name: p.name, jobTitle: 'Attorney', url,
-      address: { '@type': 'PostalAddress', ...(cityUnknown(p) ? {} : { addressLocality: p.cityName }), addressRegion: p.stateCode, addressCountry: 'US', ...(p.officeZip ? { postalCode: p.officeZip } : {}) },
+      address: { '@type': 'PostalAddress', ...(cityUnknown(p) ? {} : { addressLocality: p.cityName }), addressRegion: p.stateCode, addressCountry: 'US', },
       alumniOf: { '@type': 'CollegeOrUniversity', name: p.lawSchool },
       hasCredential: {
         '@type': 'EducationalOccupationalCredential', credentialCategory: 'license',
@@ -337,7 +347,6 @@ export function profileJsonLd(p: AttorneyProfile) {
         '@type': 'PostalAddress', addressCountry: 'US',
         ...(cityUnknown(p) ? {} : { addressLocality: p.cityName }),
         ...(p.officeState ? { addressRegion: p.officeState } : p.city === 'office-unlisted' ? {} : { addressRegion: p.stateCode }),
-        ...(p.officeZip ? { postalCode: p.officeZip } : {}),
       },
       ...(p.lawSchool && p.lawSchool !== 'Not listed' ? { alumniOf: { '@type': 'CollegeOrUniversity', name: p.lawSchool } } : {}),
       hasCredential: {

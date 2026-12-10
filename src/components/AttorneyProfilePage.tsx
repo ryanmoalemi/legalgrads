@@ -7,11 +7,15 @@ import '@/app/(site)/attorneys/profile-template.css';
 // Same layout as the static pages from scripts/emit_profile_pages.py. Next renders only the two demo profiles.
 
 const LegacyDisclaimer = () => (
-  <div className="disc"><b>About this listing.</b> LegalGrads is a free directory of licensed attorneys. We are not a law firm and not a lawyer referral service. We don&apos;t recommend, rank, match or endorse any attorney, and we don&apos;t receive any part of an attorney&apos;s fees. You contact attorneys directly. Information on unclaimed profiles comes from public State Bar records; always confirm license status on the official State Bar website. Listing is not a guarantee of quality. Attorney advertising.</div>
+  <div className="disc"><b>About this listing.</b> LegalGrads is a free directory of licensed attorneys. We are not a law firm and not a lawyer referral service. We don&apos;t recommend, rank, match or endorse any attorney, and we don&apos;t receive any part of an attorney&apos;s fees. You contact attorneys directly. Information on unclaimed profiles comes from public State Bar records as of the date shown. We do not control that source, and it can be out of date or incomplete. Always confirm license status and discipline on the official State Bar website before you hire anyone. LegalGrads is not affiliated with the attorney or the State Bar. A listing is not a recommendation or a guarantee of quality.</div>
 );
 
 const NeutralDisclaimer = () => (
-  <div className="disc"><b>About this listing.</b> LegalGrads is a free directory of licensed attorneys. We are not a law firm and not a lawyer referral service. We don&apos;t recommend, rank, match or endorse any attorney, and we don&apos;t receive any part of an attorney&apos;s fees. You contact attorneys directly. Information on unclaimed profiles comes from public licensing records. Always confirm license status with the regulator linked on this page. Listing is not a guarantee of quality. Attorney advertising.</div>
+  <div className="disc"><b>About this listing.</b> LegalGrads is a free directory of licensed attorneys. We are not a law firm and not a lawyer referral service. We don&apos;t recommend, rank, match or endorse any attorney, and we don&apos;t receive any part of an attorney&apos;s fees. You contact attorneys directly. Information on unclaimed profiles comes from public licensing records as of the date shown. We do not control that source, and it can be out of date or incomplete. Always confirm license status and discipline on the regulator&apos;s website before you hire anyone. LegalGrads is not affiliated with the attorney or the regulator. A listing is not a recommendation or a guarantee of quality.</div>
+);
+
+const ClaimedDisclaimer = () => (
+  <div className="disc"><b>About this listing.</b> LegalGrads is a free directory of licensed attorneys. We are not a law firm and not a lawyer referral service. We don&apos;t recommend, rank, match or endorse any attorney, and we don&apos;t receive any part of an attorney&apos;s fees. You contact attorneys directly. License details come from public licensing records as of the date shown. We do not control that source, and it can be out of date or incomplete. Always confirm license status and discipline with the regulator before you hire anyone. The attorney who claimed this profile controls its content and is responsible for it. LegalGrads is not affiliated with the attorney or the regulator. A listing is not a recommendation or a guarantee of quality. Attorney advertising.</div>
 );
 
 const PATHS: Record<string, React.ReactNode> = {
@@ -128,7 +132,7 @@ export function AttorneyProfilePage({ p }: { p: AttorneyProfile }) {
         <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> › <Link href={`/attorneys/${p.state}/`}>{p.stateName}</Link> › <Link href={cityPath(p.state, p.city)}>{crumbCity}</Link> › {c ? <><Link href="/specialties/">Business &amp; contracts</Link> › </> : null}<span>{p.name}</span></nav>
         <div className="band-row">
           {c ? <img className="avatar" src={c.photo} alt={p.name} /> : <div className="avatar" aria-hidden="true">{initials(p)}</div>}
-          <div className="who">{c ? <ClaimedIdentity p={p} /> : <h1>{p.name}</h1>}<p className="where"><span>Licensed in {p.stateName}</span></p><p className="office">{c ? `${c.headline} · ` : ''}{place ? `Office: ${place}` : 'Office location not listed.'}</p></div>
+          <div className="who">{c ? <ClaimedIdentity p={p} /> : <h1>{p.name}</h1>}<p className="where"><span>Licensed in {p.stateName}</span></p><p className="office">{c ? `${c.headline} · ` : ''}{place ? `City on record: ${place}` : 'Office location not listed.'}</p></div>
           <div className="meta">
             {c ? null : <span className="chip solid">Profile not yet claimed</span>}
             <p className="barline">{barValue(p)} <span aria-hidden="true">|</span> Admitted {p.admitted}</p>
@@ -146,7 +150,7 @@ export function AttorneyProfilePage({ p }: { p: AttorneyProfile }) {
             <div className="card"><h2>About this profile</h2><p className="info"><Icon name="info" /><span>{fn} claimed this profile and confirmed the details above.</span></p>
               <ul className="facts"><li><span>Languages</span><span>{c.languages.join(', ')}</span></li><li><span>Meets</span><span>{c.meets}</span></li>{c.remote ? <li><span>Remote</span><span>{c.remote}</span></li> : null}</ul>
               <LicenseDetails p={p} /></div>
-            <LegacyDisclaimer />
+            <ClaimedDisclaimer />
           </div>
           <aside>
             <div className="card cta"><h2>Talk to {fn} directly</h2><p className="small">You reach {fn} directly. LegalGrads isn&apos;t part of the conversation and takes no fee.</p>

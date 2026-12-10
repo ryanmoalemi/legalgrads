@@ -205,6 +205,17 @@ def seo_title(p):
     return f"{p['name']}, Attorney in {where} | LegalGrads"
 
 
+def with_article(word):
+    """"a Salem" or "an Irvine": article chosen by sound."""
+    w = (word or "").strip()
+    if not w:
+        return "a"
+    yoo = re.match(r"(eu|ew|uni|uti|uta|ukia|use|usa|one\b|once\b)", w, re.I) is not None
+    silent_h = re.match(r"(honor|hour|heir)", w, re.I) is not None
+    vowel = re.match(r"[aeiou]", w, re.I) is not None and not yoo
+    return f"{'an' if vowel or silent_h else 'a'} {w}"
+
+
 def seo_description(p):
     school = f" ({p['lawSchool']})" if p.get("lawSchool") and p["lawSchool"] != "Not listed" else ""
     ca_in = (
@@ -213,15 +224,15 @@ def seo_description(p):
         and (not p.get("officeState") or p.get("officeState") == "CA")
     )
     if (not p.get("recordLinkType") or ca_in) and p.get("officeState") and p.get("officeState") != p.get("stateCode") and not city_unknown(p):
-        return f"{p['name']} is licensed in {p['stateName']} and was admitted in {p['admitted']}{school}. Office: {place_label(p)}. License #{p['barNumber']} from State Bar records."
+        return f"{p['name']} is licensed in {p['stateName']} and was admitted in {p['admitted']}{school}. City on record: {place_label(p)}. License #{p['barNumber']} from State Bar records."
     if (not p.get("recordLinkType") or ca_in) and city_unknown(p):
         return f"{p['name']} is an attorney licensed in {p['stateName']}, admitted in {p['admitted']}{school}. License #{p['barNumber']} from State Bar records."
     if not p.get("recordLinkType") or ca_in:
-        return f"{p['name']} is a {place_of(p)['name']}, {p['stateCode']} attorney admitted in {p['admitted']}{school}. License #{p['barNumber']} from State Bar records."
+        return f"{p['name']} is {with_article(place_of(p)['name'])}, {p['stateCode']} attorney admitted in {p['admitted']}{school}. License #{p['barNumber']} from State Bar records."
     authority = p.get("sourceAuthority") or f"{p['stateName']} licensing authority"
     if city_unknown(p):
         return f"{p['name']} is licensed in {p['stateName']} and was admitted in {p['admitted']}{school}. No office city was published. License #{p['barNumber']} from {authority} records."
-    return f"{p['name']} is licensed in {p['stateName']} and was admitted in {p['admitted']}{school}. Office: {place_label(p)}. License #{p['barNumber']} from {authority} records."
+    return f"{p['name']} is licensed in {p['stateName']} and was admitted in {p['admitted']}{school}. City on record: {place_label(p)}. License #{p['barNumber']} from {authority} records."
 
 
 def real_school(p):
@@ -243,8 +254,6 @@ def json_ld(p):
         address = {"@type": "PostalAddress", "addressRegion": place_of(p)["region"] or p.get("officeState") or p["stateCode"], "addressCountry": "US"}
         if not city_unknown(p):
             address["addressLocality"] = place_of(p)["name"]
-        if p.get("officeZip"):
-            address["postalCode"] = p["officeZip"]
         person = {
             "@type": "Person", "@id": f"{url}#p", "name": p["name"], "jobTitle": "Attorney", "url": url,
             "address": address,
@@ -265,8 +274,6 @@ def json_ld(p):
             address["addressRegion"] = p["officeState"]
         elif p["city"] != "office-unlisted":
             address["addressRegion"] = p["stateCode"]
-        if p.get("officeZip"):
-            address["postalCode"] = p["officeZip"]
         authority = p.get("sourceAuthority") or f"The State Bar of {p['stateName']}"
         cred_name = f"{p.get('sourceAuthority') or p['stateName']} license #{p['barNumber']}"
         credential = {
@@ -393,15 +400,33 @@ LEGACY_DISC = (
     '<div class="disc"><b>About this listing.</b> LegalGrads is a free directory of licensed attorneys. '
     "We are not a law firm and not a lawyer referral service. We don&#39;t recommend, rank, match or endorse any attorney, "
     "and we don&#39;t receive any part of an attorney&#39;s fees. You contact attorneys directly. "
-    "Information on unclaimed profiles comes from public State Bar records; always confirm license status on the official State Bar website. "
-    "Listing is not a guarantee of quality. Attorney advertising.</div>"
+    "Information on unclaimed profiles comes from public State Bar records as of the date shown. "
+    "We do not control that source, and it can be out of date or incomplete. "
+    "Always confirm license status and discipline on the official State Bar website before you hire anyone. "
+    "LegalGrads is not affiliated with the attorney or the State Bar. "
+    "A listing is not a recommendation or a guarantee of quality.</div>"
 )
 NEUTRAL_DISC = (
     '<div class="disc"><b>About this listing.</b> LegalGrads is a free directory of licensed attorneys. '
     "We are not a law firm and not a lawyer referral service. We don&#39;t recommend, rank, match or endorse any attorney, "
     "and we don&#39;t receive any part of an attorney&#39;s fees. You contact attorneys directly. "
-    "Information on unclaimed profiles comes from public licensing records. Always confirm license status with the regulator linked on this page. "
-    "Listing is not a guarantee of quality. Attorney advertising.</div>"
+    "Information on unclaimed profiles comes from public licensing records as of the date shown. "
+    "We do not control that source, and it can be out of date or incomplete. "
+    "Always confirm license status and discipline on the regulator&#39;s website before you hire anyone. "
+    "LegalGrads is not affiliated with the attorney or the regulator. "
+    "A listing is not a recommendation or a guarantee of quality.</div>"
+)
+# Claimed profiles are the attorney's own marketing, so they keep the "Attorney advertising." label.
+CLAIMED_DISC = (
+    '<div class="disc"><b>About this listing.</b> LegalGrads is a free directory of licensed attorneys. '
+    "We are not a law firm and not a lawyer referral service. We don&#39;t recommend, rank, match or endorse any attorney, "
+    "and we don&#39;t receive any part of an attorney&#39;s fees. You contact attorneys directly. "
+    "License details come from public licensing records as of the date shown. "
+    "We do not control that source, and it can be out of date or incomplete. "
+    "Always confirm license status and discipline with the regulator before you hire anyone. "
+    "The attorney who claimed this profile controls its content and is responsible for it. "
+    "LegalGrads is not affiliated with the attorney or the regulator. "
+    "A listing is not a recommendation or a guarantee of quality. Attorney advertising.</div>"
 )
 
 
@@ -436,7 +461,7 @@ def greeting(p):
 def office_line(p):
     if city_unknown(p):
         return "Office location not listed."
-    return f"Office: {place_label(p)}"
+    return f"City on record: {place_label(p)}"
 
 
 def page_html(p):
@@ -967,6 +992,8 @@ def apply_claim_to_html(html_text, p, claim):
     sub_once(r'<div class="card claim" id="claim">', '<div class="card claim" id="claim" hidden>', "claim card")
     sub_once(r'<section class="steps" id="claim-benefits"', '<section class="steps" id="claim-benefits" hidden', "claim steps")
     sub_once(r'<div id="example-slot"', '<div id="example-slot" hidden', "example slot")
+    # Claimed profiles are the attorney's own listing, so they carry the attorney-advertising label.
+    sub_once(r'<div class="disc">.*?</div>', lambda m: CLAIMED_DISC, "disclaimer", re.S)
     # About line and the sidebar contact card.
     sub_once(r'(<span id="about-claim">).*?(</span>)', lambda m: m.group(1) + "The attorney has claimed this profile on LegalGrads." + m.group(2), "about line", re.S)
     contact = owner_contact_html(p, claim)

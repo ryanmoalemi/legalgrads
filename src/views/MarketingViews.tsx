@@ -7,7 +7,7 @@ import { PageIntro } from '@/components/ui';
 
 export const HOW_STEPS = [
   ['Browse attorneys near you', 'Search published listings by state, city and practice area.'],
-  ['Read their listing', 'The attorney wrote the bio. A listing is published only after Legalgrads manually checks their state bar license.'],
+  ['Read their listing', 'Unclaimed profiles only repeat public licensing record details. On a claimed profile, the attorney wrote the bio and a person at LegalGrads checked their state bar record first.'],
   ['Message them directly', 'Use the secure contact form. Your email stays private. Legalgrads takes no fee and is not part of the representation.'],
 ];
 export const HOW_SUBTITLE = 'Clients browse and choose attorneys themselves. Legalgrads doesn’t match, recommend or refer.';
@@ -44,7 +44,6 @@ export function PricingView() {
         <h2 className="font-display text-2xl font-extrabold">Free for life</h2>
         <p className="mt-3 text-ink">LegalGrads is free for attorneys and visitors. We never charge for listings or placement. There is no paid listing, paid placement, or paid promotion of any kind.</p>
       </div>
-      <p className="mt-6 text-xs text-ink" data-testid="joined-footnote">The listing can show the year the attorney joined {BRAND}. That year is not a rating and not a benefit to clients.</p>
     </div>
   );
 }
@@ -74,9 +73,8 @@ export function FaqView() {
     ['What is a Claimed profile?', 'A Claimed profile is verified by the attorney. We email a confirmation code, then a person reviews the state bar record before the attorney’s own bio and photo go on the page.'],
     ['When will I see attorneys?', 'Unclaimed public profiles are on the site now, grouped by state and city. Claimed profiles appear after the email code and the manual bar review. You do not need a waitlist to browse.'],
     ['Does Legalgrads take a cut?', 'No. The listing is free. Legalgrads takes no referral fee and no share of legal fees.'],
-    ['What does the Joined year mean?', 'It is the calendar year that attorney joined Legalgrads. It is not a quality rating and not a benefit to clients.'],
     ['What does verification mean?', 'For a Claimed profile, the attorney uses an email confirmation code and a person checks the state bar record. It is not an instant badge and it is not a background-check product. An Unclaimed profile shows the roster record only.'],
-    ['Who writes the listing?', 'The attorney does. They are responsible for their advertising, bio, and photo.'],
+    ['Who writes the listing?', 'On a claimed profile, the attorney does, and they are responsible for it. On an unclaimed profile, nobody wrote it. It only repeats the public license record.'],
   ];
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">

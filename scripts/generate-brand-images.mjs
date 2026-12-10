@@ -32,9 +32,9 @@ const og = `<?xml version="1.0"?>
     ${mark.replace(/<svg[^>]*>/, '').replace('</svg>', '')}
   </g>
   <text x="230" y="150" font-family="Arial, sans-serif" font-size="72" font-weight="700" fill="#0B0B3B">Legalgrads</text>
-  <text x="80" y="320" font-family="Arial, sans-serif" font-size="64" font-weight="700" fill="#0B0B3B">Fresh out of law school.</text>
-  <text x="80" y="400" font-family="Arial, sans-serif" font-size="64" font-weight="700" fill="#FF008A">Ready to work for you.</text>
-  <text x="80" y="490" font-family="Arial, sans-serif" font-size="28" fill="#4A4E72">Interactive demo with fictional attorney profiles.</text>
+  <text x="80" y="320" font-family="Arial, sans-serif" font-size="64" font-weight="700" fill="#0B0B3B">Licensed.</text>
+  <text x="80" y="400" font-family="Arial, sans-serif" font-size="64" font-weight="700" fill="#FF008A">Near you.</text>
+  <text x="80" y="490" font-family="Arial, sans-serif" font-size="28" fill="#4A4E72">A free directory of licensed attorneys.</text>
 </svg>`;
 png(og, 'public/og-image.png', 1200);
 png(icon(96), 'public/icons/social-avatar.png', 96);

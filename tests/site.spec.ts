@@ -5,7 +5,7 @@ import { boot, noOverflow } from './helpers';
 test('home is a real directory pitch with no fictional attorneys', async ({ page }) => {
   await boot(page);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Find a lawyer for your business.');
-  await expect(page.locator('main')).toContainText('Fresh out of law school. Licensed near you.');
+  await expect(page.locator('main')).toContainText('Licensed. Near you.');
   await expect(page.getByTestId('attorney-announcement')).toHaveCount(0);
   await expect(page.getByTestId('home-how')).toContainText('Browse attorneys near you');
   const joined = `Joined ${new Date().getFullYear()}`;

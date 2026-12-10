@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { type AttorneyProfile, type CityGroup, cityGroups, cityListLabel, cityPath, groupIndexable, hasLegacyProfiles, placeOf, profilePath, regionName } from '@/lib/profiles';
+import { type AttorneyProfile, type CityGroup, cityGroups, cityListLabel, cityPath, groupIndexable, hasLegacyProfiles, placeOf, profilePath, regionName, withArticle } from '@/lib/profiles';
 
 /** City pages show this many compact rows; the rest are on /page/{n}/ so every profile stays linked. */
 export const CITY_PAGE_SIZE = 100;
@@ -42,9 +42,9 @@ export function cityIntro(g: CityGroup): string {
     return `${lead} in ${g.stateName} in 2024 or later and ${list} an office in ${cityListLabel(g)}. Each profile shows license details from ${legacy ? 'public State Bar' : authority} records. LegalGrads doesn't rank or recommend attorneys.`;
   }
   if (legacy) {
-    return `${lead} to the State Bar of ${g.stateName} in 2024 or later and ${list} a ${g.cityName} address. Each profile shows license details from public State Bar records. LegalGrads doesn't rank or recommend attorneys.`;
+    return `${lead} to the State Bar of ${g.stateName} in 2024 or later and ${list} ${withArticle(g.cityName)} address. Each profile shows license details from public State Bar records. LegalGrads doesn't rank or recommend attorneys.`;
   }
-  return `${lead} in ${g.stateName} in 2024 or later and ${list} a ${g.cityName} address. Each profile shows license details from ${authority} records. LegalGrads doesn't rank or recommend attorneys.`;
+  return `${lead} in ${g.stateName} in 2024 or later and ${list} ${withArticle(g.cityName)} address. Each profile shows license details from ${authority} records. LegalGrads doesn't rank or recommend attorneys.`;
 }
 
 function visibleHeading(g: CityGroup): string {

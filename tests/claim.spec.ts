@@ -208,7 +208,7 @@ test('unknown city reads Licensed in California on the profile and claim screen'
 test('a real city stays on the profile', async ({ page }) => {
   await boot(page, CALLIE);
   await expect(page.locator('.where')).toHaveText('Licensed in California');
-  await expect(page.locator('.office')).toHaveText('Office: Escondido, CA');
+  await expect(page.locator('.office')).toHaveText('City on record: Escondido, CA');
   await expect(page).toHaveTitle('Callie Yahyavi, Attorney in Escondido, CA | admitted 2026');
 });
 

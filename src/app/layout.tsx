@@ -37,8 +37,8 @@ const caveat = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL('https://legalgrads.com'),
   verification: { google: 'VuaqBDBpMxICyqFhvuwk_BlT9Rvv19IfOCFuCcNZhGk' },
-  title: { default: 'LegalGrads | Fresh out of law school. Ready to work for you.', template: '%s | LegalGrads' },
-  description: 'A directory of newly licensed U.S. attorneys. Listings go live only after a manual check with the attorney’s state bar.',
+  title: { default: 'LegalGrads | Licensed. Near you.', template: '%s | LegalGrads' },
+  description: 'A directory of recently admitted U.S. attorneys. Unclaimed profiles come from public licensing records. Claimed profiles are also checked against the state bar record.',
   icons: {
     icon: [
       { url: '/favicon.svg', type: 'image/svg+xml' },
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   manifest: '/site.webmanifest',
   openGraph: {
     title: 'LegalGrads',
-    description: 'Fresh out of law school. Ready to work for you.',
+    description: 'Licensed. Near you.',
     url: 'https://legalgrads.com',
     siteName: 'LegalGrads',
     images: [{ url: '/og-image.png', width: 1200, height: 630 }],
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'LegalGrads',
-    description: 'Fresh out of law school. Ready to work for you.',
+    description: 'Licensed. Near you.',
     images: ['/og-image.png'],
   },
 };

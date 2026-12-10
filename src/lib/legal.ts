@@ -53,6 +53,7 @@ export const DOCS: Record<string, LegalDoc> = {
         heading: 'Liability',
         paragraphs: [
           'The site is provided as available. Legalgrads does not guarantee that a listing is the right lawyer for your matter, or that an attorney will respond. To the extent the law allows, Legalgrads is not liable for an attorney’s advice or for decisions you make after reading a listing.',
+          'Unclaimed profiles repeat public licensing records as of the date shown. Legalgrads does not control those records, and they can be out of date or incomplete. Always confirm license status and discipline with the regulator before you hire anyone.',
         ],
       },
     ],
@@ -107,7 +108,7 @@ export const DOCS: Record<string, LegalDoc> = {
   'attorney-terms': {
     slug: 'attorney-terms',
     title: 'Attorney Terms',
-    description: 'In short: LegalGrads is a directory, not a referral service. Your standard listing is free for life. We take no referral fee and no share of your legal fees. You write your profile and you are responsible for it. Email ryan@legalgrads.com to change or remove it.',
+    description: 'In short: LegalGrads is a directory, not a referral service. Your standard listing is free for life. We take no referral fee and no share of your legal fees. Once you claim a profile, you write it and you are responsible for it. Email ryan@legalgrads.com to change or remove it.',
     updated: updatedNov,
     sections: [
       {
@@ -207,8 +208,8 @@ export const DOCS: Record<string, LegalDoc> = {
       {
         heading: 'Attorney-controlled content',
         paragraphs: [
-          'Each listing is attorney advertising by the lawyer who submitted it, not an advertisement by Legalgrads for legal services. The attorney is responsible for the truth of the bio, photo, and claims. Legalgrads is the directory operator.',
-          'Listings are shown only after a manual state bar check. ' + contact,
+          'Unclaimed profiles are not advertisements by the attorney. They repeat public license records, and the attorney did not write or approve them. On a claimed profile, the attorney controls the content and is responsible for it, and it may count as attorney advertising under their state’s rules. Legalgrads is the directory operator.',
+          'Unclaimed profiles come from public licensing records. Claimed profiles are shown after a manual state bar check. ' + contact,
         ],
       },
     ],
@@ -222,7 +223,7 @@ export const DOCS: Record<string, LegalDoc> = {
       {
         heading: 'A directory, not a referral service',
         paragraphs: [
-          'Legalgrads is a free directory. Clients browse listings and choose for themselves. Legalgrads does not match, recommend, or refer clients to any attorney, and it is not a lawyer referral service certified by any state bar. Legalgrads does not charge attorneys or consumers a referral fee and does not take a share of legal fees. A Joined year on a listing is only the year the attorney joined Legalgrads. It is not a quality rating.',
+          'Legalgrads is a free directory. Clients browse listings and choose for themselves. Legalgrads does not match, recommend, or refer clients to any attorney, and it is not a lawyer referral service certified by any state bar. Legalgrads does not charge attorneys or consumers a referral fee and does not take a share of legal fees.',
           'Choosing a lawyer from the directory is your decision. ' + contact,
         ],
       },

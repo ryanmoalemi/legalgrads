@@ -41,10 +41,10 @@ export function HomeView({ states }: { states: HomeState[] }) {
     <div>
       <section className="mx-auto grid max-w-6xl items-center gap-8 px-4 pb-4 pt-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:pt-4">
         <div className="min-w-0">
-          <p className="font-display text-base font-bold text-purple">Fresh out of law school. Licensed near you.</p>
+          <p className="font-display text-base font-bold text-purple">Licensed. Near you.</p>
           <h1 className="mt-2 font-display text-[clamp(2rem,8vw,3.25rem)] font-black leading-[1.05] tracking-[-0.03em] text-navy">Find a lawyer for your business.</h1>
           <p className="mt-4 max-w-xl text-lg text-ink sm:text-xl">
-            Browse newly licensed attorneys. Explore the services and fees they choose to share, and contact them directly.
+            Browse newly licensed attorneys. Claimed profiles show the services and fees the attorney chooses to share. Contact them directly.
           </p>
           <form action="/find-lawyer/" method="get" role="search" aria-label="Find an attorney" data-testid="home-search" className="mt-6 grid max-w-xl gap-3 rounded-3xl bg-white p-4 shadow-card sm:grid-cols-2">
             <label className="lg-field"><span>Licensing state</span>
@@ -84,8 +84,8 @@ export function HomeView({ states }: { states: HomeState[] }) {
       <section className="mx-auto max-w-6xl px-4 py-8" aria-label="Benefits">
         <ul className="grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-4 md:divide-x md:divide-[#eadfce]">
           <Benefit testid="benefit-more-affordable" icon="/icons/benefits/more_affordable.svg" title="Free to browse" body="Search the directory at no cost. No referral fee and no per-lead charge." />
-          <Benefit testid="benefit-newly-licensed" icon="/icons/benefits/newly_licensed.svg" title="Newly Licensed" body="Built for lawyers in every state opening a practice after the bar." />
-          <Benefit testid="benefit-verified" icon="/icons/benefits/verified_attorneys.svg" title="Verified Attorneys" body="A listing goes live only after a manual state bar check." />
+          <Benefit testid="benefit-newly-licensed" icon="/icons/benefits/newly_licensed.svg" title="Recently admitted" body="Profiles show attorneys admitted in 2024 or later, based on the licensing record." />
+          <Benefit testid="benefit-verified" icon="/icons/benefits/verified_attorneys.svg" title="Public license records" body="Unclaimed profiles are built from official licensing records. Claimed profiles are also checked by a person against the state bar record." />
           <Benefit testid="benefit-wide-range" icon="/icons/benefits/wide_range.svg" title="Wide Range of Help" body="Contracts, business, real estate, employment, and more." />
         </ul>
       </section>
@@ -153,7 +153,7 @@ export function HomeView({ states }: { states: HomeState[] }) {
           <ul className="mt-6 grid gap-3 sm:grid-cols-3">
             {[
               ['Free listing', 'You are not charged to appear in the directory.'],
-              ['Checked by hand', 'Your listing goes live only after a manual check with your state bar.'],
+              ['Checked by hand', 'Your claimed profile is checked by a person against your state bar record before your own details go live.'],
               ['No referral fee', 'Legalgrads takes no referral fee and no share of legal fees.'],
             ].map(([title, body]) => (
               <li key={title} className="rounded-3xl bg-cream px-4 py-4">
@@ -189,7 +189,7 @@ function HeroArt() {
       <svg className="absolute left-[8%] top-10 h-12 w-10 text-pink" viewBox="0 0 40 48" fill="none" aria-hidden="true">
         <path d="M20 4v18M12 10l8-6 8 6M14 28l6 14 6-14" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
       </svg>
-      <p className="absolute right-[6%] top-2 z-20 rotate-6 font-hand text-3xl font-bold text-mint sm:text-4xl">Fresh grads</p>
+      <p className="absolute right-[6%] top-2 z-20 rotate-6 font-hand text-3xl font-bold text-mint sm:text-4xl">Licensed</p>
       <svg className="absolute right-[18%] top-12 z-20 h-16 w-16 text-mint" viewBox="0 0 80 80" fill="none" aria-hidden="true">
         <path d="M70 10 C 40 10, 30 40, 18 58" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
         <path d="M18 58 l16 -2 l-6 14" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
