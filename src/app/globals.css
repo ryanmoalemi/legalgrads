@@ -356,3 +356,21 @@ body[data-cookie-open] [aria-invalid='true'] {
 .lg-guide__table th { background: #FFF8F0; text-align: left; font-weight: 700; color: #10133F; }
 .lg-guide__table th, .lg-guide__table td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #DDD6E7; vertical-align: top; }
 .lg-guide__table tr:last-child td { border-bottom: 0; }
+/* Tables in guides and news: links break at spaces only, never mid-word. Body links keep
+   overflow-wrap: anywhere so long bare URLs in paragraphs still fit on a phone. */
+.lg-guide__table td, .lg-guide__table th, .lg-guide__table a { overflow-wrap: normal; word-break: normal; hyphens: manual; }
+.lg-guide__table td, .lg-guide__table th { min-width: 7rem; }
+.lg-guide__table { -webkit-overflow-scrolling: touch; }
+/* News tables: first column holds state names, so keep each name on one line and pin it while
+   the rest of the table scrolls sideways. */
+[data-testid="news-story"] .lg-guide__table th:first-child,
+[data-testid="news-story"] .lg-guide__table td:first-child { white-space: nowrap; min-width: 8rem; position: sticky; left: 0; z-index: 1; background: #fff8f0; box-shadow: 1px 0 0 #DDD6E7; }
+[data-testid="news-story"] .lg-guide__table th:first-child { background: #FFF8F0; }
+[data-testid="news-story"] .lg-guide__table th:nth-child(2),
+[data-testid="news-story"] .lg-guide__table td:nth-child(2) { min-width: 11rem; }
+[data-testid="news-story"] .lg-guide__table th:nth-child(3),
+[data-testid="news-story"] .lg-guide__table td:nth-child(3) { min-width: 12.5rem; }
+[data-testid="news-story"] .lg-guide__table th:nth-child(4),
+[data-testid="news-story"] .lg-guide__table td:nth-child(4),
+[data-testid="news-story"] .lg-guide__table th:nth-child(5),
+[data-testid="news-story"] .lg-guide__table td:nth-child(5) { min-width: 7rem; }
