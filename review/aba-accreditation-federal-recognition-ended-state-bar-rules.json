@@ -29,19 +29,19 @@
         "name": "Accuracy",
         "score": 9,
         "max": 10,
-        "reason": "Every quote checked against the ED release, the Kent letter, 34 CFR 602.37, the ABA statement or the linked state rule text. Three rows rely on official copies hosted elsewhere (LA public comment PDF, FL opinion on Justia, TN order on TBA), each flagged on the page."
+        "reason": "Quotes rechecked against the archived Education Department release, the Kent letter, 34 CFR 602.37, the ABA statement, and each linked rule. Arkansas, Mississippi, New Hampshire and New Jersey are now in the table from official text. Florida, Louisiana and Tennessee link to court copies. New Jersey is the 2016 adopting order, and the Kent letter is still Reason's copy of a file the department lists but does not serve as a direct download. Both limits are stated on the page."
       },
       {
         "name": "Information gain",
-        "score": 8,
+        "score": 9,
         "max": 10,
-        "reason": "18-state table quoting the education rule from official text, with a CSV. Shows Florida and Ohio now key on Department of Education recognition, which no top-10 result for 'aba accreditation revoked' spells out."
+        "reason": "22-state table quoting the education rule, with a CC0 CSV. Covers all 17 NCBE ABA-only states plus the five 2026 rewrites. Shows Florida and Ohio now key on Department of Education recognition."
       },
       {
         "name": "Effort and replication cost",
         "score": 8,
         "max": 10,
-        "reason": "About 25 official rule documents opened and quoted; four states left out when the rule text could not be loaded."
+        "reason": "Official rule text opened for 22 states, plus the letter, the release, 602.37 and the Federal Register notices. New Jersey's live rules search still did not return the section."
       },
       {
         "name": "Originality",
@@ -86,7 +86,7 @@
         "reason": "Specific rule cites and a clear 'what we'd do' line for Florida and Ohio filers. Some passages are still list-heavy."
       }
     ],
-    "info_gain": "State-by-state rule text table (18 states, CSV, CC0); Florida and Ohio dependence on ED recognition; Oklahoma clause on accreditation withdrawn mid-enrollment; the effective-immediately vs stay conflict read from the letter and 34 CFR 602.37.",
+    "info_gain": "State-by-state rule text table (22 states, including all 17 NCBE ABA-only states, CSV, CC0); Florida and Ohio dependence on ED recognition; Oklahoma clause on accreditation withdrawn mid-enrollment; the effective-immediately vs stay conflict read from the letter and 34 CFR 602.37; July 30 staff-report date set next to the release's August recommendation.",
     "ai_flags": [
       "Lead originally said 'Nothing changes today'; rewritten to what we found.",
       "'Federal recognition was never part of those rules' replaced with 'None of those 13 rules mentions federal recognition.'",
@@ -104,18 +104,18 @@
     }
   ],
   "unique": [
-    "Only page we found that quotes the actual bar admission rule for 18 states, linked to official text, with a free CSV.",
+    "Quotes the bar admission education rule for 22 states, linked to official text, with a free CSV. That includes all 17 states NCBE lists as ABA-only.",
     "Points out that Florida Rule 4-13.2 and Ohio Gov. Bar R. I now key on Department of Education recognition, the status the Council just lost.",
     "Lays the letter's 'effective immediately' next to 34 CFR 602.37(a)'s automatic stay on appeal.",
-    "Names the four NCBE ABA-only states we could not verify instead of guessing."
+    "Puts the release's August 2026 staff recommendation next to the letter's July 30, 2026 staff-report publication date."
   ],
   "unverified": [
-    "Arkansas, Mississippi, New Hampshire and New Jersey rule text not loaded (403 or timeout); left out of the table.",
-    "Louisiana Rule XVII text read from the court's 2024 public comment PDF, not the live rules page.",
-    "Florida Rule 4-13.2 text read in the court's opinion on Justia; Tennessee orders read in copies posted by the Tennessee Bar Association (court site needs a browser).",
-    "Kent decision letter read from the copy hosted by Reason; direct ed.gov link not found.",
-    "Carla Pratt quote and Kent testimony date are as reported by AP and Inside Higher Ed.",
-    "'No statement found yet' column is based on a Dec 10 news search plus the rule pages opened; we did not check every court's news page.",
-    "Idaho rule number 202 read from a two-column PDF; Oklahoma Rule Four Section 3 read from a garbled two-column PDF."
+    "Kent decision letter read from the copy hosted by Reason. The department's public documents portal lists 'SDO Decision Letter_2026-12-9.pdf' but did not return a direct file.",
+    "New Jersey Rule 1:24-1(d) quoted from the Supreme Court's August 1, 2016 adopting order. The live rules search did not return the section. No later amending order was found, and the rules page says it includes amendments effective on or before September 1, 2026.",
+    "Tennessee order ADM2026-01527 is the court's per curiam PDF. The file path on the court site is under ProposedRulesPdf.",
+    "NCBE's chart has a New Hampshire supplemental remark about one Massachusetts school. That sentence is not in the Rule 42 text we read.",
+    "Carla Pratt's stay quote is as reported by the AP. Kent's December 10 hearing is as reported by Inside Higher Ed. The Council's own statement was not on its site.",
+    "'No statement found yet' is a December 10 news search plus the rule pages opened. It is not a check of every court's news page.",
+    "The Education Department release was read from the Internet Archive copy captured December 10, 2026, because ed.gov returned a bot check on a direct fetch. The quotes match that archived official page."
   ]
 }
