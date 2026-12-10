@@ -1,0 +1,121 @@
+{
+  "site": "legalgrads.com",
+  "title": "The Education Department ended federal recognition of ABA law school accreditation. Here is where state bar rules stand.",
+  "url_path": "/news/aba-accreditation-federal-recognition-ended-state-bar-rules/",
+  "files": [
+    "content/news/aba-accreditation-federal-recognition-ended-state-bar-rules.md",
+    "src/data/news.json",
+    "public/images/news/aba-accreditation-federal-recognition-ended-state-bar-rules/hero.jpg",
+    "public/images/news/aba-accreditation-federal-recognition-ended-state-bar-rules/og.jpg",
+    "public/data/aba-bar-rules-by-state-2026-12.csv",
+    "scripts/build_news.py",
+    "src/lib/news.ts",
+    "src/app/(site)/news/page.tsx",
+    "src/app/(site)/news/[slug]/page.tsx",
+    "src/app/sitemap.ts",
+    "src/app/(site)/sitemap/page.tsx",
+    "src/data/site-nav.json",
+    "tests/news.spec.ts",
+    ".github/workflows/ci.yml",
+    "review/aba-accreditation-federal-recognition-ended-state-bar-rules.json"
+  ],
+  "scorecard": {
+    "overall": 8,
+    "max": 10,
+    "stars": 4.0,
+    "grade": "Ready",
+    "categories": [
+      {
+        "name": "Accuracy",
+        "score": 9,
+        "max": 10,
+        "reason": "Every quote checked against the ED release, the Kent letter, 34 CFR 602.37, the ABA statement or the linked state rule text. Three rows rely on official copies hosted elsewhere (LA public comment PDF, FL opinion on Justia, TN order on TBA), each flagged on the page."
+      },
+      {
+        "name": "Information gain",
+        "score": 8,
+        "max": 10,
+        "reason": "18-state table quoting the education rule from official text, with a CSV. Shows Florida and Ohio now key on Department of Education recognition, which no top-10 result for 'aba accreditation revoked' spells out."
+      },
+      {
+        "name": "Effort and replication cost",
+        "score": 8,
+        "max": 10,
+        "reason": "About 25 official rule documents opened and quoted; four states left out when the rule text could not be loaded."
+      },
+      {
+        "name": "Originality",
+        "score": 8,
+        "max": 10,
+        "reason": "Framed for the reader who has to sit for the bar, by state, instead of the national political story."
+      },
+      {
+        "name": "Experience and expertise",
+        "score": 6,
+        "max": 10,
+        "reason": "Real byline (Ryan Moalemi) with date, but LegalGrads has no author page to link yet."
+      },
+      {
+        "name": "Main content and layout",
+        "score": 8,
+        "max": 10,
+        "reason": "Answer in the first two lines, table directly under the lead, FAQs next, fine print at the bottom. H1 and SEO title match in substance."
+      },
+      {
+        "name": "Transparency",
+        "score": 9,
+        "max": 10,
+        "reason": "How this story was made note discloses AI research and drafting plus human review; sources and methods section; photo credited with license; corrections line."
+      },
+      {
+        "name": "Writing craft",
+        "score": 8,
+        "max": 10,
+        "reason": "Plain sentences, zero em or en dashes (build check enforces it), real subheads, outbound links open in a new tab."
+      },
+      {
+        "name": "Trust and safety",
+        "score": 9,
+        "max": 10,
+        "reason": "Neutral on the politics, quotes only from primary documents or clearly attributed reports, no legal advice claim, standard free-listing line, no ranking or paid placement language."
+      },
+      {
+        "name": "Human voice",
+        "score": 7,
+        "max": 10,
+        "reason": "Specific rule cites and a clear 'what we'd do' line for Florida and Ohio filers. Some passages are still list-heavy."
+      }
+    ],
+    "info_gain": "State-by-state rule text table (18 states, CSV, CC0); Florida and Ohio dependence on ED recognition; Oklahoma clause on accreditation withdrawn mid-enrollment; the effective-immediately vs stay conflict read from the letter and 34 CFR 602.37.",
+    "ai_flags": [
+      "Lead originally said 'Nothing changes today'; rewritten to what we found.",
+      "'Federal recognition was never part of those rules' replaced with 'None of those 13 rules mentions federal recognition.'",
+      "'Council leaders made the same point to reporters' replaced with the named, attributed AP report.",
+      "Disclosure rewritten so it does not claim Ryan wrote the draft."
+    ]
+  },
+  "photos": [
+    {
+      "file": "public/images/news/aba-accreditation-federal-recognition-ended-state-bar-rules/hero.jpg",
+      "author": "G. Edward Johnson",
+      "license": "CC BY 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Department_of_Education_Lyndon_Baines_Johnson_building_entrance_Washington_DC_2025-02-04_12-12-38.jpg",
+      "note": "Own work on Wikimedia Commons, taken 2025-02-04. Resized to 2400x1350 (16:9) and cropped to 1200x630 for og.jpg. No other edits."
+    }
+  ],
+  "unique": [
+    "Only page we found that quotes the actual bar admission rule for 18 states, linked to official text, with a free CSV.",
+    "Points out that Florida Rule 4-13.2 and Ohio Gov. Bar R. I now key on Department of Education recognition, the status the Council just lost.",
+    "Lays the letter's 'effective immediately' next to 34 CFR 602.37(a)'s automatic stay on appeal.",
+    "Names the four NCBE ABA-only states we could not verify instead of guessing."
+  ],
+  "unverified": [
+    "Arkansas, Mississippi, New Hampshire and New Jersey rule text not loaded (403 or timeout); left out of the table.",
+    "Louisiana Rule XVII text read from the court's 2024 public comment PDF, not the live rules page.",
+    "Florida Rule 4-13.2 text read in the court's opinion on Justia; Tennessee orders read in copies posted by the Tennessee Bar Association (court site needs a browser).",
+    "Kent decision letter read from the copy hosted by Reason; direct ed.gov link not found.",
+    "Carla Pratt quote and Kent testimony date are as reported by AP and Inside Higher Ed.",
+    "'No statement found yet' column is based on a Dec 10 news search plus the rule pages opened; we did not check every court's news page.",
+    "Idaho rule number 202 read from a two-column PDF; Oklahoma Rule Four Section 3 read from a garbled two-column PDF."
+  ]
+}
