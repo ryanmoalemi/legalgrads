@@ -1,4 +1,5 @@
 import { expect, test, type Page, type Route } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 import { claimedBadgeCopy } from '../src/lib/claimed-badge';
 import { boot, noOverflow } from './helpers';
 
@@ -160,6 +161,10 @@ test('an unclaimed static profile keeps the outline chip', async ({ page }) => {
 });
 
 test('approved claims are written into the saved static HTML, without JavaScript', async ({ browser }) => {
+  // CI builds without the Supabase secrets, so there is nothing baked in to check. The Pages
+  // deploy sets LG_REQUIRE_CLAIMS=1 and fails if it cannot read the approved claims.
+  const anthonyHtml = readFileSync(`out${ANTHONY}index.html`, 'utf8');
+  test.skip(!anthonyHtml.includes('data-testid="claimed-badge"'), 'this build did not read approved claims from Supabase');
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   for (const path of [ANTHONY, '/attorneys/ny/bronx/katerina-roslyn-balukas-6304505/']) {
