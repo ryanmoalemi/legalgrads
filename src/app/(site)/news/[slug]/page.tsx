@@ -54,7 +54,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
       <nav className="text-sm text-ink" aria-label="Breadcrumb"><Link href="/">Home</Link> › <Link href={NEWS_PATH}>Legal news</Link> › <span>{s.category || 'Story'}</span></nav>
       <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">{s.h1}</h1>
       <p className="mt-3 text-sm text-ink" data-testid="news-byline">
-        By <span className="font-semibold text-navy">{s.author}</span> · <time dateTime={s.date}>{newsDate(s.date)}</time>
+        By <Link className="font-semibold text-purple underline" href="/how-we-build-legalgrads/">{s.author}</Link> · <time dateTime={s.date}>{newsDate(s.date)}</time>
       </p>
       {s.updatedNote ? <p className="mt-1 text-sm text-ink/80" data-testid="news-updated">Updated {s.updatedNote}</p> : null}
       {s.hero ? (

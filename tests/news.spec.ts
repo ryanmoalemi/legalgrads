@@ -16,6 +16,7 @@ test('news story has byline, licensed hero, schema and social tags', async ({ pa
   await page.goto(story.path);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(story.h1);
   await expect(page.getByTestId('news-byline')).toContainText(`By ${story.author}`);
+  await expect(page.getByTestId('news-byline').locator('a')).toHaveAttribute('href', '/how-we-build-legalgrads/');
   const html = await page.content();
   expect(html).not.toMatch(/[\u2013\u2014]/);
   const ld = await page.locator('script[type="application/ld+json"]').allTextContents();

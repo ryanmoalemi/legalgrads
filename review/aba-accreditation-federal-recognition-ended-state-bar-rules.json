@@ -53,7 +53,7 @@
         "name": "Experience and expertise",
         "score": 6,
         "max": 10,
-        "reason": "Real byline (Ryan Moalemi) with date, but LegalGrads has no author page to link yet."
+        "reason": "Real byline (Ryan Moalemi) with date, now linked to the existing /how-we-build-legalgrads/ page, which explains how the site is built. That page is not a personal bio, so the score stays 6."
       },
       {
         "name": "Main content and layout",
