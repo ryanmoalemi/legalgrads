@@ -10,6 +10,7 @@ import collections
 import json
 import os
 import re
+import urllib.parse
 import urllib.request
 from pathlib import Path
 from urllib.parse import quote
@@ -345,6 +346,23 @@ def row(name, label, value, value_attrs=""):
     return f'<li>{icon(name)}<span class="k">{label}</span><span class="v"{value_attrs}>{value}</span></li>'
 
 
+def bar_record_rows(p):
+    """Languages and website the attorney gave the State Bar of California (scripts/add_ca_bar_fields.py).
+    Unclaimed CA profiles only; a claimed profile shows what the attorney added instead."""
+    if p.get("stateCode") != "CA" or profile_path(p) in CLAIMS:
+        return []
+    rows = []
+    langs = [x for x in (p.get("barLanguages") or []) if isinstance(x, str) and x.strip()]
+    if langs:
+        rows.append(row("person", "Languages on State Bar record", esc(", ".join(langs))))
+    site = p.get("barWebsite") or ""
+    if site.startswith(("https://", "http://")):
+        host = urllib.parse.urlsplit(site).hostname or site
+        link = f'<a href="{esc(site)}" target="_blank" rel="nofollow noopener noreferrer">{esc(host.removeprefix("www."))} \u2197</a>'
+        rows.append(row("link", "Website listed on the State Bar record", link))
+    return rows
+
+
 def license_html(p):
     href, verified_from, check, who_label, who, bar_label, bar_value = license_parts(p)
     status_cls = "v ok" if p.get("status") == "Active" else "v"
@@ -360,6 +378,7 @@ def license_html(p):
     school = school_label(p)
     note = ' <small>The attorney can add the school name after claiming.</small>' if p.get("lawSchool") == "Foreign Law School" else ""
     rows.append(row("cap", "Law school", esc(school) + note))
+    rows.extend(bar_record_rows(p))
     source, link, shared = record_source(p)
     if href:
         rows.append(row("link", "Official record", ext(href, check + " \u2197") + (f"<small>{esc(shared.strip(' ()'))}</small>" if shared else "")))

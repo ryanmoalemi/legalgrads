@@ -39,6 +39,8 @@ export type AttorneyProfile = {
   sourceUrl?: string;
   officialLookupUrl?: string;
   sourceAuthority?: string;
+  barLanguages?: string[]; // CA only: languages the attorney gave the State Bar (scripts/add_ca_bar_fields.py)
+  barWebsite?: string; // CA only: website on the State Bar record, shown nofollow
   claimed?: {
     photo: string;
     headline: string;
