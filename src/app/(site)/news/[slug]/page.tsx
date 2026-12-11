@@ -60,7 +60,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
       {s.hero ? (
         <figure className="mt-6">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={s.hero} alt={s.heroAlt} width={2400} height={1350} className="aspect-video w-full rounded-2xl object-cover" fetchPriority="high" />
+          <img src={s.hero} alt={s.heroAlt} width={1600} height={900} className="aspect-video w-full rounded-2xl object-cover" fetchPriority="high" />
           <figcaption className="mt-2 text-xs text-ink/80">
             Photo: <a className="underline" href={s.photoCreditUrl} rel="noopener" target="_blank">{s.photoCredit}</a>, <a className="underline" href={s.licenseUrl} rel="noopener license" target="_blank">{s.license}</a>
           </figcaption>

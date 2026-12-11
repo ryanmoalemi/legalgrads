@@ -741,6 +741,7 @@ def main():
     baked = []
     total = 0
     sample = None
+    sample_verified = ""
     for p in profiles:
         html_text = page_html(p)
         assert_claim_links(html_text, profile_path(p), p)
@@ -754,11 +755,13 @@ def main():
         total += len(data)
         if p.get("barNumber") == "354200" and p.get("stateCode") == "CA":
             sample = html_text
+            sample_verified = p.get("lastVerified") or ""
     missing = sorted(set(CLAIMS) - set(baked))
     if missing:
         raise SystemExit("approved claims whose profile page was not generated: " + ", ".join(missing))
     print(f"approved claims written into static pages: {len(baked)}")
-    if sample is None or "Oct 27, 2026" not in sample or "License details" not in sample or "State Bar of California records" not in sample:
+    # Use this profile's lastVerified so a status refresh does not fail the build on a stale date.
+    if sample is None or not sample_verified or sample_verified not in sample or "License details" not in sample or "State Bar of California records" not in sample:
         raise SystemExit("Existing California page text did not match")
     if '<span class="k">Regulator</span>' in sample or SEARCH_LABEL in sample:
         raise SystemExit("Existing California page picked up new-state license wording")
