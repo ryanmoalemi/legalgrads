@@ -18,7 +18,7 @@ from urllib.parse import quote
 from places import REGION_NAMES, display_city, load_path_redirects, place_of, place_unknown, present_profile, region_hub
 city_unknown = place_unknown  # every page check below uses the normalized directory place
 from profile_chrome import FOOTER_MARKER, HEADER_MARKER, footer_html, header_html, icon
-from suppression import is_suppressed
+from suppression import is_excluded
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "out"
@@ -562,7 +562,7 @@ def load_profiles():
     hubs = {}
     for name in ("unclaimed-ca.json", "unclaimed-added.json"):
         for raw in json.loads((ROOT / "src/data" / name).read_text(encoding="utf-8")):
-            if is_suppressed(raw):
+            if is_excluded(raw):
                 continue
             profile, redirect = present_profile(dict(raw))
             profiles.append(profile)

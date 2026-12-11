@@ -34,7 +34,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from places import REGION_NAMES, city_unknown, display_city, fix_mc, present_profile, slugify_place, zip_region  # noqa: E402
-from suppression import is_suppressed  # noqa: E402
+from suppression import is_excluded  # noqa: E402
 
 ROOT = HERE.parent
 REAL_ZIPS = set(json.loads((ROOT / "public/data/zip-centroids.json").read_text(encoding="utf-8")))
@@ -82,7 +82,7 @@ def load():
     rows = []
     for name in ("unclaimed-ca.json", "unclaimed-added.json"):
         for raw in json.loads((ROOT / "src/data" / name).read_text(encoding="utf-8")):
-            if is_suppressed(raw):
+            if is_excluded(raw):
                 continue
             profile, _ = present_profile(dict(raw))
             rows.append(profile)

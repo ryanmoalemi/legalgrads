@@ -8,6 +8,22 @@ const SUFFIXES = new Set(['esq', 'esquire', 'jr', 'sr', 'ii', 'iii', 'iv', 'v', 
 const EMAIL_RE = /[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/g;
 
 let cached: SuppressionRules | null = null;
+let cachedInactive: Set<string> | null = null;
+
+// Licenses found not active on the regulator site (src/data/inactive-licenses.json).
+// Separate from removal requests; matched by state and bar number only, never by name.
+function loadInactiveKeys(): Set<string> {
+  if (cachedInactive) return cachedInactive;
+  const file = path.join(process.cwd(), 'src/data/inactive-licenses.json');
+  if (!fs.existsSync(file)) {
+    cachedInactive = new Set();
+    return cachedInactive;
+  }
+  const data = JSON.parse(fs.readFileSync(file, 'utf8')) as { licenses?: Array<string | { key?: string }> };
+  const keys = (data.licenses || []).map((item) => (typeof item === 'string' ? item : item.key || ''));
+  cachedInactive = new Set(keys.filter(Boolean).map((key) => key.toLowerCase()));
+  return cachedInactive;
+}
 
 export function normalizeAttorneyName(value: string): string {
   const text = value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ');
@@ -54,13 +70,14 @@ export function isSuppressedRecord(record: {
   const rules = loadRules();
   const state = record.stateCode || record.s || record.licensed_state || (record.state && /^[A-Za-z]{2}$/.test(record.state) ? record.state : '');
   const bar = record.barNumber || record.bar_number || (record.id && /^[0-9A-Za-z-]{1,20}$/.test(record.id) ? record.id : '');
-  if (state && bar && rules.keys.has(`${state.toLowerCase()}-${bar.toLowerCase()}`)) return true;
+  const inactive = loadInactiveKeys();
+  if (state && bar && (rules.keys.has(`${state.toLowerCase()}-${bar.toLowerCase()}`) || inactive.has(`${state.toLowerCase()}-${bar.toLowerCase()}`))) return true;
   const paths = [record.u, record.profilePath, record.profile_path, record.slug].filter(Boolean) as string[];
   for (const value of paths) {
     const parts = value.split('/').filter(Boolean);
     if (parts.length >= 4 && parts[0] === 'attorneys' && /^[A-Za-z]{2}$/.test(parts[1] || '')) {
       const slugBar = parts[parts.length - 1].split('-').pop() || '';
-      if (rules.keys.has(`${parts[1].toLowerCase()}-${slugBar.toLowerCase()}`)) return true;
+      if (rules.keys.has(`${parts[1].toLowerCase()}-${slugBar.toLowerCase()}`) || inactive.has(`${parts[1].toLowerCase()}-${slugBar.toLowerCase()}`)) return true;
     }
     const segment = value.replace(/\/$/, '').split('/').pop() || value;
     if (rules.names.has(normalizeAttorneyName(segment.replace(/-/g, ' ')))) return true;

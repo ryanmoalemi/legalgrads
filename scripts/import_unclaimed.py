@@ -13,7 +13,7 @@ import csv, json, re, sys, unicodedata
 from datetime import datetime
 from pathlib import Path
 
-from suppression import is_suppressed, load_suppressed
+from suppression import is_excluded, load_suppressed
 from places import correct_city_name, correct_city_slug, slugify_place
 from import_directory_profiles import directory_row
 
@@ -38,13 +38,13 @@ ADDED = ROOT / 'src/data/unclaimed-added.json'
 added_profiles = json.loads(ADDED.read_text()) if ADDED.exists() else []
 published_elsewhere = {p['barNumber'] for p in added_profiles if p.get('stateCode') == 'CA'}
 skipped_published = set()
-existing = {p['barNumber']: p for p in json.loads(OUT.read_text()) if not is_suppressed(p, SUPPRESSED)} if OUT.exists() else {}
+existing = {p['barNumber']: p for p in json.loads(OUT.read_text()) if not is_excluded(p, SUPPRESSED)} if OUT.exists() else {}
 rows = {}
 inactive = set()  # bars seen non-Active (or otherwise excluded) in the current CSV
 for r in csv.DictReader(SRC.open(newline='', encoding='utf-8')):
     bar = clean(r.get('bar_number'))
     name = clean(r.get('name'))
-    if is_suppressed({'stateCode': 'CA', 'barNumber': bar, 'name': name, 'email': clean(r.get('email'))}, SUPPRESSED):
+    if is_excluded({'stateCode': 'CA', 'barNumber': bar, 'name': name, 'email': clean(r.get('email'))}, SUPPRESSED):
         rows.pop(bar, None)
         inactive.add(bar)
         continue
@@ -89,8 +89,8 @@ DIR = ROOT / 'public/data/unclaimed-directory.json'
 text = json.dumps(out, ensure_ascii=False)
 if '\u2014' in text or '\u2013' in text:
     raise SystemExit('Dash left in a California profile')
-directory = [directory_row(p) for p in out if not is_suppressed(p, SUPPRESSED)]
-directory.extend(directory_row(p) for p in added_profiles if not is_suppressed(p, SUPPRESSED))
+directory = [directory_row(p) for p in out if not is_excluded(p, SUPPRESSED)]
+directory.extend(directory_row(p) for p in added_profiles if not is_excluded(p, SUPPRESSED))
 directory.sort(key=lambda row: (row['s'], row['id']))
 DIR.write_text(json.dumps(directory, separators=(',', ':'), ensure_ascii=False) + '\n', encoding='utf-8')
 OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False) + '\n')

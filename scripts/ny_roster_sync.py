@@ -13,7 +13,7 @@ Usage: ny_roster_sync.py CSV [--apply] [--verified "Nov 4, 2026"]
 import csv, json, re, sys, unicodedata
 from pathlib import Path
 
-from suppression import is_suppressed, load_suppressed
+from suppression import is_excluded, load_suppressed
 
 ROOT = Path(__file__).resolve().parent.parent
 ADDED = ROOT / "src/data/unclaimed-added.json"
@@ -69,7 +69,7 @@ def main():
     suppressed = load_suppressed()
     added = json.loads(ADDED.read_text(encoding="utf-8"))
     removed = len(added)
-    added = [p for p in added if not is_suppressed(p, suppressed)]
+    added = [p for p in added if not is_excluded(p, suppressed)]
     removed -= len(added)
     idx = {(p["stateCode"], p["barNumber"]): i for i, p in enumerate(added)}
     if len(idx) != len(added):
@@ -91,7 +91,7 @@ def main():
                 "suffix": r.get("suffix") or "",
                 "email": r.get("email") or "",
             }
-            if is_suppressed(raw, suppressed):
+            if is_excluded(raw, suppressed):
                 stats["skippedSuppressed"] += 1
                 continue
             if r["status"] not in ACTIVE:
@@ -130,7 +130,7 @@ def main():
         ADDED.write_text(json.dumps(added, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         if fresh or removed or hidden_urls:
             d = json.loads(DIRECTORY.read_text(encoding="utf-8"))
-            d = [row for row in d if not is_suppressed(row, suppressed) and row.get("u") not in hidden_urls]
+            d = [row for row in d if not is_excluded(row, suppressed) and row.get("u") not in hidden_urls]
             d.extend({"id": p["barNumber"], "n": p["name"], "c": p["cityName"], "z": p.get("officeZip") or "",
                       "a": p["admittedYear"], "u": f"/attorneys/ny/{p['city']}/{p['slug']}/", "s": "NY"} for p in fresh)
             d.sort(key=lambda r: (r["s"], r["id"]))

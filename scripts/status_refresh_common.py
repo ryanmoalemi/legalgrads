@@ -9,7 +9,7 @@ import datetime
 import json
 from pathlib import Path
 
-from suppression import is_suppressed, load_suppressed
+from suppression import is_excluded, load_suppressed
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "src" / "data"
@@ -36,7 +36,7 @@ def profiles_for(files, state_code):
     suppressed = load_suppressed()
     for name, rows in files.items():
         for i, p in enumerate(rows):
-            if p.get("stateCode") == state_code and not is_suppressed(p, suppressed):
+            if p.get("stateCode") == state_code and not is_excluded(p, suppressed):
                 yield name, i, p
 
 

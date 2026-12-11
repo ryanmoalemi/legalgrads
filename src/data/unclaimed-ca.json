@@ -5896,24 +5896,6 @@
   "officeZip": "78701"
  },
  {
-  "slug": "hyo-jeong-jeon-354603",
-  "state": "ca",
-  "stateCode": "CA",
-  "stateName": "California",
-  "city": "bayside",
-  "cityName": "Bayside",
-  "name": "Hyo Jeong Jeon",
-  "barNumber": "354603",
-  "admitted": "Apr 2024",
-  "admissionDate": "2024-04-08",
-  "admittedYear": "2024",
-  "status": "Active",
-  "discipline": "See State Bar profile",
-  "lawSchool": "UC Davis SOL King Hall",
-  "lastVerified": "Oct 28, 2026",
-  "officeZip": "11361"
- },
- {
   "slug": "elizabeth-markus-354604",
   "state": "ca",
   "stateCode": "CA",
@@ -6236,24 +6218,6 @@
   "barLanguages": [
    "Turkish"
   ]
- },
- {
-  "slug": "ashton-hilary-wiebe-354622",
-  "state": "ca",
-  "stateCode": "CA",
-  "stateName": "California",
-  "city": "chandler",
-  "cityName": "Chandler",
-  "name": "Ashton Hilary Wiebe",
-  "barNumber": "354622",
-  "admitted": "Apr 2024",
-  "admissionDate": "2024-04-12",
-  "admittedYear": "2024",
-  "status": "Active",
-  "discipline": "See State Bar profile",
-  "lawSchool": "Univ of Western Ontario",
-  "lastVerified": "Oct 28, 2026",
-  "officeZip": "85226"
  },
  {
   "slug": "maria-j-martinez-354623",
@@ -62313,24 +62277,6 @@
   "officeZip": "98115"
  },
  {
-  "slug": "marc-farraye-357599",
-  "state": "ca",
-  "stateCode": "CA",
-  "stateName": "California",
-  "city": "houston",
-  "cityName": "Houston",
-  "name": "Marc Farraye",
-  "barNumber": "357599",
-  "admitted": "Dec 2024",
-  "admissionDate": "2024-12-02",
-  "admittedYear": "2024",
-  "status": "Active",
-  "discipline": "See State Bar profile",
-  "lawSchool": "Un of North Carolina SOL",
-  "lastVerified": "Oct 29, 2026",
-  "officeZip": "77043"
- },
- {
   "slug": "linus-mullarkey-nemiroff-357600",
   "state": "ca",
   "stateCode": "CA",
@@ -89153,27 +89099,6 @@
   "officeZip": "90024"
  },
  {
-  "slug": "hyemin-cha-359024",
-  "state": "ca",
-  "stateCode": "CA",
-  "stateName": "California",
-  "city": "california",
-  "cityName": "California",
-  "name": "Hyemin Cha",
-  "barNumber": "359024",
-  "admitted": "Dec 2024",
-  "admissionDate": "2024-12-10",
-  "admittedYear": "2024",
-  "status": "Active",
-  "discipline": "See State Bar profile",
-  "lawSchool": "UCLA SOL",
-  "lastVerified": "Oct 29, 2026",
-  "officeZip": "",
-  "barLanguages": [
-   "Korean"
-  ]
- },
- {
   "slug": "allison-marcus-359025",
   "state": "ca",
   "stateCode": "CA",
@@ -102161,24 +102086,6 @@
   "officeZip": "94102"
  },
  {
-  "slug": "samuel-saylor-359716",
-  "state": "ca",
-  "stateCode": "CA",
-  "stateName": "California",
-  "city": "oakland",
-  "cityName": "Oakland",
-  "name": "Samuel Saylor",
-  "barNumber": "359716",
-  "admitted": "Dec 2024",
-  "admissionDate": "2024-12-12",
-  "admittedYear": "2024",
-  "status": "Active",
-  "discipline": "See State Bar profile",
-  "lawSchool": "Univ of Pennsylvania LS",
-  "lastVerified": "Oct 29, 2026",
-  "officeZip": "94619"
- },
- {
   "slug": "alex-nguyen-359717",
   "state": "ca",
   "stateCode": "CA",
@@ -108506,27 +108413,6 @@
   "barWebsite": "https://www.laborlawpros.com/"
  },
  {
-  "slug": "zhang-ye-360051",
-  "state": "ca",
-  "stateCode": "CA",
-  "stateName": "California",
-  "city": "california",
-  "cityName": "California",
-  "name": "Zhang Ye",
-  "barNumber": "360051",
-  "admitted": "Dec 2024",
-  "admissionDate": "2024-12-03",
-  "admittedYear": "2024",
-  "status": "Active",
-  "discipline": "See State Bar profile",
-  "lawSchool": "Foreign Law School",
-  "lastVerified": "Oct 29, 2026",
-  "officeZip": "",
-  "barLanguages": [
-   "Chinese"
-  ]
- },
- {
   "slug": "hanbiao-yang-360052",
   "state": "ca",
   "stateCode": "CA",
@@ -114739,24 +114625,6 @@
   "officeZip": "92647"
  },
  {
-  "slug": "jiazhi-yu-360390",
-  "state": "ca",
-  "stateCode": "CA",
-  "stateName": "California",
-  "city": "california",
-  "cityName": "California",
-  "name": "Jiazhi Yu",
-  "barNumber": "360390",
-  "admitted": "Feb 2025",
-  "admissionDate": "2025-02-03",
-  "admittedYear": "2025",
-  "status": "Active",
-  "discipline": "See State Bar profile",
-  "lawSchool": "Cambridge Univ",
-  "lastVerified": "Oct 29, 2026",
-  "officeZip": ""
- },
- {
   "slug": "ashley-semerc-360391",
   "state": "ca",
   "stateCode": "CA",
@@ -119638,24 +119506,6 @@
   "lastVerified": "Dec 10, 2026",
   "officeZip": "85282",
   "barWebsite": "https://www.chdblaw.com/attorney/monya-cohen"
- },
- {
-  "slug": "jeffrey-nelson-sloan-360665",
-  "state": "ca",
-  "stateCode": "CA",
-  "stateName": "California",
-  "city": "honolulu",
-  "cityName": "Honolulu",
-  "name": "Jeffrey Nelson Sloan",
-  "barNumber": "360665",
-  "admitted": "Feb 2025",
-  "admissionDate": "2025-02-28",
-  "admittedYear": "2025",
-  "status": "Active",
-  "discipline": "See State Bar profile",
-  "lawSchool": "UC College of the Law, San Francisco",
-  "lastVerified": "Oct 29, 2026",
-  "officeZip": "96817"
  },
  {
   "slug": "aarti-gupta-360666",
@@ -149297,24 +149147,6 @@
   ]
  },
  {
-  "slug": "adriana-i-weiss-362224",
-  "state": "ca",
-  "stateCode": "CA",
-  "stateName": "California",
-  "city": "washington",
-  "cityName": "Washington",
-  "name": "Adriana I Weiss",
-  "barNumber": "362224",
-  "admitted": "Jun 2025",
-  "admissionDate": "2025-06-09",
-  "admittedYear": "2025",
-  "status": "Active",
-  "discipline": "See State Bar profile",
-  "lawSchool": "UC Berkeley SOL",
-  "lastVerified": "Oct 29, 2026",
-  "officeZip": "20001"
- },
- {
   "slug": "natalie-irene-smith-362225",
   "state": "ca",
   "stateCode": "CA",
@@ -160735,27 +160567,6 @@
   "officeZip": "94085"
  },
  {
-  "slug": "june-kim-362826",
-  "state": "ca",
-  "stateCode": "CA",
-  "stateName": "California",
-  "city": "ann-arbor",
-  "cityName": "Ann Arbor",
-  "name": "June Kim",
-  "barNumber": "362826",
-  "admitted": "Aug 2025",
-  "admissionDate": "2025-08-04",
-  "admittedYear": "2025",
-  "status": "Active",
-  "discipline": "See State Bar profile",
-  "lawSchool": "Univ of Michigan Law Sch",
-  "lastVerified": "Oct 29, 2026",
-  "officeZip": "48109",
-  "barLanguages": [
-   "Korean"
-  ]
- },
- {
   "slug": "dhruv-kumar-362827",
   "state": "ca",
   "stateCode": "CA",
@@ -171982,24 +171793,6 @@
   "officeZip": "11703"
  },
  {
-  "slug": "hyunjoon-koh-363423",
-  "state": "ca",
-  "stateCode": "CA",
-  "stateName": "California",
-  "city": "california",
-  "cityName": "California",
-  "name": "Hyunjoon Koh",
-  "barNumber": "363423",
-  "admitted": "Oct 2025",
-  "admissionDate": "2025-10-23",
-  "admittedYear": "2025",
-  "status": "Active",
-  "discipline": "See State Bar profile",
-  "lawSchool": "Foreign Law School",
-  "lastVerified": "Oct 29, 2026",
-  "officeZip": ""
- },
- {
   "slug": "caroline-adnams-363424",
   "state": "ca",
   "stateCode": "CA",
@@ -172572,24 +172365,6 @@
   "lawSchool": "UC College of the Law, San Francisco",
   "lastVerified": "Dec 10, 2026",
   "officeZip": "95630"
- },
- {
-  "slug": "madison-butcher-363453",
-  "state": "ca",
-  "stateCode": "CA",
-  "stateName": "California",
-  "city": "phoenix",
-  "cityName": "Phoenix",
-  "name": "Madison Butcher",
-  "barNumber": "363453",
-  "admitted": "Oct 2025",
-  "admissionDate": "2025-10-14",
-  "admittedYear": "2025",
-  "status": "Active",
-  "discipline": "See State Bar profile",
-  "lawSchool": "Univ of San Diego SOL",
-  "lastVerified": "Oct 29, 2026",
-  "officeZip": "85016"
  },
  {
   "slug": "constantine-philip-economides-363454",
@@ -212451,27 +212226,6 @@
   "officeZip": "90212"
  },
  {
-  "slug": "taewoo-kim-365549",
-  "state": "ca",
-  "stateCode": "CA",
-  "stateName": "California",
-  "city": "california",
-  "cityName": "California",
-  "name": "Taewoo Kim",
-  "barNumber": "365549",
-  "admitted": "Dec 2025",
-  "admissionDate": "2025-12-02",
-  "admittedYear": "2025",
-  "status": "Active",
-  "discipline": "See State Bar profile",
-  "lawSchool": "See Registration Card",
-  "lastVerified": "Oct 29, 2026",
-  "officeZip": "",
-  "barLanguages": [
-   "Korean"
-  ]
- },
- {
   "slug": "dora-i-duru-365550",
   "state": "ca",
   "stateCode": "CA",
@@ -226609,24 +226363,6 @@
   "lastVerified": "Dec 10, 2026",
   "officeZip": "92618",
   "barWebsite": "https://www.brownandstreza.com/team/ashley-cote"
- },
- {
-  "slug": "yan-song-366295",
-  "state": "ca",
-  "stateCode": "CA",
-  "stateName": "California",
-  "city": "california",
-  "cityName": "California",
-  "name": "Yan Song",
-  "barNumber": "366295",
-  "admitted": "Dec 2025",
-  "admissionDate": "2025-12-12",
-  "admittedYear": "2025",
-  "status": "Active",
-  "discipline": "See State Bar profile",
-  "lawSchool": "Foreign Law School",
-  "lastVerified": "Oct 29, 2026",
-  "officeZip": ""
  },
  {
   "slug": "bjorn-thyrring-366296",
@@ -243674,24 +243410,6 @@
   "officeZip": "94304"
  },
  {
-  "slug": "david-christian-grimm-367217",
-  "state": "ca",
-  "stateCode": "CA",
-  "stateName": "California",
-  "city": "bakersfield",
-  "cityName": "Bakersfield",
-  "name": "David Christian Grimm",
-  "barNumber": "367217",
-  "admitted": "Nov 2025",
-  "admissionDate": "2025-11-23",
-  "admittedYear": "2025",
-  "status": "Active",
-  "discipline": "See State Bar profile",
-  "lawSchool": "Suffolk Univ Law School",
-  "lastVerified": "Oct 29, 2026",
-  "officeZip": "93309"
- },
- {
   "slug": "denim-mccall-wilson-367218",
   "state": "ca",
   "stateCode": "CA",
@@ -250612,24 +250330,6 @@
   "lawSchool": "Univ of California, Irvine SOL",
   "lastVerified": "Dec 10, 2026",
   "officeZip": "91203"
- },
- {
-  "slug": "hyo-jeong-jang-367596",
-  "state": "ca",
-  "stateCode": "CA",
-  "stateName": "California",
-  "city": "california",
-  "cityName": "California",
-  "name": "Hyo Jeong Jang",
-  "barNumber": "367596",
-  "admitted": "Mar 2026",
-  "admissionDate": "2026-03-10",
-  "admittedYear": "2026",
-  "status": "Active",
-  "discipline": "See State Bar profile",
-  "lawSchool": "Foreign Law School",
-  "lastVerified": "Oct 29, 2026",
-  "officeZip": ""
  },
  {
   "slug": "huike-li-367597",
@@ -271457,24 +271157,6 @@
   "officeZip": "90017"
  },
  {
-  "slug": "chiehyueh-lin-368721",
-  "state": "ca",
-  "stateCode": "CA",
-  "stateName": "California",
-  "city": "california",
-  "cityName": "California",
-  "name": "Chiehyueh Lin",
-  "barNumber": "368721",
-  "admitted": "May 2026",
-  "admissionDate": "2026-05-28",
-  "admittedYear": "2026",
-  "status": "Active",
-  "discipline": "See State Bar profile",
-  "lawSchool": "Foreign Law School",
-  "lastVerified": "Oct 29, 2026",
-  "officeZip": ""
- },
- {
   "slug": "irma-susana-infante-trejo-368722",
   "state": "ca",
   "stateCode": "CA",
@@ -273471,24 +273153,6 @@
   "lawSchool": "Univ of Chicago Law School",
   "lastVerified": "Dec 10, 2026",
   "officeZip": "94304"
- },
- {
-  "slug": "heejung-lim-368829",
-  "state": "ca",
-  "stateCode": "CA",
-  "stateName": "California",
-  "city": "california",
-  "cityName": "California",
-  "name": "Heejung Lim",
-  "barNumber": "368829",
-  "admitted": "May 2026",
-  "admissionDate": "2026-05-07",
-  "admittedYear": "2026",
-  "status": "Active",
-  "discipline": "See State Bar profile",
-  "lawSchool": "Foreign Law School",
-  "lastVerified": "Oct 29, 2026",
-  "officeZip": ""
  },
  {
   "slug": "sydney-woods-368830",
@@ -277139,24 +276803,6 @@
   "lawSchool": "American U Washington COL",
   "lastVerified": "Dec 10, 2026",
   "officeZip": "94103"
- },
- {
-  "slug": "eri-nishiguchi-369027",
-  "state": "ca",
-  "stateCode": "CA",
-  "stateName": "California",
-  "city": "california",
-  "cityName": "California",
-  "name": "Eri Nishiguchi",
-  "barNumber": "369027",
-  "admitted": "Jul 2026",
-  "admissionDate": "2026-07-31",
-  "admittedYear": "2026",
-  "status": "Active",
-  "discipline": "See State Bar profile",
-  "lawSchool": "Temple Univ SOL",
-  "lastVerified": "Oct 29, 2026",
-  "officeZip": ""
  },
  {
   "slug": "michelle-kay-olsen-369028",

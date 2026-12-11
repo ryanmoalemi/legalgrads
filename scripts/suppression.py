@@ -12,6 +12,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PATH = ROOT / "src" / "data" / "suppressed-profiles.json"
+# Licenses found not active on the regulator site. Kept apart from removal requests.
+# Only the state and bar number keys are used, never names or emails.
+INACTIVE_PATH = ROOT / "src" / "data" / "inactive-licenses.json"
 KEY_RE = re.compile(r"^[a-z]{2}-[0-9a-z]+(?:-[0-9a-z]+)*$")
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
 STATE_RE = re.compile(r"^[A-Za-z]{2}$")
@@ -32,6 +35,26 @@ def normalize_email(value):
 
 def suppression_key(state_code, bar_number):
     return f"{str(state_code).strip().lower()}-{str(bar_number).strip().lower()}"
+
+
+def load_inactive_keys(path=None):
+    """State and bar number keys (ca-362224) of licenses excluded because they are not active."""
+    file = Path(path) if path else INACTIVE_PATH
+    if not file.exists():
+        return set()
+    data = json.loads(file.read_text(encoding="utf-8"))
+    entries = data.get("licenses") if isinstance(data, dict) else None
+    if not isinstance(entries, list):
+        raise SystemExit(f"{file} must be an object with a licenses list")
+    keys = []
+    for item in entries:
+        key = item.get("key") if isinstance(item, dict) else item
+        if not isinstance(key, str) or KEY_RE.fullmatch(key) is None:
+            raise SystemExit(f"{file} keys must look like ca-362224")
+        keys.append(key)
+    if len(keys) != len(set(keys)):
+        raise SystemExit(f"{file} contains a duplicate")
+    return set(keys)
 
 
 def load_suppressed(path=None):
@@ -120,6 +143,35 @@ def _emails_of(record):
 
     walk(record)
     return found
+
+
+def is_inactive_license(record, inactive_keys=None):
+    """True when the record's state and bar number is on the inactive-licenses list.
+
+    Matches by key only (never by name or email), using the same state and bar
+    number fields and /attorneys/<state>/.../<slug>/ paths as is_suppressed.
+    """
+    if not isinstance(record, dict):
+        return False
+    keys = inactive_keys if inactive_keys is not None else load_inactive_keys()
+    if not keys:
+        return False
+    state = _state_of(record)
+    bar = _bar_of(record)
+    if state and bar and suppression_key(state, bar) in keys:
+        return True
+    for value in _paths_of(record):
+        parts = [part for part in value.split("/") if part]
+        if len(parts) >= 4 and parts[0] == "attorneys" and STATE_RE.fullmatch(parts[1] or ""):
+            slug_bar = parts[-1].rsplit("-", 1)[-1]
+            if suppression_key(parts[1], slug_bar) in keys:
+                return True
+    return False
+
+
+def is_excluded(record, suppressed=None):
+    """Left off the public site: a removal-request suppression, or an inactive license."""
+    return is_suppressed(record, suppressed) or is_inactive_license(record)
 
 
 def is_suppressed(record, suppressed=None):

@@ -1,0 +1,165 @@
+{
+ "_comment": "Licenses the official regulator showed as not active during a status refresh. These are NOT removal requests (those live in suppressed-profiles.json). Profiles listed here are left out of the site and are skipped by roster imports, status refreshes, and the page, sitemap, and search builders. Matching is by state and bar number only, never by name. If a license becomes active again, remove its entry and re-import it.",
+ "licenses": [
+  {
+   "key": "ca-354038",
+   "name": "Seth Eli Montgomery",
+   "status": "Inactive",
+   "checkedOn": "2026-12-10",
+   "source": "https://apps.calbar.ca.gov/attorney/Licensee/Detail/354038",
+   "removedUrl": "https://legalgrads.com/attorneys/ca/st-louis/seth-eli-montgomery-354038/"
+  },
+  {
+   "key": "ca-354603",
+   "name": "Hyo Jeong Jeon",
+   "status": "Inactive",
+   "checkedOn": "2026-12-10",
+   "source": "https://apps.calbar.ca.gov/attorney/Licensee/Detail/354603",
+   "removedUrl": "https://legalgrads.com/attorneys/ca/bayside/hyo-jeong-jeon-354603/"
+  },
+  {
+   "key": "ca-354622",
+   "name": "Ashton Hilary Wiebe",
+   "status": "Inactive",
+   "checkedOn": "2026-12-10",
+   "source": "https://apps.calbar.ca.gov/attorney/Licensee/Detail/354622",
+   "removedUrl": "https://legalgrads.com/attorneys/ca/chandler/ashton-hilary-wiebe-354622/"
+  },
+  {
+   "key": "ca-357599",
+   "name": "Marc Farraye",
+   "status": "Inactive",
+   "checkedOn": "2026-12-10",
+   "source": "https://apps.calbar.ca.gov/attorney/Licensee/Detail/357599",
+   "removedUrl": "https://legalgrads.com/attorneys/ca/houston/marc-farraye-357599/"
+  },
+  {
+   "key": "ca-359024",
+   "name": "Hyemin Cha",
+   "status": "Inactive",
+   "checkedOn": "2026-12-10",
+   "source": "https://apps.calbar.ca.gov/attorney/Licensee/Detail/359024",
+   "removedUrl": "https://legalgrads.com/attorneys/ca/california/hyemin-cha-359024/"
+  },
+  {
+   "key": "ca-359716",
+   "name": "Samuel Saylor",
+   "status": "Inactive",
+   "checkedOn": "2026-12-10",
+   "source": "https://apps.calbar.ca.gov/attorney/Licensee/Detail/359716",
+   "removedUrl": "https://legalgrads.com/attorneys/ca/oakland/samuel-saylor-359716/"
+  },
+  {
+   "key": "ca-360051",
+   "name": "Zhang Ye",
+   "status": "Inactive",
+   "checkedOn": "2026-12-10",
+   "source": "https://apps.calbar.ca.gov/attorney/Licensee/Detail/360051",
+   "removedUrl": "https://legalgrads.com/attorneys/ca/california/zhang-ye-360051/"
+  },
+  {
+   "key": "ca-360390",
+   "name": "Jiazhi Yu",
+   "status": "Inactive",
+   "checkedOn": "2026-12-10",
+   "source": "https://apps.calbar.ca.gov/attorney/Licensee/Detail/360390",
+   "removedUrl": "https://legalgrads.com/attorneys/ca/california/jiazhi-yu-360390/"
+  },
+  {
+   "key": "ca-360665",
+   "name": "Jeffrey Nelson Sloan",
+   "status": "Inactive",
+   "checkedOn": "2026-12-10",
+   "source": "https://apps.calbar.ca.gov/attorney/Licensee/Detail/360665",
+   "removedUrl": "https://legalgrads.com/attorneys/ca/honolulu/jeffrey-nelson-sloan-360665/"
+  },
+  {
+   "key": "ca-362224",
+   "name": "Adriana I Weiss",
+   "status": "Inactive",
+   "checkedOn": "2026-12-10",
+   "source": "https://apps.calbar.ca.gov/attorney/Licensee/Detail/362224",
+   "removedUrl": "https://legalgrads.com/attorneys/ca/washington/adriana-i-weiss-362224/"
+  },
+  {
+   "key": "ca-362826",
+   "name": "June Kim",
+   "status": "Inactive",
+   "checkedOn": "2026-12-10",
+   "source": "https://apps.calbar.ca.gov/attorney/Licensee/Detail/362826",
+   "removedUrl": "https://legalgrads.com/attorneys/ca/ann-arbor/june-kim-362826/"
+  },
+  {
+   "key": "ca-363423",
+   "name": "Hyunjoon Koh",
+   "status": "Inactive",
+   "checkedOn": "2026-12-10",
+   "source": "https://apps.calbar.ca.gov/attorney/Licensee/Detail/363423",
+   "removedUrl": "https://legalgrads.com/attorneys/ca/california/hyunjoon-koh-363423/"
+  },
+  {
+   "key": "ca-363453",
+   "name": "Madison Butcher",
+   "status": "Inactive",
+   "checkedOn": "2026-12-10",
+   "source": "https://apps.calbar.ca.gov/attorney/Licensee/Detail/363453",
+   "removedUrl": "https://legalgrads.com/attorneys/ca/phoenix/madison-butcher-363453/"
+  },
+  {
+   "key": "ca-365549",
+   "name": "Taewoo Kim",
+   "status": "Inactive",
+   "checkedOn": "2026-12-10",
+   "source": "https://apps.calbar.ca.gov/attorney/Licensee/Detail/365549",
+   "removedUrl": "https://legalgrads.com/attorneys/ca/california/taewoo-kim-365549/"
+  },
+  {
+   "key": "ca-366295",
+   "name": "Yan Song",
+   "status": "Inactive",
+   "checkedOn": "2026-12-10",
+   "source": "https://apps.calbar.ca.gov/attorney/Licensee/Detail/366295",
+   "removedUrl": "https://legalgrads.com/attorneys/ca/california/yan-song-366295/"
+  },
+  {
+   "key": "ca-367217",
+   "name": "David Christian Grimm",
+   "status": "Inactive",
+   "checkedOn": "2026-12-10",
+   "source": "https://apps.calbar.ca.gov/attorney/Licensee/Detail/367217",
+   "removedUrl": "https://legalgrads.com/attorneys/ca/bakersfield/david-christian-grimm-367217/"
+  },
+  {
+   "key": "ca-367596",
+   "name": "Hyo Jeong Jang",
+   "status": "Inactive",
+   "checkedOn": "2026-12-10",
+   "source": "https://apps.calbar.ca.gov/attorney/Licensee/Detail/367596",
+   "removedUrl": "https://legalgrads.com/attorneys/ca/california/hyo-jeong-jang-367596/"
+  },
+  {
+   "key": "ca-368721",
+   "name": "Chiehyueh Lin",
+   "status": "Inactive",
+   "checkedOn": "2026-12-10",
+   "source": "https://apps.calbar.ca.gov/attorney/Licensee/Detail/368721",
+   "removedUrl": "https://legalgrads.com/attorneys/ca/california/chiehyueh-lin-368721/"
+  },
+  {
+   "key": "ca-368829",
+   "name": "Heejung Lim",
+   "status": "Inactive",
+   "checkedOn": "2026-12-10",
+   "source": "https://apps.calbar.ca.gov/attorney/Licensee/Detail/368829",
+   "removedUrl": "https://legalgrads.com/attorneys/ca/california/heejung-lim-368829/"
+  },
+  {
+   "key": "ca-369027",
+   "name": "Eri Nishiguchi",
+   "status": "Inactive",
+   "checkedOn": "2026-12-10",
+   "source": "https://apps.calbar.ca.gov/attorney/Licensee/Detail/369027",
+   "removedUrl": "https://legalgrads.com/attorneys/ca/california/eri-nishiguchi-369027/"
+  }
+ ]
+}

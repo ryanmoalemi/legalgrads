@@ -12,7 +12,7 @@ import re
 import unicodedata
 from pathlib import Path
 
-from suppression import is_suppressed, load_suppressed
+from suppression import is_excluded, load_suppressed
 
 ROOT = Path(__file__).resolve().parent.parent
 NDJSON = ROOT / "data-import" / "directory-profiles-2026-11-03.ndjson.gz"
@@ -307,8 +307,8 @@ def load_ndjson(path):
 def import_profiles(existing_ca, existing_added, rows):
     """Return (ca_profiles, added_profiles, stats). Does not write files."""
     suppressed = load_suppressed()
-    existing_ca = [profile for profile in existing_ca if not is_suppressed(profile, suppressed)]
-    existing_added = [profile for profile in existing_added if not is_suppressed(profile, suppressed)]
+    existing_ca = [profile for profile in existing_ca if not is_excluded(profile, suppressed)]
+    existing_added = [profile for profile in existing_added if not is_excluded(profile, suppressed)]
     index = {}
     for profile in existing_ca + existing_added:
         key = (profile["stateCode"], profile["barNumber"])
@@ -335,7 +335,7 @@ def import_profiles(existing_ca, existing_added, rows):
     fresh = []
     seen_existing = set()
     for row in rows:
-        if is_suppressed(row, suppressed):
+        if is_excluded(row, suppressed):
             continue
         key = (row["stateCode"], row["barNumber"])
         current = index.get(key)
@@ -394,8 +394,8 @@ def write_outputs(ca_profiles, added_profiles, ca_path, added_path, directory_pa
     # are the same list loaded from disk. Callers that need that guarantee
     # should skip rewriting when the text is unchanged.
     suppressed = load_suppressed()
-    ca_profiles = [profile for profile in ca_profiles if not is_suppressed(profile, suppressed)]
-    added_profiles = [profile for profile in added_profiles if not is_suppressed(profile, suppressed)]
+    ca_profiles = [profile for profile in ca_profiles if not is_excluded(profile, suppressed)]
+    added_profiles = [profile for profile in added_profiles if not is_excluded(profile, suppressed)]
     added_path.write_text(json.dumps(added_profiles, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     directory = [directory_row(p) for p in ca_profiles]
     directory.extend(directory_row(p) for p in added_profiles)

@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 
 from places import place_of, present_profile
-from suppression import is_suppressed
+from suppression import is_excluded
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "data" / "bar-lookup"
@@ -39,7 +39,7 @@ def main():
     profiles += json.loads((ROOT / "src/data/unclaimed-added.json").read_text(encoding="utf-8"))
     by_state = {}
     for profile in profiles:
-        if profile.get("demo") or is_suppressed(profile):
+        if profile.get("demo") or is_excluded(profile):
             continue
         state = profile["stateCode"].lower()
         key = norm_bar(profile["barNumber"])
