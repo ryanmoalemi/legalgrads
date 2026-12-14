@@ -353,9 +353,12 @@ Deno.serve(async (request) => {
     }
     const contact = await contactFor(supabase);
     const method = claimMethod(email, contact);
-    const approved = method !== 'manual';
     const { data: current } = await supabase.from('profile_owner_edits').select('email, approved, disputed').eq('profile_path', profilePath).maybeSingle();
     const takeover = Boolean(current && current.email !== email);
+    // The same owner signing in again (new device, lost browser data) keeps a review approval that was already granted.
+    // A takeover, or a claim that is under dispute, never inherits it.
+    const keepsApproval = Boolean(current && !takeover && current.approved && !current.disputed);
+    const approved = method !== 'manual' || keepsApproval;
     if (takeover && !approved) {
       await supabase.from('profile_claim_reports').insert({ profile_path: profilePath, kind: 'competing-claim', reporter_email: email, claimed_email: current!.email });
       await supabase.from('profile_claim_codes').update({ used_at: new Date().toISOString() }).eq('id', row.id);
@@ -379,7 +382,7 @@ Deno.serve(async (request) => {
       city: String(payload.city || '').slice(0, 120),
       method,
       approved,
-      approved_at: approved ? new Date().toISOString() : null,
+      ...(keepsApproval && method === 'manual' ? {} : { approved_at: approved ? new Date().toISOString() : null }),
       disputed: false,
       ...(takeover ? { pending_bio: null, pending_services: null, edits_submitted_at: null, bio: '', services: '', phone: '', contact_link: '', practice_areas: [], photo_data_url: '' } : {}),
       updated_at: new Date().toISOString(),
