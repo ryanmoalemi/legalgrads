@@ -85,6 +85,12 @@ def check_data():
     one_off = {"manassa": "manassas"}
     typo_lookup = {**CITY_SLUG_TYPOS, **one_off}
     for old, new in load_path_redirects():
+        # Attorney-requested city correction, published with the same redirect mechanism.
+        if (old, new) == (
+            "/attorneys/ny/bronx/katerina-roslyn-balukas-6304505/",
+            "/attorneys/ny/manhattan/katerina-roslyn-balukas-6304505/",
+        ):
+            continue
         old_hits = [s for s in typo_lookup if f"/{s}/" in old]
         new_hits = [s for s in typo_lookup if f"/{s}/" in new]
         if not old_hits:

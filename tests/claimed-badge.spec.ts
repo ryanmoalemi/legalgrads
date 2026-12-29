@@ -167,7 +167,7 @@ test('approved claims are written into the saved static HTML, without JavaScript
   test.skip(!anthonyHtml.includes('data-testid="claimed-badge"'), 'this build did not read approved claims from Supabase');
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  for (const path of [ANTHONY, '/attorneys/ny/bronx/katerina-roslyn-balukas-6304505/']) {
+  for (const path of [ANTHONY, '/attorneys/ny/manhattan/katerina-roslyn-balukas-6304505/']) {
     await page.goto(path);
     await expect(page.getByTestId('claimed-badge')).toBeVisible();
     await expect(page.getByTestId('claimed-badge')).toHaveText('Claimed by attorney');
